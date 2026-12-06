@@ -860,6 +860,12 @@ pre.shiki:has(.gnome-code-block) span {
 }
 
 /* Inline code in docs prose */
+/* Tailwind Typography wraps inline code in literal backticks; the pill styling below already marks it. */
+.gnome-docs-body :not(pre) > code::before,
+.gnome-docs-body :not(pre) > code::after {
+  content: none;
+}
+
 .gnome-docs-body :not(pre) > code {
   font-family: var(--font-mono);
   background: oklch(0.61 0.18 35 / 0.1);
@@ -898,4 +904,97 @@ pre.shiki:has(.gnome-code-block) span {
   --sidebar-accent-foreground: oklch(0.84 0.17 135);
   --sidebar-ring: oklch(0.84 0.17 135);
   --chart-1: oklch(0.84 0.17 135);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   SITE MOTION + BRAND HELPER TOKENS (additive — existing token names untouched)
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-gnome: cubic-bezier(0.6, 0.6, 0, 1);
+  --duration-hover: 200ms;
+  --duration-reveal: 600ms;
+}
+
+/* Contrast-safe variants derived from --primary (follow every data-theme preset).
+   Declared per scope so they recompute wherever --primary is redefined.
+   `.gl-recompute` marks local scopes (demo windows) that redefine --primary. */
+:root,
+.gnome-scene,
+.gl-recompute {
+  --brand-text: color-mix(in oklab, var(--primary) 66%, black);
+  --brand-solid: color-mix(in oklab, var(--primary) 78%, black);
+  --brand-on-solid: #fff;
+  --hairline: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+.dark,
+.gnome-scene,
+.dark .gl-recompute,
+.gl-recompute.gnome-tokens-dark {
+  --brand-text: color-mix(in oklab, var(--primary) 62%, white);
+}
+.dark .gl-recompute.gnome-tokens-light,
+.gl-recompute.gnome-tokens-light {
+  --brand-text: color-mix(in oklab, var(--primary) 66%, black);
+}
+@supports (color: oklch(from red l c h)) {
+  :root,
+  .gnome-scene,
+  .gl-recompute {
+    --brand-on-solid: oklch(from var(--brand-solid) clamp(0, (0.68 - l) * 1000, 1) 0 0);
+  }
+}
+
+/* Always-dark neutral tokens ("scene" sections, dark demo windows).
+   Only neutrals are overridden: --primary keeps following the chosen data-theme preset. */
+.gnome-scene,
+.gnome-tokens-dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.02 330);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.22 0.02 330);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.22 0.02 330);
+  --popover-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.28 0.02 330);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.28 0.02 330);
+  --muted-foreground: oklch(0.76 0.01 330);
+  --accent: oklch(0.28 0.02 330);
+  --accent-foreground: oklch(0.97 0 0);
+  --border: oklch(0.38 0.02 330);
+  --input: oklch(0.36 0.02 330);
+  --sidebar: oklch(0.2 0.02 330);
+  --sidebar-foreground: oklch(0.95 0 0);
+}
+.gnome-scene {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Always-light neutral tokens (light demo windows inside dark pages). */
+.gnome-tokens-light {
+  color-scheme: light;
+  --background: oklch(0.985 0.002 74);
+  --foreground: oklch(0.25 0.01 300);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.01 300);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.01 300);
+  --secondary: oklch(0.94 0.005 300);
+  --secondary-foreground: oklch(0.25 0.01 300);
+  --muted: oklch(0.94 0.005 300);
+  --muted-foreground: oklch(0.5 0.01 300);
+  --accent: oklch(0.94 0.005 300);
+  --accent-foreground: oklch(0.25 0.01 300);
+  --border: oklch(0.85 0.01 300);
+  --input: oklch(0.85 0.01 300);
+  --sidebar: oklch(0.96 0.005 300);
+  --sidebar-foreground: oklch(0.25 0.01 300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 }

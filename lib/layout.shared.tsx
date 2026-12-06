@@ -1,8 +1,8 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { LogoMark } from '@/components/site/logo';
 
-// fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'vmaspad',
+  user: 'VMASPAD',
   repo: 'gnome-react-ui',
   branch: 'main',
 };
@@ -12,6 +12,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <span className="flex items-center gap-2 font-semibold tracking-tight">
+          <LogoMark size={24} />
           <span>gnome-ui</span>
         </span>
       ),
@@ -20,7 +21,7 @@ export function baseOptions(): BaseLayoutProps {
       {
         text: 'Documentation',
         url: '/docs',
-        active: 'nested-url',
+        active: 'url',
         on: 'nav',
       },
       {
@@ -32,6 +33,12 @@ export function baseOptions(): BaseLayoutProps {
       {
         text: 'Technical Guide',
         url: '/docs/technical-guide',
+        active: 'nested-url',
+        on: 'nav',
+      },
+      {
+        text: 'Frameworks',
+        url: '/docs/frameworks',
         active: 'nested-url',
         on: 'nav',
       },

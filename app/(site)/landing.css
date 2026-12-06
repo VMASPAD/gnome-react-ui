@@ -1,0 +1,581 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Landing + themes page styles. Motion tokens come from global.css:
+   --ease-gnome (cubic-bezier(0.6,0.6,0,1)), --duration-hover (200ms), --duration-reveal (600ms).
+   Rule of thumb: the BASE style is always the final, visible state; motion lives in
+   keyframes / [data-reveal] so `prefers-reduced-motion` can simply switch it off.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reveal on scroll (opacity + translateY 16px, 600ms) ───────────────── */
+[data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+[data-reveal][data-in] {
+  animation: gl-reveal var(--duration-reveal) var(--ease-gnome) var(--reveal-delay, 0ms) backwards;
+}
+[data-reveal='scale'][data-in] {
+  animation-name: gl-reveal-scale;
+}
+[data-reveal='fade'][data-in] {
+  animation-name: gl-reveal-fade;
+}
+@keyframes gl-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes gl-reveal-scale {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+}
+@keyframes gl-reveal-fade {
+  from { opacity: 0; }
+}
+
+/* ── Hero entrance (staggered 80ms) ────────────────────────────────────── */
+.gl-hero-in {
+  animation: gl-rise 700ms var(--ease-gnome) calc(var(--i, 0) * 80ms + 60ms) backwards;
+}
+@keyframes gl-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.gl-hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% -6%, color-mix(in oklab, var(--primary) 55%, transparent), transparent 72%),
+    radial-gradient(46% 42% at 90% 50%, oklch(0.42 0.17 335 / 0.7), transparent 72%),
+    radial-gradient(42% 38% at 6% 70%, oklch(0.38 0.15 305 / 0.65), transparent 72%);
+  animation: gl-glow 9s ease-in-out infinite alternate;
+}
+@keyframes gl-glow {
+  from { opacity: 0.85; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+.gl-frame-path {
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+  animation: gl-draw 1500ms var(--ease-gnome) calc(var(--d, 0ms) + 250ms) backwards;
+}
+@keyframes gl-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* Inline switch "chip" inside the headline (decorative) */
+.gl-chip {
+  position: relative;
+  display: inline-block;
+  vertical-align: -0.06em;
+  width: 1.5em;
+  height: 0.8em;
+  margin-inline: 0.04em;
+  border-radius: 999px;
+  background: var(--brand-solid);
+  box-shadow:
+    inset 0 -4px 10px -3px rgb(255 255 255 / 0.25),
+    inset 0 2px 3px rgb(255 255 255 / 0.3),
+    0 8px 40px -8px var(--primary);
+  animation: gl-chip-track 5s var(--ease-gnome) 1.4s infinite;
+}
+.gl-chip-thumb {
+  position: absolute;
+  top: 0.07em;
+  right: 0.07em;
+  width: 0.66em;
+  height: 0.66em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  animation: gl-chip-thumb 5s var(--ease-gnome) 1.4s infinite;
+}
+@keyframes gl-chip-thumb {
+  0%, 38% { transform: translateX(0); }
+  48%, 88% { transform: translateX(-0.69em); }
+  100% { transform: translateX(0); }
+}
+@keyframes gl-chip-track {
+  0%, 38% { background: var(--brand-solid); }
+  48%, 88% { background: oklch(0.42 0.02 330); }
+  100% { background: var(--brand-solid); }
+}
+
+.gl-strip-item + .gl-strip-item {
+  border-top: 1px solid var(--hairline);
+}
+@media (min-width: 640px) {
+  .gl-strip-item + .gl-strip-item {
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+}
+
+/* ── Buttons (pill, layered inset highlights, 200ms gnome easing) ─────── */
+.gl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform var(--duration-hover) var(--ease-gnome),
+    background-color var(--duration-hover) var(--ease-gnome),
+    border-color var(--duration-hover) var(--ease-gnome),
+    box-shadow var(--duration-hover) var(--ease-gnome),
+    filter var(--duration-hover) var(--ease-gnome);
+}
+.gl-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.gl-btn:active {
+  transform: scale(0.97);
+}
+.gl-btn-sm {
+  height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+}
+.gl-btn-arrow {
+  transition: transform var(--duration-hover) var(--ease-gnome);
+}
+.gl-btn:hover .gl-btn-arrow {
+  transform: translateX(3px);
+}
+.gl-btn-primary {
+  background: var(--brand-solid);
+  color: var(--brand-on-solid);
+  box-shadow:
+    inset 0 -4px 12px -4px rgb(255 255 255 / 0.2),
+    inset 0 1px 2px -0.5px rgb(255 255 255 / 0.35),
+    0 10px 34px -10px color-mix(in oklab, var(--primary) 75%, transparent);
+}
+.gl-btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.gl-btn-primary:active {
+  transform: scale(0.97);
+}
+.gl-btn-ghost {
+  color: var(--foreground);
+  border: 1px solid var(--hairline-strong);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow:
+    inset 0 -4px 12px -4px rgb(255 255 255 / 0.08),
+    inset 0 1px 2px -0.5px rgb(255 255 255 / 0.12);
+}
+.gl-btn-ghost:hover {
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+.gl-btn-outline {
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.gl-btn-outline:hover {
+  background: var(--accent);
+}
+.gl-btn-solid-contrast {
+  background: var(--foreground);
+  color: var(--background);
+}
+.gl-btn-solid-contrast:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.gl-link-underline {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--hairline-strong);
+  transition: text-decoration-color var(--duration-hover) var(--ease-gnome);
+}
+.gl-link-underline:hover,
+.gl-link-underline:focus-visible {
+  text-decoration-color: currentColor;
+}
+.gl-link-underline:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.gl-footer-link {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  border-radius: 4px;
+  transition: color var(--duration-hover) var(--ease-gnome);
+}
+.gl-footer-link:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gl-footer-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ── Demo window helpers ───────────────────────────────────────────────── */
+.gl-panel-in {
+  animation: gl-panel 350ms var(--ease-gnome) backwards;
+}
+@keyframes gl-panel {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@layer base {
+  /* Low-priority fallback so the dark/light + accent token flip cross-fades;
+     explicit Tailwind transition utilities (higher layer) still win. */
+  .gl-window,
+  .gl-window :where(*) {
+    transition: background-color 300ms var(--ease-gnome), border-color 300ms var(--ease-gnome), color 300ms var(--ease-gnome);
+  }
+}
+.gl-window[data-accent='blue'] { --primary: oklch(0.62 0.16 250); --ring: oklch(0.62 0.16 250); }
+.gl-window[data-accent='green'] { --primary: oklch(0.62 0.16 150); --ring: oklch(0.62 0.16 150); }
+.gl-window[data-accent='violet'] { --primary: oklch(0.6 0.2 300); --ring: oklch(0.6 0.2 300); }
+
+/* local theme-swap card (bento) */
+.gl-themeswap[data-theme='cyan'] { --primary: oklch(0.62 0.16 230); }
+.gl-themeswap[data-theme='green'] { --primary: oklch(0.6 0.16 150); }
+.gl-themeswap { transition: border-color 500ms var(--ease-gnome); }
+
+/* ── Component dock ────────────────────────────────────────────────────── */
+.gl-scene-gradient {
+  background:
+    radial-gradient(70% 55% at 50% 118%, color-mix(in oklab, var(--primary) 42%, transparent), transparent 70%),
+    linear-gradient(180deg, oklch(0.17 0.02 330) 0%, oklch(0.24 0.07 335) 100%);
+}
+.gl-dock-item {
+  position: relative;
+  transform-origin: 50% 100%;
+  transition: transform var(--duration-hover) var(--ease-gnome);
+}
+.gl-dock-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1rem;
+  outline: none;
+}
+.gl-dock-tile {
+  display: flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--tile) 88%, white), color-mix(in oklab, var(--tile) 70%, black));
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 0.35),
+    inset 0 -6px 12px -6px rgb(0 0 0 / 0.35),
+    0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+@media (min-width: 640px) {
+  .gl-dock-tile { width: 3.75rem; height: 3.75rem; }
+}
+.gl-dock-item:nth-child(6n + 1) { --tile: oklch(0.58 0.17 38); }
+.gl-dock-item:nth-child(6n + 2) { --tile: oklch(0.55 0.15 250); }
+.gl-dock-item:nth-child(6n + 3) { --tile: oklch(0.52 0.14 150); }
+.gl-dock-item:nth-child(6n + 4) { --tile: oklch(0.5 0.17 310); }
+.gl-dock-item:nth-child(6n + 5) { --tile: oklch(0.5 0.12 200); }
+.gl-dock-item:nth-child(6n + 6) { --tile: oklch(0.52 0.19 20); }
+.gl-dock-label {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: oklch(0.12 0.02 330 / 0.92);
+  border: 1px solid var(--hairline-strong);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease-gnome), transform var(--duration-hover) var(--ease-gnome);
+}
+.gl-dock-link:hover .gl-dock-label,
+.gl-dock-link:focus-visible .gl-dock-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.gl-dock-link:focus-visible .gl-dock-tile {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .gl-dock-item:hover {
+    transform: scale(1.4) translateY(-4px);
+    z-index: 2;
+  }
+  .gl-dock-item:hover + .gl-dock-item,
+  .gl-dock-item:has(+ .gl-dock-item:hover) {
+    transform: scale(1.18) translateY(-2px);
+    z-index: 1;
+  }
+}
+
+/* ── Pinned scroll story ───────────────────────────────────────────────── */
+.gl-story-track {
+  position: relative;
+  height: calc(var(--steps) * 82vh + 30vh);
+}
+.gl-story-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.25rem 4.5rem;
+}
+.gl-story-window {
+  width: min(100%, 60rem);
+}
+.gl-story-stage {
+  height: 25rem;
+}
+.gl-story-panel {
+  position: absolute;
+  inset: 1.5rem;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition:
+    opacity 400ms var(--ease-gnome),
+    transform 400ms var(--ease-gnome),
+    visibility 0s linear 400ms;
+}
+.gl-story-panel[data-active] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+.gl-story-bar {
+  transform: scaleX(0);
+  will-change: transform;
+}
+.gl-scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px -10px oklch(0 0 0 / 0.35);
+}
+.gl-mouse {
+  position: relative;
+  display: inline-block;
+  width: 0.8rem;
+  height: 1.15rem;
+  border: 1.5px solid var(--muted-foreground);
+  border-radius: 999px;
+}
+.gl-mouse-wheel {
+  position: absolute;
+  left: 50%;
+  top: 0.2rem;
+  width: 2px;
+  height: 0.28rem;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--brand-solid);
+  animation: gl-mouse 1.6s var(--ease-gnome) infinite;
+}
+@keyframes gl-mouse {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(0.3rem); opacity: 0.2; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .gl-story-track { height: auto; }
+  .gl-story-sticky { position: static; height: auto; padding: 0 1rem; }
+  .gl-story-stage { height: auto; display: flex; flex-direction: column; gap: 2.5rem; }
+  .gl-story-panel {
+    position: static;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+  .gl-scroll-hint { display: none; }
+}
+
+/* ── Bento mini-UIs ────────────────────────────────────────────────────── */
+.gl-bento-cell {
+  transition:
+    transform var(--duration-hover) var(--ease-gnome),
+    border-color var(--duration-hover) var(--ease-gnome),
+    box-shadow var(--duration-hover) var(--ease-gnome);
+}
+@media (hover: hover) {
+  .gl-bento-cell:hover {
+    transform: translateY(-3px);
+    border-color: var(--hairline-strong);
+    box-shadow: 0 18px 50px -24px oklch(0 0 0 / 0.35);
+  }
+}
+
+.gl-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--secondary) 0%,
+    color-mix(in oklab, var(--secondary) 55%, var(--foreground) 16%) 45%,
+    var(--secondary) 90%
+  );
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  animation: gl-shimmer 1.8s linear infinite;
+}
+@keyframes gl-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+.gl-pie {
+  stroke-dashoffset: calc(var(--circ) * 0.25);
+}
+[data-in] .gl-pie {
+  animation: gl-pie 4.2s var(--ease-gnome) infinite;
+}
+@keyframes gl-pie {
+  0% { stroke-dashoffset: var(--circ); }
+  40%, 85% { stroke-dashoffset: calc(var(--circ) * 0.25); }
+  100% { stroke-dashoffset: var(--circ); }
+}
+.gl-bar {
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0.7);
+}
+[data-in] .gl-bar {
+  animation: gl-bar 4.2s var(--ease-gnome) infinite;
+}
+@keyframes gl-bar {
+  0% { transform: scaleX(0.08); }
+  40%, 85% { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.08); }
+}
+
+.gl-focus-ring {
+  animation: gl-focus 4.8s var(--ease-gnome) infinite;
+}
+@keyframes gl-focus {
+  0%, 26% { transform: translateX(0); }
+  33%, 59% { transform: translateX(4.5rem); }
+  66%, 92% { transform: translateX(9rem); }
+  100% { transform: translateX(0); }
+}
+
+.gl-toast {
+  --rest: translateY(calc((2 - var(--n)) * -16px)) scale(calc(1 - (2 - var(--n)) * 0.05));
+  z-index: var(--n);
+  transform: var(--rest);
+  animation: gl-toast 6.5s var(--ease-gnome) calc(var(--n) * 0.9s) infinite backwards;
+}
+@keyframes gl-toast {
+  0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+  9%, 86% { opacity: 1; transform: var(--rest); }
+  100% { opacity: 0; transform: var(--rest); }
+}
+
+.gl-orbit {
+  --orbit-r: 6.5rem;
+}
+@media (min-width: 640px) {
+  .gl-orbit { --orbit-r: 7.5rem; }
+}
+.gl-orbit-ring {
+  animation: gl-spin 26s linear infinite;
+}
+.gl-orbit-item {
+  transform: rotate(var(--a)) translateX(var(--orbit-r));
+}
+.gl-orbit-chip {
+  display: block;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) * -1));
+  animation: gl-spin-rev 26s linear infinite;
+}
+@keyframes gl-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gl-spin-rev {
+  from { transform: translate(-50%, -50%) rotate(calc(var(--a) * -1)); }
+  to { transform: translate(-50%, -50%) rotate(calc(var(--a) * -1 - 360deg)); }
+}
+
+/* ── Theme playground ──────────────────────────────────────────────────── */
+.gl-theme-card {
+  transition:
+    transform var(--duration-hover) var(--ease-gnome),
+    border-color var(--duration-hover) var(--ease-gnome),
+    background-color var(--duration-hover) var(--ease-gnome);
+}
+@media (hover: hover) {
+  .gl-theme-card:hover { transform: translateY(-2px); }
+}
+
+/* ── Reduced motion: no movement, no looping, everything visible ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .site-root *,
+  .site-root *::before,
+  .site-root *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal]:not([data-in]) {
+    opacity: 1;
+  }
+  .gl-story-track { height: auto; }
+  .gl-story-sticky { position: static; height: auto; padding: 0 1rem; }
+  .gl-story-stage { height: auto; display: flex; flex-direction: column; gap: 2.5rem; }
+  .gl-story-panel {
+    position: static;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .gl-scroll-hint { display: none; }
+  .gl-dock-item:hover,
+  .gl-dock-item:hover + .gl-dock-item,
+  .gl-dock-item:has(+ .gl-dock-item:hover),
+  .gl-bento-cell:hover,
+  .gl-theme-card:hover,
+  .gl-btn-primary:hover,
+  .gl-btn:active {
+    transform: none !important;
+  }
+  .gl-pie { stroke-dashoffset: calc(var(--circ) * 0.25) !important; }
+}
