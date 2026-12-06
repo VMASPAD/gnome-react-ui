@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import { Accordion } from '@/data/components/accordion';
 import { ChevronUpIcon, FolderIcon, PlusIcon } from 'lucide-react';

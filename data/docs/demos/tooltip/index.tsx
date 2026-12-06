@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import { Tooltip } from '@/data/components/tooltip';
 import {

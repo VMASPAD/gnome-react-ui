@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vitest/globals", "@testing-library/jest-dom"],
+    "plugins": [],
+    "incremental": false
+  },
+  "include": ["./**/*.ts", "./**/*.tsx", "../next-env.d.ts", "../types/**/*.d.ts", "../data/components/global.d.ts"],
+  "exclude": ["node_modules"]
+}

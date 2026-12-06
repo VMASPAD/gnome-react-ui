@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, test, package, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (also generates .source via postinstall)
+        run: npm ci
+
+      - name: Typecheck (site + library + tests)
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: package/gnome-ui/src is in sync with data/
+        run: node scripts/sync-package.mjs --check
+
+      - name: Generated files are up to date (registry.json, gnome-ui.css)
+        run: npm run check:generated
+
+      - name: Docs links, frontmatter and MDX components
+        run: npm run check:docs
+
+      - name: Install package dependencies
+        run: npm ci --prefix package/gnome-ui
+
+      - name: Lint package
+        run: npm run lint --prefix package/gnome-ui
+
+      - name: Build package
+        run: npm run build --prefix package/gnome-ui
+
+      - name: Verify package exports
+        run: npm run verify:exports --prefix package/gnome-ui
+
+      - name: Build docs site
+        run: npm run build

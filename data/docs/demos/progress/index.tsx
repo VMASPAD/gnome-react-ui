@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import * as React from 'react';
 import { Progress } from '@/data/components/progress';

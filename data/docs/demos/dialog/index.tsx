@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import { Dialog } from '@/data/components/dialog';
 import { Bell, Settings, X, User, Mail, Lock, ExternalLink, Pencil } from 'lucide-react';

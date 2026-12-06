@@ -45,6 +45,11 @@
   ],
   "exclude": [
     "node_modules",
-    "template"
+    "package",
+    "integrations",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx"
   ]
 }

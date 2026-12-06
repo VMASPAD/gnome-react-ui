@@ -1,4 +1,3 @@
-// @ts-nocheck
 /* False positives - ESLint thinks we're calling a hook from a class component. */
 /* eslint-disable react-hooks/rules-of-hooks */
 'use client';

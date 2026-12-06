@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { lruMemoize, createSelectorCreator, Selector } from 'reselect';
 
 /* eslint-disable no-underscore-dangle */ // __cacheKey__

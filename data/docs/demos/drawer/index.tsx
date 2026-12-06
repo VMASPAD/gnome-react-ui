@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import * as React from 'react';
 import { DrawerPreview as Drawer } from '@/data/components/drawer';

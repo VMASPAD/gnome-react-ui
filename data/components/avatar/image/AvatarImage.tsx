@@ -47,13 +47,18 @@ export const AvatarImage = React.forwardRef(function AvatarImage(
   // Inside the AvatarImage component
   const srcProp = componentProps.src;
 
+  // `Blob` does not exist in every runtime (e.g. some SSR/edge environments), so guard it.
+  // `src` is widened to `unknown` because the DOM typings of `<img src>` only allow strings.
+  const srcValue: unknown = srcProp;
+  const srcBlob = typeof Blob !== "undefined" && srcValue instanceof Blob ? srcValue : null;
+
   // Create a stable URL if src is a Blob
   const srcString = React.useMemo(() => {
-    if (srcProp instanceof Blob) {
-      return URL.createObjectURL(srcProp);
+    if (srcBlob) {
+      return URL.createObjectURL(srcBlob);
     }
-    return srcProp || "";
-  }, [srcProp]);
+    return typeof srcProp === "string" ? srcProp : "";
+  }, [srcBlob, srcProp]);
 
   const imageLoadingStatus = useImageLoadingStatus(srcString, {
     referrerPolicy,
@@ -64,11 +69,11 @@ export const AvatarImage = React.forwardRef(function AvatarImage(
   // in a useEffect to avoid memory leaks.
   React.useEffect(() => {
     return () => {
-      if (srcProp instanceof Blob) {
+      if (srcBlob) {
         URL.revokeObjectURL(srcString);
       }
     };
-  }, [srcProp, srcString]);
+  }, [srcBlob, srcString]);
   const isVisible = imageLoadingStatus === "loaded";
   const { mounted, transitionStatus, setMounted } =
     useTransitionStatus(isVisible);

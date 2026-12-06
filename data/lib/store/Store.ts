@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { useStore } from './useStore';
 
 type Listener<T> = (state: T) => void;

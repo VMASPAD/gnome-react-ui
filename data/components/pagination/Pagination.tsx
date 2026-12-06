@@ -1,50 +1,88 @@
 'use client';
 import * as React from 'react';
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
+import { Button } from '../button';
+import type { ButtonProps } from '../button';
 import { cn } from '../../lib/cn';
+import { resolveClassName } from '../utils/resolveClassName';
+import type { BaseUIComponentProps } from '../utils/types';
+import { useStyledElement } from '../utils/useStyledElement';
 
 /* ─── Types ────────────────────────────────────────────────────────────────── */
 
-export interface PaginationProps extends React.HTMLAttributes<HTMLElement> {}
-export interface PaginationContentProps extends React.HTMLAttributes<HTMLUListElement> {}
-export interface PaginationItemProps extends React.HTMLAttributes<HTMLLIElement> {}
+/** Parts without visual variants have an empty state. */
+export interface PaginationPartState {}
 
-export interface PaginationButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /**
-   * Whether this button represents the currently active page.
-   * @default false
-   */
-  active?: boolean;
+export interface PaginationButtonState {
+  /** Whether the button represents the current page. Reflected as `data-active`. */
+  active: boolean;
+  /** Whether the button ignores user interaction. Reflected as `data-disabled`. */
+  disabled: boolean;
 }
 
-export interface PaginationPreviousProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+export interface PaginationProps extends BaseUIComponentProps<'nav', PaginationPartState> {}
+export interface PaginationContentProps extends BaseUIComponentProps<'ul', PaginationPartState> {}
+export interface PaginationItemProps extends BaseUIComponentProps<'li', PaginationPartState> {}
 
-export interface PaginationNextProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+export interface PaginationButtonProps extends Omit<ButtonProps, 'className'> {
+  /**
+   * CSS class applied to the element, or a function that returns a class based on the state.
+   */
+  className?: string | ((state: PaginationButtonState) => string | undefined) | undefined;
+  /**
+   * Whether this button represents the currently active page. Sets `aria-current="page"`.
+   * @default false
+   */
+  active?: boolean | undefined;
+}
+
+export interface PaginationPreviousProps extends PaginationButtonProps {}
+export interface PaginationNextProps extends PaginationButtonProps {}
 
 export interface PaginationEllipsisProps
-  extends React.HTMLAttributes<HTMLSpanElement> {}
+  extends BaseUIComponentProps<'span', PaginationPartState> {
+  /**
+   * Accessible text announced for the skipped pages.
+   * @default 'More pages'
+   */
+  label?: string | undefined;
+}
+
+const EMPTY_STATE: PaginationPartState = {};
+
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /* ─── Pagination ───────────────────────────────────────────────────────────── */
 
 /**
  * Root pagination navigation wrapper.
- * Renders a `<nav>` element with aria-label="pagination".
+ * Renders a `<nav>` landmark with `aria-label="pagination"` (override it with `aria-label`
+ * to localize it or to tell several paginations apart).
+ *
+ * @example
+ * ```tsx
+ * <Pagination>
+ *   <PaginationContent>
+ *     <PaginationItem><PaginationPrevious disabled /></PaginationItem>
+ *     <PaginationItem><PaginationButton active>1</PaginationButton></PaginationItem>
+ *     <PaginationItem><PaginationButton>2</PaginationButton></PaginationItem>
+ *     <PaginationItem><PaginationNext /></PaginationItem>
+ *   </PaginationContent>
+ * </Pagination>
+ * ```
  */
-export const Pagination = React.forwardRef<HTMLElement, Pagination.Props>(
-  function Pagination({ className, ...props }, ref) {
-    return (
-      <nav
-        ref={ref}
-        aria-label="pagination"
-        className={cn('mx-auto flex w-full justify-center', className)}
-        {...props}
-      />
-    );
-  },
-);
+export const Pagination = React.forwardRef<HTMLElement, Pagination.Props>(function Pagination(
+  { render, className, style, ...elementProps },
+  forwardedRef,
+) {
+  return useStyledElement('nav', { render, className, style }, {
+    baseClassName: 'mx-auto flex w-full justify-center',
+    state: EMPTY_STATE,
+    ref: forwardedRef,
+    props: { 'aria-label': 'pagination', ...elementProps },
+  });
+});
 Pagination.displayName = 'Pagination';
 
 /* ─── PaginationContent ────────────────────────────────────────────────────── */
@@ -54,14 +92,13 @@ Pagination.displayName = 'Pagination';
  * Renders a `<ul>` element.
  */
 export const PaginationContent = React.forwardRef<HTMLUListElement, PaginationContentProps>(
-  function PaginationContent({ className, ...props }, ref) {
-    return (
-      <ul
-        ref={ref}
-        className={cn('flex flex-row items-center gap-1', className)}
-        {...props}
-      />
-    );
+  function PaginationContent({ render, className, style, ...elementProps }, forwardedRef) {
+    return useStyledElement('ul', { render, className, style }, {
+      baseClassName: 'flex flex-row items-center gap-1',
+      state: EMPTY_STATE,
+      ref: forwardedRef,
+      props: elementProps,
+    });
   },
 );
 PaginationContent.displayName = 'PaginationContent';
@@ -73,36 +110,67 @@ PaginationContent.displayName = 'PaginationContent';
  * Renders an `<li>` element.
  */
 export const PaginationItem = React.forwardRef<HTMLLIElement, PaginationItemProps>(
-  function PaginationItem({ className, ...props }, ref) {
-    return <li ref={ref} className={cn('', className)} {...props} />;
+  function PaginationItem({ render, className, style, ...elementProps }, forwardedRef) {
+    return useStyledElement('li', { render, className, style }, {
+      baseClassName: '',
+      state: EMPTY_STATE,
+      ref: forwardedRef,
+      props: elementProps,
+    });
   },
 );
 PaginationItem.displayName = 'PaginationItem';
+
+/* ─── Internal: shared button ──────────────────────────────────────────────── */
+
+const PaginationControl = React.forwardRef<
+  HTMLButtonElement,
+  PaginationButtonProps & { baseClassName: string }
+>(function PaginationControl(
+  { baseClassName, active = false, className, disabled = false, ...elementProps },
+  forwardedRef,
+) {
+  const state: PaginationButtonState = { active, disabled };
+
+  return (
+    <Button
+      {...elementProps}
+      ref={forwardedRef}
+      disabled={disabled}
+      aria-current={active ? 'page' : undefined}
+      data-active={active ? '' : undefined}
+      className={cn(
+        baseClassName,
+        focusRing,
+        'disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        resolveClassName(className, state),
+      )}
+    />
+  );
+});
 
 /* ─── PaginationButton ─────────────────────────────────────────────────────── */
 
 /**
  * A numbered page button.
- * Renders a `<button>` element.
+ * Renders a `<button>` element (a Base UI `Button`, so `render`, `disabled` and
+ * `focusableWhenDisabled` work as usual). `active` marks the current page with
+ * `aria-current="page"` and `data-active`.
  */
 export const PaginationButton = React.forwardRef<HTMLButtonElement, PaginationButtonProps>(
-  function PaginationButton({ className, active = false, children, ...props }, ref) {
+  function PaginationButton({ active = false, ...props }, forwardedRef) {
     return (
-      <button
-        ref={ref}
-        aria-current={active ? 'page' : undefined}
-        className={cn(
-          'inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium transition-colors',
+      <PaginationControl
+        {...props}
+        ref={forwardedRef}
+        active={active}
+        baseClassName={cn(
+          'inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-1 text-sm font-medium transition-colors',
           active
             ? 'bg-primary text-primary-foreground shadow-sm'
             : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-          'disabled:pointer-events-none disabled:opacity-50',
-          className,
         )}
-        {...props}
-      >
-        {children}
-      </button>
+      />
     );
   },
 );
@@ -110,25 +178,26 @@ PaginationButton.displayName = 'PaginationButton';
 
 /* ─── PaginationPrevious ───────────────────────────────────────────────────── */
 
+const navButtonClasses =
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground';
+
 /**
  * A "Previous page" navigation button.
- * Renders a `<button>` element.
+ * Renders a `<button>` element. The chevron is mirrored in right-to-left contexts.
+ * Pass `children` to replace the visible text and `aria-label` to localize the accessible name.
  */
 export const PaginationPrevious = React.forwardRef<HTMLButtonElement, PaginationPreviousProps>(
-  function PaginationPrevious({ className, ...props }, ref) {
+  function PaginationPrevious({ children, ...props }, forwardedRef) {
     return (
-      <button
-        ref={ref}
+      <PaginationControl
         aria-label="Go to previous page"
-        className={cn(
-          'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
-          className,
-        )}
         {...props}
+        ref={forwardedRef}
+        baseClassName={navButtonClasses}
       >
-        <ChevronLeft className="h-4 w-4" />
-        <span>Previous</span>
-      </button>
+        <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+        {children ?? <span>Previous</span>}
+      </PaginationControl>
     );
   },
 );
@@ -138,23 +207,21 @@ PaginationPrevious.displayName = 'PaginationPrevious';
 
 /**
  * A "Next page" navigation button.
- * Renders a `<button>` element.
+ * Renders a `<button>` element. The chevron is mirrored in right-to-left contexts.
+ * Pass `children` to replace the visible text and `aria-label` to localize the accessible name.
  */
 export const PaginationNext = React.forwardRef<HTMLButtonElement, PaginationNextProps>(
-  function PaginationNext({ className, ...props }, ref) {
+  function PaginationNext({ children, ...props }, forwardedRef) {
     return (
-      <button
-        ref={ref}
+      <PaginationControl
         aria-label="Go to next page"
-        className={cn(
-          'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
-          className,
-        )}
         {...props}
+        ref={forwardedRef}
+        baseClassName={navButtonClasses}
       >
-        <span>Next</span>
-        <ChevronRight className="h-4 w-4" />
-      </button>
+        {children ?? <span>Next</span>}
+        <ChevronRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+      </PaginationControl>
     );
   },
 );
@@ -164,27 +231,52 @@ PaginationNext.displayName = 'PaginationNext';
 
 /**
  * An ellipsis indicator for skipped page ranges.
- * Renders a `<span>` element.
+ * Renders a `<span>` element; the icon is hidden and `label` is announced instead.
  */
 export const PaginationEllipsis = React.forwardRef<HTMLSpanElement, PaginationEllipsisProps>(
-  function PaginationEllipsis({ className, ...props }, ref) {
-    return (
-      <span
-        ref={ref}
-        aria-hidden="true"
-        className={cn('flex h-8 w-8 items-center justify-center text-muted-foreground', className)}
-        {...props}
-      >
-        <MoreHorizontal className="h-4 w-4" />
-        <span className="sr-only">More pages</span>
-      </span>
-    );
+  function PaginationEllipsis(
+    { render, className, style, label = 'More pages', ...elementProps },
+    forwardedRef,
+  ) {
+    return useStyledElement('span', { render, className, style }, {
+      baseClassName: 'flex h-8 w-8 items-center justify-center text-muted-foreground',
+      state: EMPTY_STATE,
+      ref: forwardedRef,
+      props: {
+        children: (
+          <>
+            <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">{label}</span>
+          </>
+        ),
+        ...elementProps,
+      },
+    });
   },
 );
 PaginationEllipsis.displayName = 'PaginationEllipsis';
 
-/* ─── Namespace ────────────────────────────────────────────────────────────── */
+/* ─── Namespaces ───────────────────────────────────────────────────────────── */
 
 export namespace Pagination {
   export type Props = PaginationProps;
+}
+export namespace PaginationContent {
+  export type Props = PaginationContentProps;
+}
+export namespace PaginationItem {
+  export type Props = PaginationItemProps;
+}
+export namespace PaginationButton {
+  export type Props = PaginationButtonProps;
+  export type State = PaginationButtonState;
+}
+export namespace PaginationPrevious {
+  export type Props = PaginationPreviousProps;
+}
+export namespace PaginationNext {
+  export type Props = PaginationNextProps;
+}
+export namespace PaginationEllipsis {
+  export type Props = PaginationEllipsisProps;
 }
