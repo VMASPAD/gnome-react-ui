@@ -1,14 +1,27 @@
 ---
-title: Badge
-description: A small labeling component for statuses, categories, and counts. Supports 7 variants and 3 sizes.
+title: "Badge"
+description: "A compact label for statuses, categories and counts, available in seven color variants and three sizes."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Badge component" name="badge">
+<ComponentPreview title="Badge" name="badge">
   <Badge.BadgeDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/badge`:
+
+```tsx
+import { Badge } from 'gnome-ui/badge';
+```
+
+Source: [`data/components/badge`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/badge).
+
+## Usage
 
 ```tsx
 import { Badge } from 'gnome-ui/badge';
@@ -18,10 +31,16 @@ export function BadgeDefault() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Badge>Default</Badge>
-      <Badge variant="primary"><Zap className="h-2.5 w-2.5" /> Primary</Badge>
+      <Badge variant="primary">
+        <Zap className="h-2.5 w-2.5" /> Primary
+      </Badge>
       <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="success"><CheckCircle2 className="h-2.5 w-2.5" /> Success</Badge>
-      <Badge variant="warning"><AlertTriangle className="h-2.5 w-2.5" /> Warning</Badge>
+      <Badge variant="success">
+        <CheckCircle2 className="h-2.5 w-2.5" /> Success
+      </Badge>
+      <Badge variant="warning">
+        <AlertTriangle className="h-2.5 w-2.5" /> Warning
+      </Badge>
       <Badge variant="destructive">Destructive</Badge>
       <Badge variant="outline">Outline</Badge>
     </div>
@@ -29,8 +48,7 @@ export function BadgeDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Badge } from 'gnome-ui/badge';
@@ -40,13 +58,13 @@ import { Badge } from 'gnome-ui/badge';
 </Badge>
 ```
 
-# Examples
+## Examples
 
-## All Variants
+### All Variants
 
 Seven semantic variants covering the full range of contextual states.
 
-<ComponentPreview title="Badge component" name="badge">
+<ComponentPreview title="Badge — All Variants" name="badge">
   <Badge.BadgeVariants />
 </ComponentPreview>
 
@@ -54,25 +72,33 @@ Seven semantic variants covering the full range of contextual states.
 import { Badge } from 'gnome-ui/badge';
 
 export function BadgeVariants() {
-  const variants = ["default", "primary", "secondary", "success", "warning", "destructive", "outline"];
+  const variants = [
+    { variant: "default" as const,     label: "Default" },
+    { variant: "primary" as const,     label: "Primary" },
+    { variant: "secondary" as const,   label: "Secondary" },
+    { variant: "success" as const,     label: "Success" },
+    { variant: "warning" as const,     label: "Warning" },
+    { variant: "destructive" as const, label: "Destructive" },
+    { variant: "outline" as const,     label: "Outline" },
+  ] as const;
+
   return (
     <div className="flex flex-wrap gap-2">
-      {variants.map((v) => (
-        <Badge key={v} variant={v as any}>{v}</Badge>
+      {variants.map(({ variant, label }) => (
+        <Badge key={variant} variant={variant}>
+          {label}
+        </Badge>
       ))}
     </div>
   );
 }
 ```
 
-
----
-
-## Sizes
+### Sizes
 
 Three sizes — use `sm` for dense UIs, `md` (default) for standard use, and `lg` for prominent labels.
 
-<ComponentPreview title="Badge component" name="badge">
+<ComponentPreview title="Badge — Sizes" name="badge">
   <Badge.BadgeSizes />
 </ComponentPreview>
 
@@ -83,22 +109,25 @@ import { Star } from 'lucide-react';
 export function BadgeSizes() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge variant="primary" size="sm"><Star className="h-2 w-2" /> Small</Badge>
-      <Badge variant="primary" size="md"><Star className="h-2.5 w-2.5" /> Medium</Badge>
-      <Badge variant="primary" size="lg"><Star className="h-3 w-3" /> Large</Badge>
+      <Badge variant="primary" size="sm">
+        <Star className="h-2 w-2" /> Small
+      </Badge>
+      <Badge variant="primary" size="md">
+        <Star className="h-2.5 w-2.5" /> Medium
+      </Badge>
+      <Badge variant="primary" size="lg">
+        <Star className="h-3 w-3" /> Large
+      </Badge>
     </div>
   );
 }
 ```
 
-
----
-
-## With Icons
+### With Icons
 
 Prefix the label with a small icon using Lucide React for contextual meaning.
 
-<ComponentPreview title="Badge component" name="badge">
+<ComponentPreview title="Badge — With Icons" name="badge">
   <Badge.BadgeWithIcons />
 </ComponentPreview>
 
@@ -109,17 +138,24 @@ import { CheckCircle2, AlertTriangle, Info, Zap } from 'lucide-react';
 export function BadgeWithIcons() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge variant="success"><CheckCircle2 className="h-2.5 w-2.5" /> Verified</Badge>
-      <Badge variant="warning"><AlertTriangle className="h-2.5 w-2.5" /> Review</Badge>
-      <Badge variant="primary"><Info className="h-2.5 w-2.5" /> New</Badge>
-      <Badge variant="destructive"><Zap className="h-2.5 w-2.5" /> Urgent</Badge>
+      <Badge variant="success">
+        <CheckCircle2 className="h-2.5 w-2.5" /> Verified
+      </Badge>
+      <Badge variant="warning">
+        <AlertTriangle className="h-2.5 w-2.5" /> Review
+      </Badge>
+      <Badge variant="primary">
+        <Info className="h-2.5 w-2.5" /> New
+      </Badge>
+      <Badge variant="destructive">
+        <Zap className="h-2.5 w-2.5" /> Urgent
+      </Badge>
     </div>
   );
 }
 ```
 
-
----
+## API reference
 
 ### Props
 
@@ -130,4 +166,12 @@ export function BadgeWithIcons() {
 | **className** | `string` | — | Additional CSS classes merged via `cn()`. |
 | **children** | `ReactNode` | — | Badge content — text and/or icons. |
 
+## Accessibility
 
+- `Badge` renders a non-interactive `<span>`. Do not rely on color alone: include text such as "Error" or "New".
+- For live status changes (for example a counter), place the badge inside an element with `role="status"` or `aria-live="polite"`.
+- Icons inside a badge should be decorative (`aria-hidden`) when the text already conveys the meaning.
+
+## Keyboard interactions
+
+`Badge` is not focusable on its own and has no keyboard interactions.

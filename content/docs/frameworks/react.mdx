@@ -1,0 +1,116 @@
+---
+title: "React, Next.js and Vite"
+description: "Use gnome-ui natively in React, Next.js App Router and Vite: install, Tailwind CSS v4 @source, design tokens and client component rules."
+---
+
+This is the native path: the real `gnome-ui` package with Base UI behavior and accessibility. The steps are the same everywhere; only the bundler glue differs.
+
+## What every setup needs
+
+1. `npm i gnome-ui` (peer dependencies: `react` and `react-dom` 19 or newer).
+2. Tailwind CSS v4 with `@import "tailwindcss"` and an `@source` line that points at `node_modules/gnome-ui/dist`.
+3. The design tokens (`:root`, `.dark`, optional `[data-theme]`) and the `@theme inline` color mapping. A complete copy-and-paste block is in [Getting started](/docs/getting-started#2-add-tailwind-and-the-tokens); the full token file is [`app/global.css`](https://github.com/VMASPAD/gnome-react-ui/blob/main/app/global.css).
+4. The Ubuntu and Ubuntu Mono fonts (optional but part of the look).
+5. Per-component imports: `import { Dialog } from "gnome-ui/dialog"`.
+
+## Next.js (App Router)
+
+Install the package and Tailwind's PostCSS plugin:
+
+```bash
+npm i gnome-ui
+npm i -D tailwindcss @tailwindcss/postcss
+```
+
+```js title="postcss.config.mjs"
+export default { plugins: { "@tailwindcss/postcss": {} } };
+```
+
+```css title="app/globals.css"
+@import "tailwindcss";
+@source "../node_modules/gnome-ui/dist";
+@custom-variant dark (&:is(.dark *));
+
+/* @theme inline { ... } and the :root / .dark token blocks: see Getting started */
+```
+
+Rules for the App Router:
+
+- The gnome-ui component modules start with `'use client'`, so you can import them from a **Server Component** as long as the props you pass are serializable.
+- Add `'use client'` to **your own** file when it holds state, event handlers or passes functions to compound components.
+- `transpilePackages` is not needed.
+
+```tsx title="app/page.tsx"
+import { Button } from "gnome-ui/button";
+
+export default function Page() {
+  return <Button className="h-9 rounded-xl bg-primary px-4 text-primary-foreground">Save</Button>;
+}
+```
+
+```tsx title="app/settings/dialog.tsx"
+"use client";
+
+import { Dialog } from "gnome-ui/dialog";
+
+export function SettingsDialog() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>Settings</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 bg-black/40" />
+        <Dialog.Popup className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl bg-popover p-6 text-popover-foreground">
+          <Dialog.Title>Settings</Dialog.Title>
+          <Dialog.Description>Manage your preferences.</Dialog.Description>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+```
+
+A step-by-step guide, including the `next/font` setup for Ubuntu, is in [`integrations/nextjs`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/nextjs). The Pages Router was not tested.
+
+## Vite
+
+```bash
+npm i gnome-ui
+npm i -D tailwindcss @tailwindcss/vite
+```
+
+```ts title="vite.config.ts"
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({ plugins: [react(), tailwindcss()] });
+```
+
+```css title="src/index.css"
+@import "tailwindcss";
+@source "../node_modules/gnome-ui/dist";
+@custom-variant dark (&:is(.dark *));
+
+/* @theme inline { ... } and the :root / .dark token blocks: see Getting started */
+```
+
+The complete, tested project is [`integrations/vite-react`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/vite-react): Button, Dialog and Tabs with dark mode and accent themes. It was validated with `gnome-ui@1.9.7`, Vite 7, Tailwind 4 and React 19 (`tsc --noEmit` and `vite build` pass). Tailwind v4 needs no `tailwind.config.js`.
+
+## Dark mode and accent themes
+
+```tsx
+document.documentElement.classList.toggle("dark");              // light and dark
+document.documentElement.dataset.theme = "violet";              // accent color
+```
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| :--- | :--- |
+| Utilities like `bg-primary` do nothing | The `@theme inline` mapping is missing, or the variables are not defined on `:root`. |
+| Default classes of Badge, Card, Breadcrumb, Label or Pagination are unstyled | Tailwind does not scan the package. Add `@source "../node_modules/gnome-ui/dist"` (adjust the relative path). |
+| `Functions cannot be passed directly to Client Components` in Next.js | A Server Component passed a function (an event handler, a function `className` or a render function) to a gnome-ui part. Move that markup to a file that starts with `'use client'`. |
+| Popups render below other content | Give your app root `isolation: isolate` or a stacking context, and make sure the popup has a `z-index`. |
+
+Continue with [Remix and React Router](/docs/frameworks/remix) or go back to the [support matrix](/docs/frameworks).

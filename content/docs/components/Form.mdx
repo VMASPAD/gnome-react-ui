@@ -1,22 +1,46 @@
 ---
-title: Form
-description: A native form element with consolidated error handling.
+title: "Form"
+description: "A native form element that consolidates validation and error handling, mapping client or server errors to named fields."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Form component" name="form">
+<ComponentPreview title="Form" name="form">
   <Form.FormDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/form`:
+
 ```tsx
-'use client';
+import { Form } from 'gnome-ui/form';
+```
+
+Source: [`data/components/form`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/form).
+
+## Usage
+
+```tsx
 import * as React from 'react';
 import { Form } from 'gnome-ui/form';
 import { Field } from 'gnome-ui/field';
 import { Button } from 'gnome-ui/button';
 import { User, Mail, Lock, Loader2, Check, AlertCircle } from 'lucide-react';
+
+const inputCls =
+  'h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive';
+
+const btnBase =
+  'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium leading-none transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50';
+
+const labelCls =
+  'text-xs font-semibold uppercase tracking-widest text-muted-foreground';
+
+const errorCls =
+  'flex items-center gap-1.5 text-xs text-destructive';
 
 export function FormDefault() {
   const [errors, setErrors] = React.useState<Record<string, string>>({});
@@ -48,32 +72,42 @@ export function FormDefault() {
         <p className="mt-0.5 text-xs text-muted-foreground">Use your Ubuntu account</p>
       </div>
 
-      <Form errors={errors} onFormSubmit={handleSubmit} className="flex flex-col gap-4 px-5 py-5">
+      <Form
+        errors={errors}
+        onFormSubmit={handleSubmit}
+        className="flex flex-col gap-4 px-5 py-5"
+      >
         <Field.Root name="email">
-          <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Email
-          </Field.Label>
+          <Field.Label className={labelCls}>Email</Field.Label>
           <div className="relative mt-1.5 flex items-center">
-            <Icons.Mail className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-            <Field.Control type="email" required placeholder="you@ubuntu.com" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+            <Mail className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+            <Field.Control
+              type="email"
+              required
+              placeholder="you@ubuntu.com"
+              className={inputCls}
+            />
           </div>
-          <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-            <Icons.AlertCircle className="size-3.5 shrink-0" />
+          <Field.Error className={`mt-1.5 ${errorCls}`}>
+            <AlertCircle className="size-3.5 shrink-0" />
             <Field.Error match="valueMissing">Email is required.</Field.Error>
             <Field.Error match="typeMismatch">Enter a valid email address.</Field.Error>
           </Field.Error>
         </Field.Root>
 
         <Field.Root name="password">
-          <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Password
-          </Field.Label>
+          <Field.Label className={labelCls}>Password</Field.Label>
           <div className="relative mt-1.5 flex items-center">
-            <Icons.Lock className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-            <Field.Control type="password" required placeholder="••••••••" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+            <Lock className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+            <Field.Control
+              type="password"
+              required
+              placeholder="••••••••"
+              className={inputCls}
+            />
           </div>
-          <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-            <Icons.AlertCircle className="size-3.5 shrink-0" />
+          <Field.Error className={`mt-1.5 ${errorCls}`}>
+            <AlertCircle className="size-3.5 shrink-0" />
             <Field.Error match="valueMissing">Password is required.</Field.Error>
           </Field.Error>
         </Field.Root>
@@ -82,11 +116,11 @@ export function FormDefault() {
           type="submit"
           disabled={loading}
           focusableWhenDisabled
-          className={`inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium leading-none transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 mt-1 h-10 w-full ${success ? 'bg-[oklch(0.55_0.15_150)] text-white' : 'bg-primary text-primary-foreground hover:brightness-95'} disabled:opacity-100 disabled:brightness-90`}
+          className={`${btnBase} mt-1 h-10 w-full ${success ? 'bg-success text-white' : 'bg-primary text-primary-foreground hover:brightness-95'} disabled:opacity-100 disabled:brightness-90`}
         >
-          {loading && <Icons.Loader2 className="size-4 shrink-0 animate-spin" />}
-          {success && <Icons.Check className="size-4 shrink-0" />}
-          {!loading && !success && <Icons.User className="size-4 shrink-0" />}
+          {loading && <Loader2 className="size-4 shrink-0 animate-spin" />}
+          {success && <Check className="size-4 shrink-0" />}
+          {!loading && !success && <User className="size-4 shrink-0" />}
           {loading ? 'Signing in…' : success ? 'Signed in!' : 'Sign in'}
         </Button>
       </Form>
@@ -95,8 +129,7 @@ export function FormDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Form } from 'gnome-ui/form';
@@ -111,23 +144,34 @@ import { Field } from 'gnome-ui/field';
 </Form>
 ```
 
-# Examples
+## Examples
 
-## On-blur validation
+### On-blur validation
 
 Uses `validationMode="onBlur"` to validate each field as the user tabs through the form, inspired by GNOME Settings profile editor.
 
-<ComponentPreview title="Form component" name="form">
+<ComponentPreview title="Form — On-blur validation" name="form">
   <Form.FormOnBlur />
 </ComponentPreview>
 
 ```tsx
-'use client';
 import * as React from 'react';
 import { Form } from 'gnome-ui/form';
 import { Field } from 'gnome-ui/field';
 import { Button } from 'gnome-ui/button';
 import { User, Mail, Globe, Loader2, Check, AlertCircle } from 'lucide-react';
+
+const inputCls =
+  'h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive';
+
+const btnBase =
+  'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium leading-none transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50';
+
+const labelCls =
+  'text-xs font-semibold uppercase tracking-widest text-muted-foreground';
+
+const errorCls =
+  'flex items-center gap-1.5 text-xs text-destructive';
 
 export function FormOnBlur() {
   const [errors, setErrors] = React.useState<Record<string, string>>({});
@@ -150,54 +194,77 @@ export function FormOnBlur() {
         <p className="mt-0.5 text-xs text-muted-foreground">Validates when you leave each field</p>
       </div>
 
-      <Form errors={errors} validationMode="onBlur" onFormSubmit={handleSubmit} className="flex flex-col gap-4 px-5 py-5">
+      <Form
+        errors={errors}
+        validationMode="onBlur"
+        onFormSubmit={handleSubmit}
+        className="flex flex-col gap-4 px-5 py-5"
+      >
         <div className="flex gap-3">
           <Field.Root name="firstname" className="flex-1">
-            <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">First name</Field.Label>
+            <Field.Label className={labelCls}>First name</Field.Label>
             <div className="relative mt-1.5 flex items-center">
-              <Icons.User className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-              <Field.Control required placeholder="Elena" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+              <User className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+              <Field.Control
+                required
+                placeholder="Elena"
+                className={inputCls}
+              />
             </div>
-            <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-              <Icons.AlertCircle className="size-3.5 shrink-0" />
+            <Field.Error className={`mt-1.5 ${errorCls}`}>
+              <AlertCircle className="size-3.5 shrink-0" />
               <Field.Error match="valueMissing">Required.</Field.Error>
             </Field.Error>
           </Field.Root>
 
           <Field.Root name="lastname" className="flex-1">
-            <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Last name</Field.Label>
+            <Field.Label className={labelCls}>Last name</Field.Label>
             <div className="relative mt-1.5 flex items-center">
-              <Icons.User className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-              <Field.Control required placeholder="Larsson" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+              <User className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+              <Field.Control
+                required
+                placeholder="Larsson"
+                className={inputCls}
+              />
             </div>
-            <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-              <Icons.AlertCircle className="size-3.5 shrink-0" />
+            <Field.Error className={`mt-1.5 ${errorCls}`}>
+              <AlertCircle className="size-3.5 shrink-0" />
               <Field.Error match="valueMissing">Required.</Field.Error>
             </Field.Error>
           </Field.Root>
         </div>
 
         <Field.Root name="email">
-          <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Email address</Field.Label>
+          <Field.Label className={labelCls}>Email address</Field.Label>
           <div className="relative mt-1.5 flex items-center">
-            <Icons.Mail className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-            <Field.Control type="email" required placeholder="elena@example.com" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+            <Mail className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+            <Field.Control
+              type="email"
+              required
+              placeholder="elena@example.com"
+              className={inputCls}
+            />
           </div>
-          <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-            <Icons.AlertCircle className="size-3.5 shrink-0" />
+          <Field.Error className={`mt-1.5 ${errorCls}`}>
+            <AlertCircle className="size-3.5 shrink-0" />
             <Field.Error match="valueMissing">Email is required.</Field.Error>
             <Field.Error match="typeMismatch">Enter a valid email.</Field.Error>
           </Field.Error>
         </Field.Root>
 
         <Field.Root name="website">
-          <Field.Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Website</Field.Label>
+          <Field.Label className={labelCls}>Website</Field.Label>
           <div className="relative mt-1.5 flex items-center">
-            <Icons.Globe className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
-            <Field.Control type="url" placeholder="https://example.com" pattern="https?://.*" className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 hover:border-ring/50 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-ring data-[field-invalid]:border-destructive data-[field-invalid]:focus:outline-destructive" />
+            <Globe className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+            <Field.Control
+              type="url"
+              placeholder="https://example.com"
+              pattern="https?://.*"
+              className={inputCls}
+            />
           </div>
-          <Field.Error className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
-            <Icons.AlertCircle className="size-3.5 shrink-0" />
+          <Field.Error className={`mt-1.5 ${errorCls}`}>
+            <AlertCircle className="size-3.5 shrink-0" />
             <Field.Error match="patternMismatch">Must start with http:// or https://</Field.Error>
           </Field.Error>
         </Field.Root>
@@ -206,11 +273,11 @@ export function FormOnBlur() {
           type="submit"
           disabled={loading}
           focusableWhenDisabled
-          className={`inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium leading-none transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 mt-1 h-10 w-full ${saved ? 'bg-[oklch(0.55_0.15_150)] text-white' : 'bg-primary text-primary-foreground hover:brightness-95'} disabled:opacity-100 disabled:brightness-90`}
+          className={`${btnBase} mt-1 h-10 w-full ${saved ? 'bg-success text-white' : 'bg-primary text-primary-foreground hover:brightness-95'} disabled:opacity-100 disabled:brightness-90`}
         >
-          {loading && <Icons.Loader2 className="size-4 shrink-0 animate-spin" />}
-          {saved && <Icons.Check className="size-4 shrink-0" />}
-          {!loading && !saved && <Icons.Check className="size-4 shrink-0" />}
+          {loading && <Loader2 className="size-4 shrink-0 animate-spin" />}
+          {saved && <Check className="size-4 shrink-0" />}
+          {!loading && !saved && <Check className="size-4 shrink-0" />}
           {loading ? 'Saving…' : saved ? 'Saved!' : 'Save changes'}
         </Button>
       </Form>
@@ -219,15 +286,6 @@ export function FormOnBlur() {
 }
 ```
 
-
-A native form element with consolidated error handling.
-Renders a `&lt;form&gt;` element.
-
-Documentation: [Base UI Form](https://base-ui.com/react/components/form)
-
-
-
-
 ## API reference
 
 A native form element with consolidated error handling.
@@ -235,15 +293,25 @@ Renders a `<form>` element.
 
 **Form Props:**
 
-| Prop           | Type                                                                                 | Default      | Description                                                                                                                                                                                                                                                |
-| :------------- | :----------------------------------------------------------------------------------- | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| errors         | `Errors`                                                                             | -            | Validation errors returned externally, typically after submission by a server or a form action.&#xA;This should be an object where keys correspond to the `name` attribute on `<Field.Root>`,&#xA;and values correspond to error(s) related to that field. |
-| actionsRef     | `RefObject<Form.Actions \| null>`                                                    | -            | A ref to imperative actions.\* `validate`: Validates all fields when called. Optionally pass a field name to validate a single field.                                                                                                                      |
-| onFormSubmit   | `((formValues: Record<string, any>, eventDetails: Form.SubmitEventDetails) => void)` | -            | Event handler called when the form is submitted.&#xA;`preventDefault()` is called on the native submit event when used.                                                                                                                                    |
-| validationMode | `FormValidationMode`                                                                 | `'onSubmit'` | Determines when the form should be validated.&#xA;The `validationMode` prop on `<Field.Root>` takes precedence over this.\* `onSubmit` (default): validates the field when the form is submitted, afterwards fields will re-validate on change.            |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| errors | `Errors` | - | Validation errors returned externally, typically after submission by a server or a form action. This should be an object where keys correspond to the `name` attribute on `<Field.Root>`, and values correspond to error(s) related to that field. |
+| actionsRef | `RefObject<Form.Actions \| null>` | - | A ref to imperative actions.<br />• `validate`: Validates all fields when called. Optionally pass a field name to validate a single field. |
+| onFormSubmit | `((formValues: Record<string, any>, eventDetails: Form.SubmitEventDetails) => void)` | - | Event handler called when the form is submitted. `preventDefault()` is called on the native submit event when used. |
+| validationMode | `FormValidationMode` | `'onSubmit'` | Determines when the form should be validated. The `validationMode` prop on `<Field.Root>` takes precedence over this.<br />• `onSubmit` (default): validates the field when the form is submitted, afterwards fields will re-validate on change.<br />• `onBlur`: validates a field when it loses focus.<br />• `onChange`: validates the field on every change to its value. |
+| className | `string \| ((state: Form.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Form.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Form.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
-- `onBlur`: validates a field when it loses focus.
-- `onChange`: validates the field on every change to its value. |
-  | className | `string \| ((state: Form.State) => string \| undefined)` | - | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state. |
-  | style | `CSSProperties \| ((state: Form.State) => CSSProperties \| undefined)` | - | - |
-  | render | `ReactElement \| ((props: HTMLProps, state: Form.State) => ReactElement)` | - | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+## Accessibility
+
+- Renders a native `<form>`: Enter submits from text inputs and the browser focuses the first invalid control.
+- Pass `errors` keyed by field `name` to surface server-side errors on the matching `Field.Error`.
+- `validationMode` controls when fields validate: on submit, on blur or on change.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Enter</kbd> | Submits the form from a text input. |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves between fields. |

@@ -1,0 +1,52 @@
+---
+title: "Frameworks"
+description: "Honest support matrix for gnome-ui: native React, Next.js, Vite and React Router, reference CSS components for Vue, Svelte and Angular, and a Flutter theme."
+---
+
+gnome-ui's behavior comes from [Base UI](https://base-ui.com), which is **React only**. That decides what each framework can get:
+
+- **React frameworks** use the real package.
+- **Other web frameworks** get the same look through a framework-free stylesheet and small reference components that implement the accessibility patterns by hand. They do not reuse Base UI behavior.
+- **Flutter** gets the design tokens as a Material 3 theme.
+
+## Support matrix
+
+| Framework | Level | What it includes | How it was validated | Limitations |
+| :--- | :--- | :--- | :--- | :--- |
+| [React](/docs/frameworks/react) 18+ | **Native** | The full `gnome-ui` package: every component, hooks and types | Powers this documentation site; Vitest suite in the repository | Components are headless: you add the styling with Tailwind classes and tokens |
+| [Next.js](/docs/frameworks/react#nextjs-app-router) (App Router) | **Native** | The same package; modules carry `'use client'`; setup guide in `integrations/nextjs` | This site runs on Next.js 16; a minimal app with a Server and a Client Component built with `gnome-ui@1.9.7` and Next.js 16.5 | Pages Router was not tested |
+| [Vite](/docs/frameworks/react#vite) + React | **Native** | Example project in `integrations/vite-react` (Tailwind v4, tokens, Button, Dialog, Tabs) | `tsc --noEmit` and `vite build` pass (`gnome-ui@1.9.7`, Vite 7) | Client-side rendering only in the example |
+| [Remix](/docs/frameworks/remix) (v2) | **Native** | Remix v2 is React Router v7; the example in `integrations/remix` uses framework mode with SSR | `react-router typegen`, `tsc` and `react-router build` pass; the server answered HTTP 200 with rendered markup | `gnome-ui@1.9.7` needs `ssr.noExternal: ["gnome-ui"]`. Remix 3 is a different, non-React framework and is not supported |
+| [React Router](/docs/frameworks/remix) 7+ | **Native** | Same example, framework mode (Vite plugin) | Same as above (`react-router@8.5`) | Data-router apps without Vite need the equivalent bundler setting |
+| [Vue](/docs/frameworks/vue) 3 | **Reference implementation (CSS + components, not Base UI behavior)** | `gnome-ui.css` and 13 SFCs: Button, Badge, Card parts, Input, Switch, Checkbox, Tabs | Every SFC compiles with `@vue/compiler-sfc`; `vue-tsc --noEmit` passes | No overlays (dialog, menu, popover, select); no browser test suite; not tried in Nuxt; not published to npm |
+| [Svelte](/docs/frameworks/svelte) 5 | **Reference implementation (CSS + components, not Base UI behavior)** | `gnome-ui.css` and 13 components with runes | `svelte/compiler` compiles all files with 0 warnings; `svelte-check` reports 0 errors | Svelte 5 only; no overlays; not tried in SvelteKit; not published to npm |
+| [Angular](/docs/frameworks/angular) 20+ | **Reference implementation (CSS + components, not Base UI behavior)** | `gnome-ui.css` and standalone directives and components using signals | `ngc` with `strictTemplates` compiles with 0 errors (Angular 22) | Not bundled with the Angular CLI or run in a browser; the switch has no `ControlValueAccessor`; no overlays |
+| [Flutter](/docs/frameworks/flutter) | **Theme only** | `gnome_theme.dart`: Material 3 `ThemeData` for light and dark with the gnome-ui colors, radii and widget themes | `flutter analyze` has no errors and a widget test builds an app with both themes | No widgets, only the theme; not run on a device; the Ubuntu font must be bundled by you |
+
+Not supported: Solid, Preact-specific builds, Web Components and any non-React runtime for Base UI behavior. If you need those today, use [`gnome-ui.css`](/gnome-ui.css) for the look and the accessibility notes on each component page for the behavior.
+
+## The shared stylesheet
+
+[`/gnome-ui.css`](/gnome-ui.css) is the single stylesheet behind the Vue, Svelte and Angular references. It is independent of Tailwind and any framework, and contains:
+
+- the design tokens (`:root`, `.dark`, `data-theme` with 15 accent themes),
+- `gnome-*` component classes for button, badge, card, input, switch, checkbox, separator, tabs, alert, avatar, progress, tooltip, breadcrumb and pagination,
+- state styling driven by the same attributes Base UI emits (`data-checked`, `data-disabled`, `aria-current`, ...), focus rings, `prefers-reduced-motion` and logical properties for RTL.
+
+```html
+<link rel="stylesheet" href="https://gnome-react-ui.vercel.app/gnome-ui.css" />
+<html lang="en" class="gnome-root" data-theme="violet">...</html>
+```
+
+It requires `oklch()` and `color-mix()` (all evergreen browsers since 2023), has no fallback for older ones, and is styling only: focus management, portals and open state are your responsibility.
+
+## Choose your path
+
+<Cards>
+  <Card title="React, Next.js and Vite" description="The native package: install, Tailwind v4 setup, client components." href="/docs/frameworks/react" />
+  <Card title="Remix and React Router" description="Framework mode with SSR and the ssr.noExternal note." href="/docs/frameworks/remix" />
+  <Card title="Vue 3" description="Copy-and-paste components built on gnome-ui.css." href="/docs/frameworks/vue" />
+  <Card title="Svelte 5" description="Runes-based components built on gnome-ui.css." href="/docs/frameworks/svelte" />
+  <Card title="Angular" description="Standalone directives and signal components." href="/docs/frameworks/angular" />
+  <Card title="Flutter" description="Material 3 theme with the gnome-ui palette." href="/docs/frameworks/flutter" />
+</Cards>

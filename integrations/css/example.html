@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="gnome-root">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gnome-ui.css — plain HTML example</title>
+  <!-- Canonical file: public/gnome-ui.css (served at /gnome-ui.css by the docs site). -->
+  <link rel="stylesheet" href="../../public/gnome-ui.css" />
+  <style>
+    body { margin: 0; padding: 2rem; max-inline-size: 60rem; margin-inline: auto; display: grid; gap: 2rem; }
+    section { display: grid; gap: 0.75rem; }
+    h2 { margin: 0; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-foreground); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="toolbar" aria-label="Appearance">
+    <button class="gnome-button gnome-button--outline gnome-button--sm" id="toggle-dark" type="button">Toggle dark</button>
+    <label class="gnome-label" for="theme">Theme</label>
+    <select class="gnome-input" id="theme" style="inline-size:auto;block-size:2rem;padding-block:0">
+      <option value="">orange (default)</option>
+      <option>cyan</option><option>green</option><option>red</option><option>black</option>
+      <option>white</option><option>violet</option><option>yellow</option><option>gray</option>
+      <option>rose</option><option>indigo</option><option>teal</option><option>emerald</option>
+      <option>amber</option><option>fuchsia</option><option>lime</option>
+    </select>
+  </header>
+
+  <section aria-labelledby="h-button">
+    <h2 id="h-button">Button</h2>
+    <div class="row">
+      <button class="gnome-button" type="button">Primary</button>
+      <button class="gnome-button gnome-button--secondary" type="button">Secondary</button>
+      <button class="gnome-button gnome-button--outline" type="button">Outline</button>
+      <button class="gnome-button gnome-button--ghost" type="button">Ghost</button>
+      <button class="gnome-button gnome-button--destructive" type="button">Delete</button>
+      <button class="gnome-button" type="button" disabled>Disabled</button>
+    </div>
+    <div class="row">
+      <button class="gnome-button gnome-button--xs" type="button">XS</button>
+      <button class="gnome-button gnome-button--sm" type="button">SM</button>
+      <button class="gnome-button" type="button">MD</button>
+      <button class="gnome-button gnome-button--lg" type="button">LG</button>
+      <button class="gnome-button gnome-button--xl" type="button">XL</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-badge">
+    <h2 id="h-badge">Badge</h2>
+    <div class="row">
+      <span class="gnome-badge">Default</span>
+      <span class="gnome-badge gnome-badge--primary">Primary</span>
+      <span class="gnome-badge gnome-badge--secondary">Secondary</span>
+      <span class="gnome-badge gnome-badge--success">Success</span>
+      <span class="gnome-badge gnome-badge--warning">Warning</span>
+      <span class="gnome-badge gnome-badge--destructive">Destructive</span>
+      <span class="gnome-badge gnome-badge--outline">Outline</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-card">
+    <h2 id="h-card">Card, input, textarea, switch, checkbox</h2>
+    <div class="gnome-card" style="max-inline-size:28rem">
+      <div class="gnome-card-header">
+        <h3 class="gnome-card-title">Profile</h3>
+        <p class="gnome-card-description">Plain HTML, no framework.</p>
+      </div>
+      <div class="gnome-card-content" style="display:grid;gap:1rem">
+        <div class="gnome-field">
+          <label class="gnome-label" for="name">Name</label>
+          <input class="gnome-input" id="name" placeholder="Ada Lovelace" aria-describedby="name-hint" />
+          <p class="gnome-field-description" id="name-hint">Shown on your public profile.</p>
+        </div>
+        <div class="gnome-field">
+          <label class="gnome-label" for="email">Email</label>
+          <input class="gnome-input" id="email" value="not-an-email" aria-invalid="true" aria-describedby="email-err" />
+          <p class="gnome-field-error" id="email-err">Enter a valid email address.</p>
+        </div>
+        <div class="gnome-field">
+          <label class="gnome-label" for="bio">Bio</label>
+          <textarea class="gnome-textarea" id="bio" rows="3"></textarea>
+        </div>
+        <div class="row">
+          <button class="gnome-switch" id="notify" type="button" role="switch" aria-checked="true" data-checked>
+            <span class="gnome-switch-thumb" aria-hidden="true"></span>
+          </button>
+          <label class="gnome-label" for="notify">Notifications</label>
+        </div>
+        <div class="row">
+          <input class="gnome-checkbox" id="terms" type="checkbox" checked />
+          <label class="gnome-label" for="terms">Accept terms</label>
+          <input class="gnome-checkbox" id="partial" type="checkbox" />
+          <label class="gnome-label" for="partial">Indeterminate</label>
+          <input class="gnome-checkbox" id="off" type="checkbox" disabled />
+          <label class="gnome-label" for="off">Disabled</label>
+        </div>
+      </div>
+      <div class="gnome-card-footer">
+        <button class="gnome-button" type="button">Save</button>
+        <button class="gnome-button gnome-button--ghost" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tabs">
+    <h2 id="h-tabs">Tabs and separator</h2>
+    <div class="gnome-tabs" style="max-inline-size:28rem">
+      <div class="gnome-tabs-list" role="tablist" aria-label="Sections">
+        <button class="gnome-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" type="button">Overview</button>
+        <button class="gnome-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Activity</button>
+        <button class="gnome-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button" disabled>Billing</button>
+      </div>
+      <div class="gnome-tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">Overview content.</div>
+      <div class="gnome-tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>Activity content.</div>
+      <div class="gnome-tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>Billing content.</div>
+    </div>
+    <hr class="gnome-separator" />
+    <div class="row" style="block-size:1.5rem">
+      <span>Left</span><div class="gnome-separator" role="separator" aria-orientation="vertical"></div><span>Right</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-feedback">
+    <h2 id="h-feedback">Alert, avatar, progress, tooltip</h2>
+    <div class="gnome-alert gnome-alert--warning" role="alert">
+      <p class="gnome-alert-title">Heads up</p>
+      <p class="gnome-alert-description">Your trial ends in 3 days.</p>
+    </div>
+    <div class="gnome-alert gnome-alert--destructive" role="alert">
+      <p class="gnome-alert-title">Something went wrong</p>
+      <p class="gnome-alert-description">The file could not be saved.</p>
+    </div>
+    <div class="row">
+      <span class="gnome-avatar gnome-avatar--sm"><span class="gnome-avatar-fallback">AL</span></span>
+      <span class="gnome-avatar"><span class="gnome-avatar-fallback">GH</span></span>
+      <span class="gnome-avatar gnome-avatar--lg"><span class="gnome-avatar-fallback">UB</span></span>
+      <span class="gnome-tooltip">
+        <button class="gnome-button gnome-button--outline gnome-button--icon" type="button" aria-label="Help" aria-describedby="tip-1">?</button>
+        <span class="gnome-tooltip-content" role="tooltip" id="tip-1">Opens the help center</span>
+      </span>
+    </div>
+    <div class="gnome-progress" role="progressbar" aria-label="Upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--gnome-progress:60%">
+      <span class="gnome-progress-indicator"></span>
+    </div>
+    <div class="gnome-progress" role="progressbar" aria-label="Loading" data-indeterminate>
+      <span class="gnome-progress-indicator"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-nav">
+    <h2 id="h-nav">Breadcrumb and pagination</h2>
+    <nav class="gnome-breadcrumb" aria-label="Breadcrumb">
+      <ol class="gnome-breadcrumb-list">
+        <li class="gnome-breadcrumb-item"><a class="gnome-breadcrumb-link" href="#">Home</a></li>
+        <li class="gnome-breadcrumb-item"><a class="gnome-breadcrumb-link" href="#">Docs</a></li>
+        <li class="gnome-breadcrumb-item"><a class="gnome-breadcrumb-link" href="#" aria-current="page">Frameworks</a></li>
+      </ol>
+    </nav>
+    <nav class="gnome-pagination" aria-label="Pagination">
+      <ul class="gnome-pagination-list">
+        <li><a class="gnome-pagination-link" href="#" aria-label="Previous page" aria-disabled="true">&lsaquo;</a></li>
+        <li><a class="gnome-pagination-link" href="#" aria-current="page">1</a></li>
+        <li><a class="gnome-pagination-link" href="#">2</a></li>
+        <li><a class="gnome-pagination-link" href="#">3</a></li>
+        <li><a class="gnome-pagination-link" href="#" aria-label="Next page">&rsaquo;</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('toggle-dark').addEventListener('click', () => root.classList.toggle('dark'));
+    document.getElementById('theme').addEventListener('change', (e) => {
+      if (e.target.value) root.dataset.theme = e.target.value; else delete root.dataset.theme;
+    });
+    // Switch: keep aria-checked and data-checked in sync.
+    document.getElementById('partial').indeterminate = true; // DOM property, not an attribute
+    const sw = document.getElementById('notify');
+    sw.addEventListener('click', () => {
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      sw.toggleAttribute('data-checked', on);
+    });
+    // Tabs: minimal click + arrow-key handling.
+    const tabs = [...document.querySelectorAll('[role=tab]:not([disabled])')];
+    function select(tab) {
+      for (const t of document.querySelectorAll('[role=tab]')) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      }
+      tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length]); }
+      });
+    });
+  </script>
+</body>
+</html>

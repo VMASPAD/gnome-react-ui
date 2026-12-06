@@ -1,0 +1,171 @@
+---
+title: "Getting started"
+description: "Install gnome-ui, set up Tailwind CSS v4 and the GNOME design tokens, and render your first accessible component in a React app."
+---
+
+gnome-ui is an npm package of **unstyled, accessible React components** (built on Base UI) plus a set of **design tokens** (CSS variables) for the GNOME and Ubuntu Orange look. You install the package, add the tokens to your CSS, and style each component with Tailwind classes that use those tokens.
+
+Using Vue, Svelte, Angular or Flutter? gnome-ui does not run there. Read [Frameworks](/docs/frameworks) for what is available and what it covers.
+
+## 1. Install
+
+```bash
+npm i gnome-ui
+```
+
+Requirements: `react` and `react-dom` 19 or newer (peer dependencies) and a bundler that understands ES modules. The examples use Tailwind CSS v4, which is not a dependency of the package.
+
+```bash
+npm i -D tailwindcss @tailwindcss/postcss   # Next.js, Remix / React Router with PostCSS
+npm i -D tailwindcss @tailwindcss/vite      # Vite
+```
+
+## 2. Add Tailwind and the tokens
+
+Create or edit your global stylesheet. The first line loads Tailwind, `@source` tells Tailwind to scan the package for class names, and `@theme inline` maps the CSS variables to utilities such as `bg-primary` and `text-muted-foreground`.
+
+```css title="app/globals.css"
+@import "tailwindcss";
+@source "../node_modules/gnome-ui/dist";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.002 74);
+  --foreground: oklch(0.25 0.01 300);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.01 300);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.01 300);
+  --primary: oklch(0.61 0.18 35); /* Ubuntu Orange */
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.94 0.005 300);
+  --secondary-foreground: oklch(0.25 0.01 300);
+  --muted: oklch(0.94 0.005 300);
+  --muted-foreground: oklch(0.5 0.01 300);
+  --accent: oklch(0.94 0.005 300);
+  --accent-foreground: oklch(0.61 0.18 35);
+  --destructive: oklch(0.55 0.18 25);
+  --border: oklch(0.85 0.01 300);
+  --input: oklch(0.85 0.01 300);
+  --ring: oklch(0.61 0.18 35);
+}
+
+.dark {
+  --background: oklch(0.17 0.02 330);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.22 0.02 330);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.22 0.02 330);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.65 0.18 35);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.28 0.02 330);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.28 0.02 330);
+  --muted-foreground: oklch(0.74 0.01 330);
+  --accent: oklch(0.28 0.02 330);
+  --accent-foreground: oklch(0.65 0.18 35);
+  --destructive: oklch(0.6 0.18 25);
+  --border: oklch(0.38 0.02 330);
+  --input: oklch(0.36 0.02 330);
+  --ring: oklch(0.65 0.18 35);
+}
+```
+
+This is a trimmed copy of the tokens. The complete set (success and warning colors, chart colors, and the 15 accent themes) lives in [`app/global.css`](https://github.com/VMASPAD/gnome-react-ui/blob/main/app/global.css) and is explained in [Theming and tokens](/docs/theming-and-tokens).
+
+<Callout type="info" title="Why @source?">
+  A few components (Badge, Breadcrumb, Card, Label, Pagination) ship default Tailwind classes that are merged with your own `className`. Tailwind only generates classes it can see, so it must scan the package. The line is harmless for the other components.
+</Callout>
+
+## 3. Load the Ubuntu fonts
+
+gnome-ui uses **Ubuntu** for UI text and **Ubuntu Mono** for code. With Next.js:
+
+```tsx title="app/layout.tsx"
+import "./globals.css";
+import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+
+const ubuntu = Ubuntu({ variable: "--font-ubuntu", subsets: ["latin"], weight: ["300", "400", "500", "700"], display: "swap" });
+const ubuntuMono = Ubuntu_Mono({ variable: "--font-ubuntu-mono", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${ubuntu.variable} ${ubuntuMono.variable}`}>
+      <body className="font-sans">{children}</body>
+    </html>
+  );
+}
+```
+
+For Vite and React Router, link the fonts from Google Fonts in your HTML head; see the [React guides](/docs/frameworks/react) and [React Router guide](/docs/frameworks/remix).
+
+## 4. Use a component
+
+Import each component from its own entry point, `gnome-ui/<component>`:
+
+```tsx
+import { Button } from "gnome-ui/button";
+
+export function SaveButton() {
+  return (
+    <Button className="inline-flex h-9 items-center justify-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50">
+      Save changes
+    </Button>
+  );
+}
+```
+
+Compound components expose their parts as a namespace:
+
+```tsx
+import { Dialog } from "gnome-ui/dialog";
+
+<Dialog.Root>
+  <Dialog.Trigger>Open</Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop />
+    <Dialog.Popup>
+      <Dialog.Title>Title</Dialog.Title>
+      <Dialog.Description>Description</Dialog.Description>
+      <Dialog.Close>Close</Dialog.Close>
+    </Dialog.Popup>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+## 5. Dark mode and accent colors
+
+- **Dark mode:** add the `dark` class to `<html>`. The tokens above switch automatically.
+- **Accent color:** set `data-theme="violet"` (or `cyan`, `green`, `red`, `teal`, ...) on `<html>`. See [Theming and tokens](/docs/theming-and-tokens#color-themes).
+
+## Next steps
+
+<Cards>
+  <Card title="Browse components" description="Live previews, code, API tables, accessibility and keyboard notes for every component." href="/docs/components" />
+  <Card title="Use it in your framework" description="Next.js, Vite, React Router (Remix), plus the Vue, Svelte, Angular and Flutter options." href="/docs/frameworks" />
+  <Card title="Work with AI assistants" description="llms.txt, per-page Markdown, the component registry and AGENTS.md." href="/docs/ai" />
+</Cards>

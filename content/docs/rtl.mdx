@@ -1,0 +1,84 @@
+---
+title: "RTL support"
+description: "Build right-to-left layouts with gnome-ui: the dir attribute, DirectionProvider for component behavior, and Tailwind logical utilities."
+---
+
+Right-to-left (RTL) support has three parts: the document direction, the direction that components use for keyboard and positioning logic, and direction-aware styling.
+
+## 1. Set the document direction
+
+Use the native `dir` attribute. It works on the whole page or on a subtree, and no JavaScript is required.
+
+```tsx title="app/layout.tsx"
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+```tsx
+<section dir="rtl">
+  <p>هذا النص يُعرض من اليمين إلى اليسار</p>
+</section>
+```
+
+Inline content in the other direction (for example code in an Arabic page) can be isolated with `dir="ltr"`.
+
+## 2. Tell components the direction
+
+Keyboard navigation (Arrow Left and Arrow Right in tabs, menus, sliders and toolbars) and popup placement depend on the reading direction. Wrap the app, or the RTL subtree, in `DirectionProvider`:
+
+```tsx
+import { DirectionProvider } from "gnome-ui/direction-provider";
+
+export function App({ children }: { children: React.ReactNode }) {
+  return <DirectionProvider direction="rtl">{children}</DirectionProvider>;
+}
+```
+
+`direction` accepts `"ltr"` (default) or `"rtl"`. You can read the current value with the `useDirection` hook exported from the same entry point.
+
+## 3. Style with logical properties
+
+Prefer Tailwind's logical utilities so spacing and alignment follow the direction:
+
+| Instead of | Use |
+| :--- | :--- |
+| `ml-2`, `mr-2` | `ms-2`, `me-2` |
+| `pl-3`, `pr-3` | `ps-3`, `pe-3` |
+| `left-0`, `right-0` | `start-0`, `end-0` |
+| `text-left`, `text-right` | `text-start`, `text-end` |
+
+For icons that point in a direction, flip them with the `rtl:` variant, for example `rtl:-scale-x-100`. The `Pagination` chevrons already do this.
+
+## Toggle direction at runtime
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DirectionProvider } from "gnome-ui/direction-provider";
+
+export function DirectionToggle({ children }: { children: React.ReactNode }) {
+  const [rtl, setRtl] = useState(false);
+  const direction = rtl ? "rtl" : "ltr";
+
+  return (
+    <div dir={direction}>
+      <DirectionProvider direction={direction}>
+        <button type="button" onClick={() => setRtl((value) => !value)}>
+          Toggle direction
+        </button>
+        {children}
+      </DirectionProvider>
+    </div>
+  );
+}
+```
+
+## Reference implementations
+
+The framework-free [`gnome-ui.css`](/gnome-ui.css) uses logical properties, so it follows `dir="rtl"` without extra classes, and the Vue, Svelte and Angular tabs mirror their arrow keys.

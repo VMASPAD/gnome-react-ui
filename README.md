@@ -1,88 +1,54 @@
 <div align="center">
 
-<img src="https://gnome-react-ui.vercel.app/icon.svg" alt="GnomeUI" width="64" height="64" />
+<img src="https://gnome-react-ui.vercel.app/icon.svg" alt="gnome-ui" width="64" height="64" />
 
+# gnome-ui
 
-# GnomeUI
+**Accessible React components with GNOME and Ubuntu Orange design tokens.**
 
-**Beautifully designed React components inspired by the GNOME Human Interface Guidelines.**
+Headless components built on Base UI, styled with Tailwind CSS and CSS variables. Open source.
 
-Copy and paste into your app. Accessible. Customizable. Open Source.
-
-[![npm version](https://img.shields.io/npm/v/gnome-react-ui?color=%23E95420&labelColor=%231a1a2e&style=flat-square)](https://www.npmjs.com/package/gnome-ui)
+[![npm version](https://img.shields.io/npm/v/gnome-ui?color=%23E95420&labelColor=%231a1a2e&style=flat-square)](https://www.npmjs.com/package/gnome-ui)
 [![License](https://img.shields.io/badge/license-MIT-blue?color=%23E95420&labelColor=%231a1a2e&style=flat-square)](./LICENSE)
 [![Built with Base UI](https://img.shields.io/badge/built%20with-Base%20UI-orange?color=%23E95420&labelColor=%231a1a2e&style=flat-square)](https://base-ui.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-native-3178C6?labelColor=%231a1a2e&style=flat-square)](https://www.typescriptlang.org)
 
-[Website](https://gnome-react-ui.vercel.app) · [Documentation](https://gnome-react-ui.vercel.app/docs) · [Report a bug](https://github.com/your-org/gnome-react-ui/issues)
+[Website](https://gnome-react-ui.vercel.app) · [Documentation](https://gnome-react-ui.vercel.app/docs) · [Frameworks](https://gnome-react-ui.vercel.app/docs/frameworks) · [Report a bug](https://github.com/VMASPAD/gnome-react-ui/issues)
 
 </div>
 
-<img src="./image.png" alt="GnomeUI"  />
----
-
-## What is GnomeUI?
-
-GnomeUI is a component library for React that brings the aesthetics and principles of the [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/) to the web. It is built on top of [Base UI](https://base-ui.com) primitives and styled with Tailwind CSS using the Ubuntu/Yaru color system — Ubuntu Orange as the primary accent, aubergine for dark surfaces, and a clean off-white for light mode.
-
-Components are **not installed as a black-box package** — they are copied directly into your project so you own every line of code.
-
----
-## Roadmap Page
-
-- [ ] Page Blocks
-- [x] Page Themes
-- [x] Card component
-- [x] Badge component
-- [x] RTL support
-- [ ] CLI
-
-## Features
-
-- **GNOME aesthetics** — follows the GNOME Human Interface Guidelines for a native, consistent look.
-- **Modular architecture** — built on Base UI primitives, giving you full control over behavior and accessibility.
-- **Accessible by default** — adheres to WAI-ARIA standards for a seamless experience for everyone.
-- **TypeScript native** — strictly typed components for a robust and safe development experience.
-- **Tailwind CSS** — styled with utility classes and CSS custom properties; easy to customize.
-- **Dark mode** — light and dark themes out of the box using OKLCH color tokens.
-- **Zero lock-in** — copy the source, own it, change it. No opaque dependencies.
+<img src="./image.png" alt="gnome-ui documentation site" />
 
 ---
 
-## Quick Start
+## What is gnome-ui?
 
-### 1. Initialize your project
+gnome-ui brings the look of the [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/) to the web. It is an **npm package of headless React components** derived from [Base UI](https://base-ui.com), plus a **design-token system** in the Ubuntu/Yaru palette: Ubuntu Orange as the accent, aubergine for dark surfaces and a warm off-white for light mode.
+
+How you use it:
+
+- **Install the package** (`npm i gnome-ui`) and import each component from its own entry point (`gnome-ui/button`, `gnome-ui/dialog`, ...).
+- **Style it with Tailwind CSS v4** classes that use the tokens (`bg-primary`, `text-foreground`, `border-border`). The docs show a complete styled example for every component.
+- **Not a React app?** The framework-free [`gnome-ui.css`](./public/gnome-ui.css) and the reference components in [`integrations/`](./integrations) give you the same look in Vue, Svelte and Angular, and `gnome_theme.dart` themes a Flutter app. See the compatibility table below for exactly what each one covers.
+
+## Quick start
 
 ```bash
-npx gnome-ui@latest init
+npm i gnome-ui
 ```
-
-This sets up the required Tailwind config, CSS tokens, and project structure.
-
-### 2. Add components
-
-```bash
-npx gnome-ui@latest add button card dialog
-```
-
-Components are copied directly into your `components/` directory.
-
-### 3. Use them
 
 ```tsx
-import { Button } from '@/components/button';
-import { Dialog } from '@/components/dialog';
+import { Dialog } from "gnome-ui/dialog";
 
-export function MyPage() {
+export function Example() {
   return (
     <Dialog.Root>
-      <Dialog.Trigger>
-        <Button>Open dialog</Button>
-      </Dialog.Trigger>
+      <Dialog.Trigger className="h-9 rounded-xl bg-primary px-4 text-primary-foreground">Open dialog</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Backdrop />
-        <Dialog.Popup>
+        <Dialog.Backdrop className="fixed inset-0 bg-black/40" />
+        <Dialog.Popup className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-popover p-6 text-popover-foreground">
           <Dialog.Title>Hello, GNOME</Dialog.Title>
+          <Dialog.Description>A modal dialog with focus trapping and an accessible name.</Dialog.Description>
           <Dialog.Close>Close</Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
@@ -91,101 +57,117 @@ export function MyPage() {
 }
 ```
 
----
+You also need Tailwind CSS v4 and the tokens in your CSS. The step-by-step setup is in [Getting started](https://gnome-react-ui.vercel.app/docs/getting-started).
 
 ## Requirements
 
 | Dependency | Version |
-|---|---|
-| React | ≥ 18 |
-| Next.js | ≥ 14 (App Router) |
-| Tailwind CSS | ≥ 3.4 |
-| TypeScript | ≥ 5 (recommended) |
+| :--- | :--- |
+| React and React DOM | 19 or newer (peer dependencies) |
+| Tailwind CSS | 4 (the examples use v4 syntax: `@import "tailwindcss"`, `@theme inline`, `@source`) |
+| TypeScript | 5 recommended (the package ships types) |
 
----
+## Compatibility
 
-## Available Components
+| Framework | Level | What you get | Validated by |
+| :--- | :--- | :--- | :--- |
+| React, Next.js (App Router), Vite, Remix v2 / React Router v7 | **Native** | The full `gnome-ui` package | The docs site itself; example projects in [`integrations/`](./integrations) checked with `tsc`, `vite build` and `react-router build`, and a minimal Next.js app built with `next build` |
+| Vue 3, Svelte 5, Angular | **Reference implementation (CSS + components, not Base UI behavior)** | `gnome-ui.css` and copy-and-paste components (button, badge, card, input, switch, checkbox, tabs) | Compiled and type-checked with `@vue/compiler-sfc` and `vue-tsc`, `svelte/compiler` and `svelte-check`, `ngc`. Not run in browser tests. No overlays |
+| Flutter | **Theme only** | `public/gnome_theme.dart`, a Material 3 `ThemeData` with the gnome-ui colors | `flutter analyze` (no errors) and a widget test. No widgets |
 
-| Component | Description |
-|---|---|
-| **Accordion** | Expandable sections with animated panels |
-| **Alert Dialog** | Blocking confirmation dialogs |
-| **Autocomplete** | Searchable input with suggestion popups |
-| **Avatar** | User image with initials / icon fallback |
-| **Button** | Versatile button with loading and disabled states |
-| **Checkbox** | Single and grouped checkbox controls |
-| **Collapsible** | Animated show/hide panel |
-| **Dialog** | Modal and non-modal popup windows |
-| **Drawer** | Slide-in panel with snap points and swipe support |
-| **Field** | Form field with label, control, and error |
-| **Form** | Native form with consolidated validation and error handling |
-| **Input** | Styled text input |
-| **Menu** | Dropdown and context menus |
-| **Menubar** | Application-style menu bar |
-| **Meter** | Visual gauge for scalar values |
-| **Navigation Menu** | Full navigation bar with dropdowns |
-| **Number Field** | Numeric input with increment / decrement |
-| **Popover** | Contextual floating panel |
-| **Preview Card** | Hover card with rich content preview |
-| **Progress** | Linear and indeterminate progress bars |
-| **Radio** | Single-select radio group |
-| **Scroll Area** | Custom-styled scrollable container |
-| **Select** | Native-feeling dropdown selector |
-| **Separator** | Visual divider |
-| **Slider** | Range and single-value sliders |
-| **Switch** | Toggle on/off control |
-| **Tabs** | Tabbed navigation with animated indicator |
-| **Toast** | Unobtrusive notification system |
-| **Toggle** | Stateful icon button |
-| **Toggle Group** | Exclusive or multi-select toggle set |
-| **Toolbar** | Grouped action button bar |
-| **Tooltip** | Hover/focus hint with arrow and rich variant |
+Base UI is React-only, so Vue, Svelte and Angular cannot reuse its behavior. Details, limitations and setup guides: [docs/frameworks](https://gnome-react-ui.vercel.app/docs/frameworks).
 
----
+## Components
+
+**40 components**, each documented with live previews, API tables, accessibility and keyboard notes.
+
+| Category | Components |
+| :--- | :--- |
+| Actions | Button, Toggle (and Toggle Group), Toolbar |
+| Forms | Field, Fieldset, Form, Label, Input, Textarea, Number Field, Checkbox, Radio, Switch, Slider, Select, Combobox, Autocomplete |
+| Display | Avatar, Badge, Card, Meter, Progress, Separator |
+| Navigation | Breadcrumb, Pagination, Tabs, Navigation Menu, Menubar, Menu, Context Menu |
+| Overlays | Dialog, Alert Dialog, Drawer, Popover, Preview Card, Tooltip, Toast |
+| Layout and disclosure | Accordion, Collapsible, Scroll Area |
+
+Browse them at [gnome-react-ui.vercel.app/docs/components](https://gnome-react-ui.vercel.app/docs/components).
 
 ## Theming
 
-GnomeUI uses CSS custom properties in OKLCH color space. The defaults follow the Ubuntu/Yaru palette:
+Components read semantic CSS variables in OKLCH. The defaults follow the Ubuntu/Yaru palette:
 
 ```css
-/* app.css or globals.css */
 :root {
-  --primary:            oklch(0.61 0.18 35);   /* Ubuntu Orange */
-  --primary-foreground: oklch(1.00 0.00 0);
-  --background:         oklch(0.99 0.00 0);
-  --foreground:         oklch(0.18 0.02 330);
-  --card:               oklch(0.98 0.00 0);
-  --border:             oklch(0.90 0.01 330);
-  --ring:               oklch(0.61 0.18 35);
-  --muted:              oklch(0.95 0.005 330);
-  --muted-foreground:   oklch(0.55 0.015 330);
-  --accent:             oklch(0.95 0.005 330);
-  --destructive:        oklch(0.55 0.20 25);
+  --primary: oklch(0.61 0.18 35); /* Ubuntu Orange */
+  --primary-foreground: oklch(0.98 0 0);
+  --background: oklch(0.985 0.002 74);
+  --foreground: oklch(0.25 0.01 300);
+  --border: oklch(0.85 0.01 300);
+  --ring: oklch(0.61 0.18 35);
 }
 
 .dark {
-  --background:  oklch(0.20 0.02 330);   /* Aubergine */
-  --foreground:  oklch(0.95 0.01 330);
-  --card:        oklch(0.24 0.02 330);
-  --border:      oklch(0.30 0.02 330);
+  --background: oklch(0.17 0.02 330); /* aubergine */
+  --foreground: oklch(0.97 0 0);
+  --border: oklch(0.38 0.02 330);
 }
 ```
 
-Override any token in your own CSS to customize the entire library at once.
+Dark mode is the `dark` class on `<html>`. Fifteen accent themes are available with `data-theme="violet"` (and `cyan`, `green`, `red`, `teal`, ...). The full token set is in [`app/global.css`](./app/global.css) and documented in [Theming and tokens](https://gnome-react-ui.vercel.app/docs/theming-and-tokens).
 
----
+## For AI assistants
 
-## Design principles
+The docs are published in machine-readable forms:
 
-GnomeUI follows the same design language as the GNOME desktop:
+| Resource | Purpose |
+| :--- | :--- |
+| [`/llms.txt`](https://gnome-react-ui.vercel.app/llms.txt) | Short index with links to every page as Markdown |
+| [`/llms-full.txt`](https://gnome-react-ui.vercel.app/llms-full.txt) | All pages in a single Markdown file |
+| `/docs/<page>.mdx` | Any docs page as Markdown, for example `/docs/components/Button.mdx` |
+| [`/registry.json`](https://gnome-react-ui.vercel.app/registry.json) | JSON index of components: imports, parts, dependencies, accessibility, keyboard |
+| [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md) | Repository guide for coding agents |
 
-- **Clarity** — every element serves a purpose. No decoration for its own sake.
-- **Consistency** — uniform spacing (`0.5rem` radius base), transition durations (`150–250ms`), and focus rings.
-- **Accessibility** — keyboard navigation, focus-visible outlines, ARIA roles, and `data-*` state attributes on every component.
-- **Ubuntu Orange** — `oklch(0.61 0.18 35)` as the single accent color for CTAs, focus rings, and active states.
+Prompts and setup for Claude, Cursor and Copilot: [docs/ai](https://gnome-react-ui.vercel.app/docs/ai).
 
----
+## Repository layout
+
+| Path | What it is |
+| :--- | :--- |
+| `data/components` | Source of truth of every component (edit here) |
+| `data/docs/demos` | Live examples used by the docs |
+| `package/gnome-ui` | The npm package, generated from `data/` by `scripts/sync-package.mjs` |
+| `content/docs` | MDX documentation |
+| `app`, `components`, `lib` | The docs site (Next.js App Router, Fumadocs, Tailwind v4) |
+| `integrations` | Example projects and reference components per framework |
+| `public` | `gnome-ui.css`, `gnome_theme.dart`, `registry.json` |
+
+## Development
+
+```bash
+npm install
+npm run dev              # docs site at http://localhost:3000
+npm run typecheck        # site, library and tests
+npm test                 # Vitest
+npm run sync:package     # regenerate package/gnome-ui/src from data/
+npm run build:package    # sync, compile and verify the npm package
+npm run build            # production build of the docs site
+node scripts/generate-registry.mjs   # regenerate public/registry.json
+node scripts/generate-gnome-ui-css.mjs   # regenerate public/gnome-ui.css after a token change
+node scripts/check-docs-links.mjs    # check internal links in content/
+```
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
+
+## Roadmap
+
+- [x] Themes page and 15 accent themes
+- [x] Card, Badge, Breadcrumb, Pagination components
+- [x] RTL support (`DirectionProvider` and logical properties)
+- [x] Reference components for Vue, Svelte and Angular; Flutter theme
+- [x] `llms.txt`, per-page Markdown and component registry
+- [ ] Page blocks
+- [ ] CLI (`npx gnome-ui init` and `add`), **planned, not available yet**: today you install the npm package
 
 ## License
 
-MIT © GnomeUI contributors. Built by the community, open source.
+MIT © gnome-ui contributors. See [LICENSE](./LICENSE).

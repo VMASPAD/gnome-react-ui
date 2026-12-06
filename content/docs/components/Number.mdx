@@ -1,16 +1,29 @@
 ---
-title: Number Field
-description: An input specifically designed for numbers, complete with increment/decrement steppers, scrub area support, and advanced formatting.
+title: "Number Field"
+description: "A numeric input with increment and decrement buttons, locale-aware formatting, min/max/step limits and a drag-to-scrub area."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Number Field component" name="number">
+<ComponentPreview title="Number Field" name="number-field">
   <Number.NumberFieldDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/number-field`:
+
 ```tsx
-import * as React from 'react';
+import { NumberField } from 'gnome-ui/number-field';
+```
+
+Source: [`data/components/number-field`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/number-field).
+
+## Usage
+
+```tsx
 import { NumberField } from 'gnome-ui/number-field';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
@@ -21,21 +34,19 @@ export function NumberFieldDefault() {
         <NumberField.Input className="w-full bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground" />
         <div className="flex flex-col border-l border-input">
           <NumberField.Increment className="flex flex-1 items-center justify-center px-2 hover:bg-accent hover:text-accent-foreground disabled:opacity-50">
-            <Icons.ChevronUp className="size-3" strokeWidth={3} />
+            <ChevronUp className="size-3" strokeWidth={3} />
           </NumberField.Increment>
           <NumberField.Decrement className="flex flex-1 items-center justify-center border-t border-input px-2 hover:bg-accent hover:text-accent-foreground disabled:opacity-50">
-            <Icons.ChevronDown className="size-3" strokeWidth={3} />
+            <ChevronDown className="size-3" strokeWidth={3} />
           </NumberField.Decrement>
         </div>
       </NumberField.Group>
     </NumberField.Root>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { NumberField } from 'gnome-ui/number-field';
@@ -50,21 +61,19 @@ import { NumberField } from 'gnome-ui/number-field';
     <NumberField.Increment />
   </NumberField.Group>
 </NumberField.Root>
-
 ```
 
-# Examples
+## Examples
 
-## Formatting
+### Formatting
 
 You can pass `Intl.NumberFormatOptions` to the `format` prop to automatically format the input value. The steppers can also be placed side-by-side for a more horizontal layout.
 
-<ComponentPreview title="Number Field component" name="number">
+<ComponentPreview title="Number Field — Formatting" name="number-field">
   <Number.NumberFieldFormatting />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { NumberField } from 'gnome-ui/number-field';
 import { Minus, Plus } from 'lucide-react';
 
@@ -77,41 +86,37 @@ export function NumberFieldFormatting() {
     >
       <NumberField.Group className="flex h-10 w-full items-center overflow-hidden rounded-xl border border-input bg-card text-foreground shadow-sm transition-colors focus-within:border-primary focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
         <NumberField.Decrement className="flex h-full items-center justify-center border-r border-input px-3 hover:bg-accent hover:text-accent-foreground disabled:opacity-50">
-          <Icons.Minus className="size-4" strokeWidth={2.5} />
+          <Minus className="size-4" strokeWidth={2.5} />
         </NumberField.Decrement>
         <NumberField.Input className="w-full bg-transparent px-3 py-2 text-center text-sm outline-none placeholder:text-muted-foreground" />
         <NumberField.Increment className="flex h-full items-center justify-center border-l border-input px-3 hover:bg-accent hover:text-accent-foreground disabled:opacity-50">
-          <Icons.Plus className="size-4" strokeWidth={2.5} />
+          <Plus className="size-4" strokeWidth={2.5} />
         </NumberField.Increment>
       </NumberField.Group>
     </NumberField.Root>
   );
 }
-
 ```
 
-
----
-
-## Scrub Area
+### Scrub Area
 
 The `ScrubArea` component provides a label that users can click and drag horizontally or vertically to change the value smoothly without typing.
 
-<ComponentPreview title="Number Field component" name="number">
+<ComponentPreview title="Number Field — Scrub Area" name="number-field">
   <Number.NumberFieldScrub />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { NumberField } from 'gnome-ui/number-field';
-import { ArrowsRightLeft } from 'lucide-react';
+import { ArrowRightLeft } from 'lucide-react';
 
 export function NumberFieldScrub() {
   return (
     <NumberField.Root defaultValue={50} className="flex flex-col gap-1.5 w-32">
       <NumberField.ScrubArea className="group flex w-fit cursor-ew-resize select-none items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-        <Icons.ArrowsRightLeft className="size-3.5" />
+        <ArrowRightLeft className="size-3.5" />
         <label className="cursor-ew-resize">Adjust</label>
+        {/* The custom cursor that appears when dragging */}
         <NumberField.ScrubAreaCursor className="rounded-full bg-primary/20 backdrop-blur-sm" />
       </NumberField.ScrubArea>
       
@@ -121,90 +126,18 @@ export function NumberFieldScrub() {
     </NumberField.Root>
   );
 }
-
 ```
 
- 
+## API reference
 
-## NumberFieldDecrement
-
-A stepper button that decreases the field value when clicked.
-Renders an `&lt;button&gt;` element.
-
-Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
-
-### Props
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
-| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
-| **nativeButton** | `boolean` | `true` | Whether the component renders a native `&lt;button&gt;` element when replacing it<br/>via the `render` prop.<br/>Set to `false` if the rendered element is not a button (e.g. `&lt;div&gt;`). |
-
-
----
-
-## NumberFieldGroup
-
-Groups the input with the increment and decrement buttons.
-Renders a `&lt;div&gt;` element.
-
-Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
-
-### Props
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
-| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
-
-
----
-
-## NumberFieldIncrement
-
-A stepper button that increases the field value when clicked.
-Renders an `&lt;button&gt;` element.
-
-Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
-
-### Props
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
-| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
-| **nativeButton** | `boolean` | `true` | Whether the component renders a native `&lt;button&gt;` element when replacing it<br/>via the `render` prop.<br/>Set to `false` if the rendered element is not a button (e.g. `&lt;div&gt;`). |
-
-
----
-
-## NumberFieldInput
-
-The native input control in the number field.
-Renders an `&lt;input&gt;` element.
-
-Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
-
-### Props
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
-| **aria-roledescription** | `string` | `'Number field'` | A string value that provides a user-friendly name for the role of the input. |
-| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
-
-
----
-
-## NumberFieldRoot
+### Root
 
 Groups all parts of the number field and manages its state.
-Renders a `&lt;div&gt;` element.
+Renders a `<div>` element.
 
 Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
 
-### Props
+#### Root props
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
@@ -231,17 +164,73 @@ Documentation: [Base UI Number Field](https://base-ui.com/react/components/numbe
 | **snapOnStep** | `boolean` | `false` | Whether the value should snap to the nearest step when incrementing or decrementing. |
 | **onValueCommitted** | `(...) => void` | — | Callback function that is fired when the value is committed.<br/>It runs later than `onValueChange`, when:<br/>- The input is blurred after typing a value.<br/>- The pointer is released after scrubbing or pressing the increment/decrement buttons.<br/><br/>It runs simultaneously with `onValueChange` when interacting with the keyboard.<br/><br/>**Warning**: This is a generic event not a change event. |
 
+### Group
 
----
-
-## NumberFieldScrubArea
-
-An interactive area where the user can click and drag to change the field value.
-Renders a `&lt;span&gt;` element.
+Groups the input with the increment and decrement buttons.
+Renders a `<div>` element.
 
 Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
 
-### Props
+#### Group props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
+| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
+
+### Input
+
+The native input control in the number field.
+Renders an `<input>` element.
+
+Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
+
+#### Input props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
+| **aria-roledescription** | `string` | `'Number field'` | A string value that provides a user-friendly name for the role of the input. |
+| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
+
+### Increment
+
+A stepper button that increases the field value when clicked.
+Renders a `<button>` element.
+
+Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
+
+#### Increment props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
+| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
+| **nativeButton** | `boolean` | `true` | Whether the component renders a native `<button>` element when replacing it<br/>via the `render` prop.<br/>Set to `false` if the rendered element is not a button (e.g. `<div>`). |
+
+### Decrement
+
+A stepper button that decreases the field value when clicked.
+Renders a `<button>` element.
+
+Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
+
+#### Decrement props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
+| **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
+| **nativeButton** | `boolean` | `true` | Whether the component renders a native `<button>` element when replacing it<br/>via the `render` prop.<br/>Set to `false` if the rendered element is not a button (e.g. `<div>`). |
+
+### ScrubArea
+
+An interactive area where the user can click and drag to change the field value.
+Renders a `<span>` element.
+
+Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
+
+#### ScrubArea props
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
@@ -251,28 +240,34 @@ Documentation: [Base UI Number Field](https://base-ui.com/react/components/numbe
 | **pixelSensitivity** | `number` | `2` | Determines how many pixels the cursor must move before the value changes.<br/>A higher value will make scrubbing less sensitive. |
 | **teleportDistance** | `number` | — | If specified, determines the distance that the cursor may move from the center<br/>of the scrub area before it will loop back around. |
 
-
----
-
-## NumberFieldScrubAreaCursor
+### ScrubAreaCursor
 
 A custom element to display instead of the native cursor while using the scrub area.
-Renders a `&lt;span&gt;` element.
+Renders a `<span>` element.
 
 This component uses the [Pointer Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API), which may prompt the browser to display a related notification. It is disabled
 in Safari to avoid a layout shift that this notification causes there.
 
 Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
 
-### Props
+#### ScrubAreaCursor props
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | **className** | `string \| (...) => string)` | — | CSS class applied to the element, or a function that<br/>returns a class based on the component’s state. |
 | **render** | `ReactElement> \| ComponentRenderFn` | — | Allows you to replace the component’s HTML element<br/>with a different tag, or compose it with another component.<br/><br/>Accepts a `ReactElement` or a function that returns the element to render. |
 
+## Accessibility
 
----
+- The input is exposed as a spin button group with `aria-roledescription="Number field"`; the steppers are buttons with accessible names.
+- Formatting and parsing follow the `locale` and `format` options, so values are read the way users expect.
+- The scrub area is a pointer enhancement: users can always type or use the keyboard.
 
+## Keyboard interactions
 
-
+| Key | Action |
+| :--- | :--- |
+| <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd> | Increments or decrements by `step`. |
+| <kbd>Shift + Arrow</kbd> | Uses `largeStep`. |
+| <kbd>Alt + Arrow</kbd> | Uses `smallStep`. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Jumps to `min` or `max` when they are set. |

@@ -1,0 +1,107 @@
+---
+title: "Using gnome-ui with AI assistants"
+description: "Give Claude, Cursor, Copilot and other assistants accurate gnome-ui context: llms.txt, per-page Markdown, the component registry and AGENTS.md."
+---
+
+gnome-ui publishes its documentation in forms that language models read well, so an assistant can write correct imports, parts and props instead of guessing. Everything below is generated from the same content as this site.
+
+## What is available
+
+| Resource | URL | Use it for |
+| :--- | :--- | :--- |
+| `llms.txt` | [`/llms.txt`](/llms.txt) | A short index (title, summary, links to every page as Markdown). The best first thing to give an assistant. |
+| `llms-full.txt` | [`/llms-full.txt`](/llms-full.txt) | Every page concatenated in sidebar order, as one Markdown file. Large; use it for assistants with a big context window or for indexing. |
+| Per-page Markdown | `/docs/<page>.mdx` | One page as Markdown, for example [`/docs/components/Button.mdx`](/docs/components/Button.mdx) or [`/docs/getting-started.mdx`](/docs/getting-started.mdx). The docs home is [`/docs/index.mdx`](/docs/index.mdx). |
+| Component registry | [`/registry.json`](/registry.json) | JSON index: for every component the import statement, parts, dependencies, accessibility notes and keyboard interactions. |
+| `AGENTS.md` | [on GitHub](https://github.com/VMASPAD/gnome-react-ui/blob/main/AGENTS.md) | Repository guide for coding agents: layout, exact commands, conventions, how to add a component. `CLAUDE.md` points to it. |
+| Copy Markdown | button on every page | Copies the current page as Markdown; the menu next to it opens the page in ChatGPT, Claude, Cursor or Scira. |
+
+The registry has this shape (abridged):
+
+```json
+{
+  "schemaVersion": 1,
+  "name": "gnome-ui",
+  "install": "npm i gnome-ui",
+  "components": [
+    {
+      "name": "Dialog",
+      "slug": "Dialog",
+      "import": "import { Dialog } from 'gnome-ui/dialog';",
+      "parts": ["Root", "Trigger", "Portal", "Backdrop", "Viewport", "Popup", "Title", "Description", "Close"],
+      "docsUrl": "https://gnome-react-ui.vercel.app/docs/components/Dialog",
+      "markdownUrl": "https://gnome-react-ui.vercel.app/docs/components/Dialog.mdx",
+      "dependencies": { "npm": ["gnome-ui", "react", "react-dom"], "components": [], "examples": [] },
+      "accessibility": ["..."],
+      "keyboard": [{ "keys": "Escape", "action": "Closes the dialog." }]
+    }
+  ]
+}
+```
+
+## Give context to your assistant
+
+### Claude and Claude Code
+
+- In claude.ai, use **Copy Markdown** on a page and paste it, or use the **Open in Claude** option in the menu next to it.
+- In Claude Code, ask it to read the URLs, or add a short note to your project's `CLAUDE.md`:
+
+```md
+## gnome-ui
+- Docs index for agents: https://gnome-react-ui.vercel.app/llms.txt
+- Component API as Markdown: https://gnome-react-ui.vercel.app/docs/components/<Name>.mdx
+- Machine-readable component list: https://gnome-react-ui.vercel.app/registry.json
+- Import each component from its own entry point: `import { Dialog } from "gnome-ui/dialog"`.
+```
+
+If you work **inside this repository**, `CLAUDE.md` and `AGENTS.md` at the root already describe the structure and commands.
+
+### Cursor, Copilot and others
+
+- **Cursor:** add `https://gnome-react-ui.vercel.app/llms-full.txt` as a documentation source (Settings, Indexing and Docs), or use **Open in Cursor** on a page.
+- **GitHub Copilot and other editors:** keep a short instruction file with the same lines as above (`.github/copilot-instructions.md`, `.cursor/rules`, or your tool's equivalent), and paste the page Markdown for the component you are working on.
+- **ChatGPT and other chat tools:** use **Copy Markdown** or the **Open in ChatGPT** option.
+
+## Example prompts
+
+These prompts work because every fact they rely on is in the docs. Replace the names in brackets.
+
+```text
+Read https://gnome-react-ui.vercel.app/docs/components/Dialog.mdx and build a "Delete project"
+confirmation using AlertDialog from gnome-ui. Use Tailwind classes with the semantic tokens
+(bg-card, text-foreground, border-border, bg-destructive). Keep Title, Description and Close wired
+for accessibility and explain the keyboard behavior.
+```
+
+```text
+Using https://gnome-react-ui.vercel.app/registry.json, list the gnome-ui components that need a
+Portal and Positioner, and show the import line for each.
+```
+
+```text
+Set up gnome-ui in this Vite + React project following
+https://gnome-react-ui.vercel.app/docs/frameworks/react.mdx. Add the Tailwind v4 @source line, the
+token CSS and a dark mode toggle that sets the "dark" class on <html>.
+```
+
+```text
+I use Vue 3. Read https://gnome-react-ui.vercel.app/docs/frameworks/vue.mdx and tell me exactly what I
+get and what I do not (behavior, overlays). Then build a settings panel with the reference components.
+```
+
+## Rules an assistant should follow
+
+These are encoded in `AGENTS.md` and in the docs, and are worth repeating in your own instructions:
+
+- Import from `gnome-ui/<component>`, never from `gnome-ui/dist/...` or from a copy of the source.
+- Components are **headless**: add styling with `className` and semantic tokens, never hardcoded colors.
+- Compound components use parts (`Dialog.Root`, `Dialog.Trigger`, `Dialog.Popup`); do not invent part names, check the **Anatomy** and **API reference** of the page or the `parts` array in the registry.
+- Add `'use client'` to **your own** file when it uses state or passes functions to components.
+- gnome-ui behavior is **React only**. For Vue, Svelte and Angular only the reference CSS components exist; Flutter only has a theme. See [Frameworks](/docs/frameworks).
+
+## Limits
+
+- The docs describe the published API of the current release. For an older version, check the `version` field of `registry.json` against the one you installed.
+- `llms-full.txt` is large. Prefer `llms.txt` plus the `.mdx` pages for the components you actually use.
+- The registry lists components, parts and notes; it does not replace the API reference tables (props, data attributes, CSS variables), which live on each component page.
+- AI output still needs the usual checks: type-check, test and review keyboard and screen reader behavior.

@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Reset (scoped) + base
+   ========================================================================== */
+:where([class*="gnome-"], [class*="gnome-"]::before, [class*="gnome-"]::after) {
+  box-sizing: border-box;
+}
+:where(.gnome-root) {
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.gnome-root) :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.gnome-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Button   <button class="gnome-button gnome-button--secondary gnome-button--sm">
+   ========================================================================== */
+.gnome-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, filter 0.15s;
+}
+.gnome-button:hover { filter: brightness(0.95); }
+.gnome-button:active { filter: brightness(0.9); }
+.gnome-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-button:is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.gnome-button--secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--border); }
+.gnome-button--outline { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.gnome-button--ghost { background: transparent; color: var(--foreground); }
+.gnome-button--secondary:hover, .gnome-button--outline:hover, .gnome-button--ghost:hover { background: var(--accent); color: var(--accent-foreground); filter: none; }
+.gnome-button--destructive {
+  background: color-mix(in oklab, var(--destructive) 8%, transparent);
+  color: var(--destructive);
+  border-color: color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+.gnome-button--destructive:hover { background: color-mix(in oklab, var(--destructive) 15%, transparent); filter: none; }
+.gnome-button--xs { block-size: 1.75rem; padding-inline: 0.75rem; font-size: 0.75rem; }
+.gnome-button--sm { block-size: 2rem; padding-inline: 0.875rem; font-size: 0.75rem; }
+.gnome-button--lg { block-size: 2.5rem; padding-inline: 1.25rem; }
+.gnome-button--xl { block-size: 3rem; padding-inline: 1.5rem; font-size: 1rem; }
+.gnome-button--icon { inline-size: 2.25rem; padding-inline: 0; }
+.gnome-button > svg { inline-size: 1rem; block-size: 1rem; flex-shrink: 0; }
+
+/* ==========================================================================
+   Badge   <span class="gnome-badge gnome-badge--success">
+   ========================================================================== */
+.gnome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.gnome-badge--sm { padding-inline: 0.5rem; font-size: 0.625rem; }
+.gnome-badge--lg { padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+.gnome-badge--primary { background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--primary); border-color: color-mix(in oklab, var(--primary) 25%, transparent); }
+.gnome-badge--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.gnome-badge--success { background: color-mix(in oklab, var(--success) 10%, transparent); color: var(--success-foreground); border-color: color-mix(in oklab, var(--success) 20%, transparent); }
+.gnome-badge--warning { background: color-mix(in oklab, var(--warning) 10%, transparent); color: var(--warning-foreground); border-color: color-mix(in oklab, var(--warning) 20%, transparent); }
+.gnome-badge--destructive { background: color-mix(in oklab, var(--destructive) 10%, transparent); color: var(--destructive); border-color: color-mix(in oklab, var(--destructive) 25%, transparent); }
+.gnome-badge--outline { background: transparent; color: var(--foreground); }
+
+/* ==========================================================================
+   Card
+   ========================================================================== */
+.gnome-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.06);
+  transition: box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.gnome-card:hover { box-shadow: 0 4px 12px oklch(0 0 0 / 0.08); }
+.gnome-card--ghost { border-color: transparent; background: transparent; box-shadow: none; }
+.gnome-card--outlined { border-width: 2px; background: transparent; box-shadow: none; }
+.gnome-card--filled { border-color: color-mix(in oklab, var(--primary) 20%, transparent); background: color-mix(in oklab, var(--primary) 8%, transparent); box-shadow: none; }
+.gnome-card-header { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.5rem; }
+.gnome-card-title { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.gnome-card-description { margin: 0; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-card-content { padding: 0 1.5rem 1.5rem; }
+.gnome-card-footer { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.5rem 1.5rem; }
+
+/* ==========================================================================
+   Label / Input / Textarea / Field
+   ========================================================================== */
+.gnome-label { display: inline-block; font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--foreground); }
+.gnome-label[data-disabled], :disabled + .gnome-label { opacity: 0.6; }
+.gnome-field { display: flex; flex-direction: column; gap: 0.375rem; }
+.gnome-field-description { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }
+.gnome-field-error { margin: 0; font-size: 0.75rem; color: var(--destructive); }
+.gnome-input, .gnome-textarea {
+  display: block;
+  inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gnome-input { block-size: 2.5rem; }
+.gnome-textarea { min-block-size: 5rem; resize: vertical; }
+.gnome-input::placeholder, .gnome-textarea::placeholder { color: var(--muted-foreground); }
+.gnome-input:focus-visible, .gnome-textarea:focus-visible { border-color: var(--primary); outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-input:is([aria-invalid="true"], [data-invalid]), .gnome-textarea:is([aria-invalid="true"], [data-invalid]) { border-color: var(--destructive); }
+.gnome-input:disabled, .gnome-textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+.gnome-input::file-selector-button { border: 0; background: transparent; color: var(--foreground); font: inherit; font-weight: 500; margin-inline-end: 0.75rem; }
+
+/* ==========================================================================
+   Switch   <button class="gnome-switch" role="switch" aria-checked="true" data-checked>
+              <span class="gnome-switch-thumb"></span></button>
+   ========================================================================== */
+.gnome-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--input);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.gnome-switch-thumb {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--primary-foreground);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.25);
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+.gnome-switch:is([data-checked], [aria-checked="true"]) { background: var(--primary); }
+.gnome-switch:is([data-checked], [aria-checked="true"]) .gnome-switch-thumb { transform: translateX(1rem); }
+.gnome-switch:dir(rtl):is([data-checked], [aria-checked="true"]) .gnome-switch-thumb { transform: translateX(-1rem); }
+.gnome-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-switch:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; }
+
+/* ==========================================================================
+   Checkbox  (<button role="checkbox"> or <input type="checkbox">)
+   ========================================================================== */
+.gnome-checkbox {
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--card);
+  color: var(--primary-foreground);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.05);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.gnome-checkbox:hover { border-color: var(--border); }
+.gnome-checkbox::after { content: ""; display: none; }
+.gnome-checkbox:is(:checked, [data-checked], [aria-checked="true"], :indeterminate, [data-indeterminate], [aria-checked="mixed"]) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.gnome-checkbox:is(:checked, [data-checked], [aria-checked="true"])::after {
+  display: block;
+  inline-size: 0.3125rem;
+  block-size: 0.625rem;
+  margin-block-start: -0.0625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.gnome-checkbox:is(:indeterminate, [data-indeterminate], [aria-checked="mixed"])::after {
+  display: block;
+  inline-size: 0.625rem;
+  block-size: 2px;
+  background: currentColor;
+}
+.gnome-checkbox:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-checkbox:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; }
+
+/* ==========================================================================
+   Separator   <div class="gnome-separator" role="separator">
+   ========================================================================== */
+.gnome-separator { flex-shrink: 0; inline-size: 100%; block-size: 1px; margin: 0; border: 0; background: var(--border); }
+.gnome-separator:is([aria-orientation="vertical"], [data-orientation="vertical"]) { inline-size: 1px; block-size: auto; align-self: stretch; }
+
+/* ==========================================================================
+   Tabs   role=tablist > role=tab[aria-selected] + role=tabpanel
+   ========================================================================== */
+.gnome-tabs-list { display: flex; gap: 0.25rem; border-block-end: 1px solid var(--border); }
+.gnome-tab {
+  position: relative;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.gnome-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+.gnome-tab:hover { color: var(--foreground); }
+.gnome-tab:is([aria-selected="true"], [data-selected], [data-active]) { color: var(--primary); font-weight: 500; }
+.gnome-tab:is([aria-selected="true"], [data-selected], [data-active])::after { background: var(--primary); }
+.gnome-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 0.25rem; }
+.gnome-tab:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; }
+.gnome-tab-panel { padding: 1rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-tab-panel:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.gnome-tab-panel[hidden] { display: none; }
+
+/* ==========================================================================
+   Alert / Toast   <div class="gnome-alert gnome-alert--warning" role="alert">
+   ========================================================================== */
+.gnome-alert {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+}
+.gnome-alert-title { margin: 0; font-weight: 600; }
+.gnome-alert-description { margin: 0; color: var(--muted-foreground); }
+.gnome-alert--destructive { border-color: color-mix(in oklab, var(--destructive) 40%, transparent); background: color-mix(in oklab, var(--destructive) 8%, var(--card)); }
+.gnome-alert--destructive .gnome-alert-title { color: var(--destructive); }
+.gnome-alert--success { border-color: color-mix(in oklab, var(--success) 40%, transparent); background: color-mix(in oklab, var(--success) 8%, var(--card)); }
+.gnome-alert--warning { border-color: color-mix(in oklab, var(--warning) 50%, transparent); background: color-mix(in oklab, var(--warning) 10%, var(--card)); }
+.gnome-toast-viewport { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 50; display: grid; gap: 0.5rem; inline-size: min(22rem, calc(100vw - 2rem)); }
+.gnome-toast { box-shadow: 0 8px 24px oklch(0 0 0 / 0.15); animation: gnome-slide-in 0.2s ease-out; }
+@keyframes gnome-slide-in { from { opacity: 0; transform: translateY(0.5rem); } }
+
+/* ==========================================================================
+   Avatar   <span class="gnome-avatar"><img class="gnome-avatar-image"> | <span class="gnome-avatar-fallback">
+   ========================================================================== */
+.gnome-avatar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.gnome-avatar--sm { inline-size: 2rem; block-size: 2rem; font-size: 0.75rem; }
+.gnome-avatar--lg { inline-size: 3.5rem; block-size: 3.5rem; font-size: 1.125rem; }
+.gnome-avatar-image { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.gnome-avatar-fallback { display: flex; align-items: center; justify-content: center; inline-size: 100%; block-size: 100%; }
+
+/* ==========================================================================
+   Progress   <div class="gnome-progress" role="progressbar" aria-valuenow style="--gnome-progress:60%">
+   ========================================================================== */
+.gnome-progress { position: relative; inline-size: 100%; block-size: 0.5rem; overflow: hidden; border-radius: 999px; background: var(--muted); }
+.gnome-progress-indicator { display: block; block-size: 100%; inline-size: var(--gnome-progress, 0%); border-radius: inherit; background: var(--primary); transition: inline-size 0.3s ease; }
+.gnome-progress[data-indeterminate] .gnome-progress-indicator { inline-size: 40%; animation: gnome-indeterminate 1.2s ease-in-out infinite; }
+@keyframes gnome-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+:dir(rtl) .gnome-progress[data-indeterminate] .gnome-progress-indicator { animation-direction: reverse; }
+
+/* ==========================================================================
+   Tooltip (CSS only; the trigger must reference the content via aria-describedby)
+   <span class="gnome-tooltip"><button aria-describedby="t1">?</button>
+     <span class="gnome-tooltip-content" role="tooltip" id="t1">Hint</span></span>
+   ========================================================================== */
+.gnome-tooltip { position: relative; display: inline-flex; }
+.gnome-tooltip-content {
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 50%;
+  z-index: 50;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
+  translate: -50% 0.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s, translate 0.15s, visibility 0.15s;
+}
+:dir(rtl) .gnome-tooltip-content { translate: 50% 0.25rem; }
+.gnome-tooltip:is(:hover, :focus-within) > .gnome-tooltip-content { opacity: 1; visibility: visible; translate: -50% 0; }
+:dir(rtl) .gnome-tooltip:is(:hover, :focus-within) > .gnome-tooltip-content { translate: 50% 0; }
+
+/* ==========================================================================
+   Breadcrumb   <nav class="gnome-breadcrumb" aria-label="Breadcrumb"><ol class="gnome-breadcrumb-list">
+   ========================================================================== */
+.gnome-breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-breadcrumb-item { display: inline-flex; align-items: center; gap: 0.375rem; }
+.gnome-breadcrumb-item:not(:last-child)::after { content: "/"; opacity: 0.5; }
+.gnome-breadcrumb-link { color: inherit; text-decoration: none; border-radius: 0.25rem; transition: color 0.15s; }
+.gnome-breadcrumb-link:hover { color: var(--foreground); }
+.gnome-breadcrumb-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-breadcrumb-link[aria-current="page"] { color: var(--foreground); font-weight: 500; pointer-events: none; }
+
+/* ==========================================================================
+   Pagination   <nav class="gnome-pagination" aria-label="Pagination"><ul class="gnome-pagination-list">
+   ========================================================================== */
+.gnome-pagination-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.gnome-pagination-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) + 2px);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.gnome-pagination-link:hover { background: var(--accent); color: var(--accent-foreground); }
+.gnome-pagination-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-pagination-link[aria-current="page"] { border-color: var(--border); background: var(--card); font-weight: 600; }
+.gnome-pagination-link:is([aria-disabled="true"], :disabled, [data-disabled]) { opacity: 0.4; pointer-events: none; }
+
+/* ==========================================================================
+   Motion + RTL niceties
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  [class*="gnome-"], [class*="gnome-"]::before, [class*="gnome-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,13 +1,27 @@
 ---
-title: Progress
-description: A component that displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+title: "Progress"
+description: "Shows the completion of a task as a bar, with determinate, indeterminate and stepped states and an accessible value text."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Progress component" name="progress">
+<ComponentPreview title="Progress" name="progress">
   <Progress.ProgressDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/progress`:
+
+```tsx
+import { Progress } from 'gnome-ui/progress';
+```
+
+Source: [`data/components/progress`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/progress).
+
+## Usage
 
 ```tsx
 import * as React from 'react';
@@ -26,7 +40,7 @@ export function ProgressDefault() {
     <Progress.Root value={progress} className="flex w-full max-w-md flex-col gap-2">
       <div className="flex w-full items-center justify-between">
         <Progress.Label className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icons.Download className="size-4 text-muted-foreground" />
+          <Download className="size-4 text-muted-foreground" />
           Downloading Ubuntu 24.04 LTS
         </Progress.Label>
         <Progress.Value className="text-sm font-medium text-muted-foreground" />
@@ -37,11 +51,9 @@ export function ProgressDefault() {
     </Progress.Root>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Progress } from 'gnome-ui/progress';
@@ -53,21 +65,19 @@ import { Progress } from 'gnome-ui/progress';
     <Progress.Indicator />
   </Progress.Track>
 </Progress.Root>
-
 ```
 
-# Examples
+## Examples
 
-## Indeterminate
+### Indeterminate
 
 When the exact progress is unknown, pass `value={null}` to the root component. This activates the `data-[state="indeterminate"]` attribute, which you can use to apply custom pulsing or sliding animations.
 
-<ComponentPreview title="Progress component" name="progress">
+<ComponentPreview title="Progress — Indeterminate" name="progress">
   <Progress.ProgressIndeterminate />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Progress } from 'gnome-ui/progress';
 import { RefreshCw } from 'lucide-react';
 
@@ -76,32 +86,28 @@ export function ProgressIndeterminate() {
     <Progress.Root value={null} className="flex w-full max-w-md flex-col gap-2">
       <div className="flex w-full items-center justify-between">
         <Progress.Label className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icons.RefreshCw className="size-4 animate-spin text-muted-foreground" />
+          <RefreshCw className="size-4 animate-spin text-muted-foreground" />
           Syncing repositories...
         </Progress.Label>
       </div>
       <Progress.Track className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+        {/* Use animate-pulse and full width for indeterminate state if no custom keyframes */}
         <Progress.Indicator className="h-full bg-primary transition-all duration-500 ease-in-out data-[state=indeterminate]:w-full data-[state=indeterminate]:animate-pulse" />
       </Progress.Track>
     </Progress.Root>
   );
 }
-
 ```
 
-
----
-
-## Custom Limits and Values
+### Custom Limits and Values
 
 You can change the `max` value for use cases like step tracking. If you want custom text instead of percentages, you can omit `<Progress.Value>` and render your own string.
 
-<ComponentPreview title="Progress component" name="progress">
+<ComponentPreview title="Progress — Custom Limits and Values" name="progress">
   <Progress.ProgressSteps />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Progress } from 'gnome-ui/progress';
 import { UploadCloud } from 'lucide-react';
 
@@ -113,7 +119,7 @@ export function ProgressSteps() {
     <Progress.Root value={step} max={totalSteps} className="flex w-full max-w-md flex-col gap-2">
       <div className="flex w-full items-center justify-between">
         <Progress.Label className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icons.UploadCloud className="size-4 text-muted-foreground" />
+          <UploadCloud className="size-4 text-muted-foreground" />
           Uploading files
         </Progress.Label>
         <span className="text-sm font-medium text-muted-foreground">
@@ -121,24 +127,12 @@ export function ProgressSteps() {
         </span>
       </div>
       <Progress.Track className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-        <Progress.Indicator className="h-full bg-[oklch(0.55_0.12_250)] transition-all duration-500 ease-in-out" />
+        <Progress.Indicator className="h-full bg-chart-3 transition-all duration-500 ease-in-out" />
       </Progress.Track>
     </Progress.Root>
   );
 }
-
 ```
-
- 
-## ProgressIndicator
-
-Visualizes the completion status of the task.
-Renders a `&lt;div&gt;` element.
-
-Documentation: [Base UI Progress](https://base-ui.com/react/components/progress)
-
-
-
 
 ## API reference
 
@@ -149,26 +143,26 @@ Renders a `<div>` element.
 
 **Root Props:**
 
-| Prop             | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :--------------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| value            | `number \| null`                                                                   | `null`  | The current value. The component is indeterminate when value is `null`.                                                                                                                      |
-| aria-valuetext   | `string`                                                                           | -       | A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter.                                                                                       |
-| getAriaValueText | `((formattedValue: string \| null, value: number \| null) => string)`              | -       | Accepts a function which returns a string value that provides a human-readable text alternative for the current value of the progress bar.                                                   |
-| locale           | `Intl.LocalesArgument`                                                             | -       | The locale used by `Intl.NumberFormat` when formatting the value.&#xA;Defaults to the user's runtime locale.                                                                                 |
-| min              | `number`                                                                           | `0`     | The minimum value.                                                                                                                                                                           |
-| max              | `number`                                                                           | `100`   | The maximum value.                                                                                                                                                                           |
-| format           | `Intl.NumberFormatOptions`                                                         | -       | Options to format the value.                                                                                                                                                                 |
-| className        | `string \| ((state: Progress.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style            | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render           | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| value | `number \| null` | `null` | The current value. The component is indeterminate when value is `null`. |
+| aria-valuetext | `string` | - | A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter. |
+| getAriaValueText | `((formattedValue: string \| null, value: number \| null) => string)` | - | Accepts a function which returns a string value that provides a human-readable text alternative for the current value of the progress bar. |
+| locale | `Intl.LocalesArgument` | - | The locale used by `Intl.NumberFormat` when formatting the value. Defaults to the user's runtime locale. |
+| min | `number` | `0` | The minimum value. |
+| max | `number` | `100` | The maximum value. |
+| format | `Intl.NumberFormatOptions` | - | Options to format the value. |
+| className | `string \| ((state: Progress.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Root Data Attributes:**
 
-| Attribute          | Type | Description                                        |
-| :----------------- | :--- | :------------------------------------------------- |
-| data-complete      | -    | Present when the progress has completed.           |
-| data-indeterminate | -    | Present when the progress is in interminate state. |
-| data-progressing   | -    | Present while the progress is progressing.         |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-complete | - | Present when the progress has completed. |
+| data-indeterminate | - | Present when the progress is in interminate state. |
+| data-progressing | - | Present while the progress is progressing. |
 
 ### Track
 
@@ -177,19 +171,19 @@ Renders a `<div>` element.
 
 **Track Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Progress.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Progress.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Track Data Attributes:**
 
-| Attribute          | Type | Description                                        |
-| :----------------- | :--- | :------------------------------------------------- |
-| data-complete      | -    | Present when the progress has completed.           |
-| data-indeterminate | -    | Present when the progress is in interminate state. |
-| data-progressing   | -    | Present while the progress is progressing.         |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-complete | - | Present when the progress has completed. |
+| data-indeterminate | - | Present when the progress is in interminate state. |
+| data-progressing | - | Present while the progress is progressing. |
 
 ### Indicator
 
@@ -198,19 +192,19 @@ Renders a `<div>` element.
 
 **Indicator Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Progress.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Progress.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Indicator Data Attributes:**
 
-| Attribute          | Type | Description                                        |
-| :----------------- | :--- | :------------------------------------------------- |
-| data-complete      | -    | Present when the progress has completed.           |
-| data-indeterminate | -    | Present when the progress is in interminate state. |
-| data-progressing   | -    | Present while the progress is progressing.         |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-complete | - | Present when the progress has completed. |
+| data-indeterminate | - | Present when the progress is in interminate state. |
+| data-progressing | - | Present while the progress is progressing. |
 
 ### Value
 
@@ -219,20 +213,20 @@ Renders a `<span>` element.
 
 **Value Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| children  | `((formattedValue: string \| null, value: number \| null) => ReactNode) \| null`   | -       | -                                                                                                                                                                                            |
-| className | `string \| ((state: Progress.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)`    | -       | \*                                                                                                                                                                                           |
-| render    | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| children | `((formattedValue: string \| null, value: number \| null) => ReactNode) \| null` | - | - |
+| className | `string \| ((state: Progress.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)` | - | \* |
+| render | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Value Data Attributes:**
 
-| Attribute          | Type | Description                                        |
-| :----------------- | :--- | :------------------------------------------------- |
-| data-complete      | -    | Present when the progress has completed.           |
-| data-indeterminate | -    | Present when the progress is in interminate state. |
-| data-progressing   | -    | Present while the progress is progressing.         |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-complete | - | Present when the progress has completed. |
+| data-indeterminate | - | Present when the progress is in interminate state. |
+| data-progressing | - | Present while the progress is progressing. |
 
 ### Label
 
@@ -241,16 +235,26 @@ Renders a `<span>` element.
 
 **Label Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Progress.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Progress.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Progress.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Progress.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Label Data Attributes:**
 
-| Attribute          | Type | Description                                        |
-| :----------------- | :--- | :------------------------------------------------- |
-| data-complete      | -    | Present when the progress has completed.           |
-| data-indeterminate | -    | Present when the progress is in interminate state. |
-| data-progressing   | -    | Present while the progress is progressing.         |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-complete | - | Present when the progress has completed. |
+| data-indeterminate | - | Present when the progress is in interminate state. |
+| data-progressing | - | Present while the progress is progressing. |
+
+## Accessibility
+
+- The root has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext`.
+- A `null` value renders the indeterminate state and removes `aria-valuenow`.
+- Connect `Progress.Label` for the accessible name, and announce completion separately (for example with a toast or status message).
+
+## Keyboard interactions
+
+`Progress` is not focusable on its own and has no keyboard interactions.

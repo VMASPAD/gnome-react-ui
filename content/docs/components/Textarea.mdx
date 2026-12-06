@@ -1,92 +1,104 @@
 ---
-title: Textarea
-description: A multi-line text input component for longer form content. Built with consistent GNOME-style theming.
+title: "Textarea"
+description: "A multi-line text input for longer content, themed with design tokens, with disabled and labelled variants."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Textarea component" name="textarea">
+<ComponentPreview title="Textarea" name="textarea">
   <Textarea.TextareaDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/textarea`:
+
 ```tsx
-import * as React from 'react';
 import { Textarea } from 'gnome-ui/textarea';
+```
+
+Source: [`data/components/textarea`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/textarea).
+
+## Usage
+
+```tsx
+import { Textarea } from 'gnome-ui/textarea';
+
+const textareaBase =
+  'flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y';
 
 export function TextareaDefault() {
   return (
     <div className="w-full max-w-sm">
       <Textarea 
-        className="flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y"
+        className={textareaBase}
         placeholder="Write your message..." 
         rows={4}
       />
     </div>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Textarea } from 'gnome-ui/textarea';
 
 <Textarea />
-
 ```
 
-# Examples
+## Examples
 
-## Disabled
+### Disabled
 
 The textarea can be disabled to prevent user interaction. It styles automatically based on the disabled state.
 
-<ComponentPreview title="Textarea component" name="textarea">
+<ComponentPreview title="Textarea — Disabled" name="textarea">
   <Textarea.TextareaDisabled />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Textarea } from 'gnome-ui/textarea';
+
+const textareaBase =
+  'flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y';
 
 export function TextareaDisabled() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Textarea 
         disabled 
-        className="flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y"
+        className={textareaBase}
         placeholder="Disabled textarea" 
         rows={3}
       />
       <Textarea 
         disabled 
-        className="flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y"
+        className={textareaBase}
         defaultValue="This textarea is disabled and cannot be edited."
         rows={3}
       />
     </div>
   );
 }
-
 ```
 
-
----
-
-## With Label
+### With Label
 
 Pair a Textarea with a label and helper text for complete form fields.
 
-<ComponentPreview title="Textarea component" name="textarea">
+<ComponentPreview title="Textarea — With Label" name="textarea">
   <Textarea.TextareaWithLabel />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Textarea } from 'gnome-ui/textarea';
+
+const textareaBase =
+  'flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y';
 
 export function TextareaWithLabel() {
   return (
@@ -96,7 +108,7 @@ export function TextareaWithLabel() {
       </label>
       <Textarea 
         id="bio"
-        className="flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y"
+        className={textareaBase}
         placeholder="Tell us about yourself..."
         rows={4}
       />
@@ -106,13 +118,9 @@ export function TextareaWithLabel() {
     </div>
   );
 }
-
 ```
 
- 
- 
-A multi-line text input element for longer form content.
-Renders a `<textarea>` element.
+## API reference
 
 ### Props
 
@@ -123,12 +131,18 @@ Renders a `<textarea>` element.
 | **rows** | number | — | The number of visible text lines for the textarea. |
 | **placeholder** | string | — | Placeholder text shown when the textarea is empty. |
 | **disabled** | boolean | false | Whether the textarea is disabled. |
-| **render** | ReactElement | ComponentRenderFn | — | Allows you to replace the component's HTML element with a different tag, or compose it with another component. |
+| **render** | ReactElement | ComponentRenderFn | — \| Allows you to replace the component's HTML element with a different tag, or compose it with another component. |
 | **value** | string | — | The value of the textarea. Use when controlled. |
 | **onValueChange** | function | — | Callback fired when the value changes. Use when controlled. |
 
+## Accessibility
 
----
+- Renders a native `<textarea>`; associate it with a `<label htmlFor>` or `Field.Label`.
+- Invalid state is exposed with `aria-invalid`.
+- Do not disable resizing without a reason: users with low vision often enlarge text areas.
 
+## Keyboard interactions
 
-
+| Key | Action |
+| :--- | :--- |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves focus to and from the textarea. |

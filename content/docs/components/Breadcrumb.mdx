@@ -1,14 +1,19 @@
 ---
-title: Breadcrumb
-description: A file-explorer-style navigation trail showing the current location within a hierarchy. Composed of `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbSeparator`, and `BreadcrumbEllipsis`.
+title: "Breadcrumb"
+description: "A navigation trail that shows the user's location in a hierarchy, with current-page marking, ellipsis collapsing and custom separators."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Breadcrumb component" name="breadcrumb">
+<ComponentPreview title="Breadcrumb" name="breadcrumb">
   <BreadcrumbDemo.BreadcrumbDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/breadcrumb`:
 
 ```tsx
 import {
@@ -17,10 +22,19 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbSeparator,
+  BreadcrumbEllipsis,
 } from 'gnome-ui/breadcrumb';
+```
+
+Source: [`data/components/breadcrumb`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/breadcrumb).
+
+## Usage
+
+```tsx
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from 'gnome-ui/breadcrumb';
 import { Home } from 'lucide-react';
 
-function BreadcrumbDefault() {
+export function BreadcrumbDefault() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -47,8 +61,7 @@ function BreadcrumbDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import {
@@ -72,28 +85,21 @@ import {
 </Breadcrumb>
 ```
 
-# Examples
+## Examples
 
-## With Ellipsis
+### With Ellipsis
 
 Deep paths can be collapsed with `BreadcrumbEllipsis` to keep the trail compact.
 
-<ComponentPreview title="Breadcrumb component" name="breadcrumb">
+<ComponentPreview title="Breadcrumb — With Ellipsis" name="breadcrumb">
   <BreadcrumbDemo.BreadcrumbWithEllipsis />
 </ComponentPreview>
 
 ```tsx
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
-} from 'gnome-ui/breadcrumb';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbEllipsis } from 'gnome-ui/breadcrumb';
 import { Home, FolderOpen, FileText } from 'lucide-react';
 
-function BreadcrumbWithEllipsis() {
+export function BreadcrumbWithEllipsis() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -126,27 +132,18 @@ function BreadcrumbWithEllipsis() {
 }
 ```
 
-
----
-
-## Custom Separator
+### Custom Separator
 
 Use a custom character like `/` instead of the default chevron icon.
 
-<ComponentPreview title="Breadcrumb component" name="breadcrumb">
+<ComponentPreview title="Breadcrumb — Custom Separator" name="breadcrumb">
   <BreadcrumbDemo.BreadcrumbCustomSeparator />
 </ComponentPreview>
 
 ```tsx
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-} from 'gnome-ui/breadcrumb';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from 'gnome-ui/breadcrumb';
 
-function BreadcrumbCustomSeparator() {
+export function BreadcrumbCustomSeparator() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -167,8 +164,7 @@ function BreadcrumbCustomSeparator() {
 }
 ```
 
-
----
+## API reference
 
 ### Props — BreadcrumbLink
 
@@ -185,4 +181,16 @@ function BreadcrumbCustomSeparator() {
 | **children** | `ReactNode` | Chevron icon | Custom separator character or icon. |
 | **className** | `string` | — | Additional CSS classes. |
 
+## Accessibility
 
+- `Breadcrumb` renders a `<nav>` landmark with `aria-label="Breadcrumb"`; override the label when localizing.
+- Items are rendered as an ordered list (`<ol>`), so the trail order is announced.
+- Set `active` on the last `BreadcrumbLink` to apply `aria-current="page"`.
+- Separators are `role="presentation"` and `aria-hidden`; the ellipsis exposes a visually hidden `label`.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves between the links in the trail. |
+| <kbd>Enter</kbd> | Follows the focused link. |

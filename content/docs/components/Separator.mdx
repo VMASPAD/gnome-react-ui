@@ -1,16 +1,29 @@
 ---
-title: Separator
-description: Visually or semantically separates content.
+title: "Separator"
+description: "A visual and semantic divider between content, horizontal or vertical, optionally with embedded text or icons."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Separator component" name="separator">
+<ComponentPreview title="Separator" name="separator">
   <Separator.SeparatorDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/separator`:
+
 ```tsx
-import * as React from 'react';
+import { Separator } from 'gnome-ui/separator';
+```
+
+Source: [`data/components/separator`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/separator).
+
+## Usage
+
+```tsx
 import { Separator } from 'gnome-ui/separator';
 import { Settings, User, LogOut } from 'lucide-react';
 
@@ -24,46 +37,42 @@ export function SeparatorDefault() {
       
       <div className="flex flex-col gap-3">
         <button className="flex items-center gap-2 text-sm text-foreground hover:text-primary">
-          <Icons.User className="size-4" /> User Profile
+          <User className="size-4" /> User Profile
         </button>
         <button className="flex items-center gap-2 text-sm text-foreground hover:text-primary">
-          <Icons.Settings className="size-4" /> Preferences
+          <Settings className="size-4" /> Preferences
         </button>
       </div>
       
       <Separator className="my-4 h-px w-full bg-border" />
       
       <button className="flex items-center gap-2 text-sm text-destructive hover:brightness-110">
-        <Icons.LogOut className="size-4" /> Log out
+        <LogOut className="size-4" /> Log out
       </button>
     </div>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Separator } from 'gnome-ui/separator';
 
 <Separator orientation="horizontal" />
-
 ```
 
-# Examples
+## Examples
 
-## Vertical Orientation
+### Vertical Orientation
 
 By setting `orientation="vertical"`, you can create vertical dividers. This is particularly useful in toolbars or horizontal menus.
 
-<ComponentPreview title="Separator component" name="separator">
+<ComponentPreview title="Separator — Vertical Orientation" name="separator">
   <Separator.SeparatorVertical />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Separator } from 'gnome-ui/separator';
 import { Terminal, Package, Monitor } from 'lucide-react';
 
@@ -71,39 +80,34 @@ export function SeparatorVertical() {
   return (
     <div className="flex h-12 w-fit items-center gap-4 rounded-xl border border-border bg-card px-4 shadow-sm text-foreground">
       <button className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
-        <Icons.Terminal className="size-4" /> Terminal
+        <Terminal className="size-4" /> Terminal
       </button>
       
       <Separator orientation="vertical" className="h-6 w-px bg-border" />
       
       <button className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
-        <Icons.Package className="size-4" /> Software
+        <Package className="size-4" /> Software
       </button>
 
       <Separator orientation="vertical" className="h-6 w-px bg-border" />
       
       <button className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
-        <Icons.Monitor className="size-4" /> Display
+        <Monitor className="size-4" /> Pantalla
       </button>
     </div>
   );
 }
-
 ```
 
-
----
-
-## With Embedded Content
+### With Embedded Content
 
 Separators can be combined with flexbox layouts to create dividers with text in the middle. Since the `Separator` component renders a `<div role="separator">` by default, it works seamlessly alongside text spans.
 
-<ComponentPreview title="Separator component" name="separator">
+<ComponentPreview title="Separator — With Embedded Content" name="separator">
   <Separator.SeparatorWithContent />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Separator } from 'gnome-ui/separator';
 
 export function SeparatorWithContent() {
@@ -117,32 +121,16 @@ export function SeparatorWithContent() {
       
       <div className="mt-4 flex gap-3">
         <button className="flex h-10 flex-1 items-center justify-center rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition-colors">
-          Local Account
+          Cuenta Local
         </button>
         <button className="flex h-10 flex-1 items-center justify-center rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition-colors">
-          LDAP / Directory
+          LDAP / Directorio
         </button>
       </div>
     </div>
   );
 }
-
 ```
-
-
-```
-
-```
-
-## Separator
-
-A separator element accessible to screen readers.
-Renders a `&lt;div&gt;` element.
-
-Documentation: [Base UI Separator](https://base-ui.com/react/components/separator)
-
-
-
 
 ## API reference
 
@@ -151,9 +139,18 @@ Renders a `<div>` element.
 
 **Separator Props:**
 
-| Prop        | Type                                                                           | Default        | Description                                                                                                                                                                                  |
-| :---------- | :----------------------------------------------------------------------------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| orientation | `Orientation`                                                                  | `'horizontal'` | The orientation of the separator.                                                                                                                                                            |
-| className   | `string \| ((state: Separator.State) => string \| undefined)`                  | -              | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style       | `CSSProperties \| ((state: Separator.State) => CSSProperties \| undefined)`    | -              | -                                                                                                                                                                                            |
-| render      | `ReactElement \| ((props: HTMLProps, state: Separator.State) => ReactElement)` | -              | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| orientation | `Orientation` | `'horizontal'` | The orientation of the separator. |
+| className | `string \| ((state: Separator.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Separator.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Separator.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
+
+## Accessibility
+
+- Renders with `role="separator"` and `aria-orientation`. For purely decorative lines, prefer a CSS border or `role="none"`.
+- Do not use a separator as the only cue between sections: pair it with headings.
+
+## Keyboard interactions
+
+`Separator` is not focusable on its own and has no keyboard interactions.

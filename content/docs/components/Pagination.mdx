@@ -1,16 +1,21 @@
 ---
-title: Pagination
-description: A pagination component for navigating between pages of content. Composed of `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationButton`, `PaginationPrevious`, `PaginationNext`, and `PaginationEllipsis`.
+title: "Pagination"
+description: "Page navigation with previous and next buttons, numbered page buttons, current-page marking and an ellipsis for long ranges."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Pagination component" name="pagination">
+<ComponentPreview title="Pagination" name="pagination">
   <PaginationDemo.PaginationDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/pagination`:
+
 ```tsx
-import * as React from 'react';
 import {
   Pagination,
   PaginationContent,
@@ -20,15 +25,24 @@ import {
   PaginationNext,
   PaginationEllipsis,
 } from 'gnome-ui/pagination';
+```
 
-function PaginationDefault() {
+Source: [`data/components/pagination`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/pagination).
+
+## Usage
+
+```tsx
+import * as React from 'react';
+import { Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationPrevious, PaginationNext, PaginationEllipsis } from 'gnome-ui/pagination';
+
+export function PaginationDefault() {
   const [page, setPage] = React.useState(1);
   const total = 10;
 
-  const getVisiblePages = (): (number | 'ellipsis')[] => {
-    const pages: (number | 'ellipsis')[] = [];
+  const getVisiblePages = (): (number | "ellipsis")[] => {
+    const pages: (number | "ellipsis")[] = [];
     pages.push(1);
-    if (page > 3) pages.push('ellipsis');
+    if (page > 3) pages.push("ellipsis");
     for (
       let i = Math.max(2, page - 1);
       i <= Math.min(total - 1, page + 1);
@@ -36,7 +50,7 @@ function PaginationDefault() {
     ) {
       pages.push(i);
     }
-    if (page < total - 2) pages.push('ellipsis');
+    if (page < total - 2) pages.push("ellipsis");
     if (total > 1) pages.push(total);
     return pages;
   };
@@ -52,7 +66,7 @@ function PaginationDefault() {
         </PaginationItem>
 
         {getVisiblePages().map((p, i) =>
-          p === 'ellipsis' ? (
+          p === "ellipsis" ? (
             <PaginationItem key={`e-${i}`}>
               <PaginationEllipsis />
             </PaginationItem>
@@ -77,8 +91,7 @@ function PaginationDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import {
@@ -106,27 +119,21 @@ import {
 </Pagination>
 ```
 
-# Examples
+## Examples
 
-## Compact
+### Compact
 
 Minimal previous/next layout with a page counter — useful for mobile or narrow spaces.
 
-<ComponentPreview title="Pagination component" name="pagination">
+<ComponentPreview title="Pagination — Compact" name="pagination">
   <PaginationDemo.PaginationCompact />
 </ComponentPreview>
 
 ```tsx
 import * as React from 'react';
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationPrevious,
-  PaginationNext,
-} from 'gnome-ui/pagination';
+import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from 'gnome-ui/pagination';
 
-function PaginationCompact() {
+export function PaginationCompact() {
   const [page, setPage] = React.useState(3);
   const total = 20;
 
@@ -156,45 +163,30 @@ function PaginationCompact() {
 }
 ```
 
-
----
-
-## Full with Smart Ellipsis
+### Full with Smart Ellipsis
 
 Automatically shows a window of pages around the current one, with ellipsis for hidden ranges.
 
-<ComponentPreview title="Pagination component" name="pagination">
+<ComponentPreview title="Pagination — Full with Smart Ellipsis" name="pagination">
   <PaginationDemo.PaginationFull />
 </ComponentPreview>
 
 ```tsx
 import * as React from 'react';
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationButton,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationEllipsis,
-} from 'gnome-ui/pagination';
+import { Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationPrevious, PaginationNext, PaginationEllipsis } from 'gnome-ui/pagination';
 
-function PaginationFull() {
+export function PaginationFull() {
   const [page, setPage] = React.useState(5);
   const total = 20;
 
   const getVisiblePages = () => {
-    const pages: (number | 'ellipsis')[] = [];
+    const pages: (number | "ellipsis")[] = [];
     pages.push(1);
-    if (page > 3) pages.push('ellipsis');
-    for (
-      let i = Math.max(2, page - 1);
-      i <= Math.min(total - 1, page + 1);
-      i++
-    ) {
+    if (page > 3) pages.push("ellipsis");
+    for (let i = Math.max(2, page - 1); i <= Math.min(total - 1, page + 1); i++) {
       pages.push(i);
     }
-    if (page < total - 2) pages.push('ellipsis');
+    if (page < total - 2) pages.push("ellipsis");
     if (total > 1) pages.push(total);
     return pages;
   };
@@ -210,7 +202,7 @@ function PaginationFull() {
         </PaginationItem>
 
         {getVisiblePages().map((p, i) =>
-          p === 'ellipsis' ? (
+          p === "ellipsis" ? (
             <PaginationItem key={`e-${i}`}>
               <PaginationEllipsis />
             </PaginationItem>
@@ -235,8 +227,7 @@ function PaginationFull() {
 }
 ```
 
-
----
+## API reference
 
 ### Props — PaginationButton
 
@@ -255,4 +246,16 @@ function PaginationFull() {
 | **disabled** | `boolean` | `false` | Disables the button when at the boundary. |
 | **onClick** | `() => void` | — | Click handler. |
 
+## Accessibility
 
+- `Pagination` renders a `<nav>` landmark with `aria-label="pagination"`; override it when localizing.
+- `PaginationButton active` sets `aria-current="page"` and `data-active` for the current page.
+- `PaginationPrevious` and `PaginationNext` have default accessible names ("Go to previous page" / "Go to next page") and mirror their chevrons in RTL.
+- The ellipsis exposes a visually hidden `label`.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves between page buttons. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the focused page. |

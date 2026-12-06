@@ -1,18 +1,34 @@
 ---
-title: Label
-description: A styled label component for form controls. Pairs with Input, Textarea, Select, and other form elements.
+title: "Label"
+description: "A styled label for form controls, associated by htmlFor or by wrapping the control, with disabled and required patterns."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Label component" name="label">
+<ComponentPreview title="Label" name="label">
   <Label.LabelDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/label`:
+
 ```tsx
-import * as React from 'react';
+import { Label } from 'gnome-ui/label';
+```
+
+Source: [`data/components/label`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/label).
+
+## Usage
+
+```tsx
 import { Label } from 'gnome-ui/label';
 import { Input } from 'gnome-ui/input';
+
+const inputBase =
+  'flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50';
 
 export function LabelDefault() {
   return (
@@ -20,39 +36,38 @@ export function LabelDefault() {
       <Label htmlFor="email">Email</Label>
       <Input 
         id="email" 
-        className="flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+        className={inputBase}
         placeholder="you@example.com" 
       />
     </div>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Label } from 'gnome-ui/label';
 
 <Label htmlFor="field-id">Label text</Label>
-
 ```
 
-# Examples
+## Examples
 
-## Disabled
+### Disabled
 
 The label adjusts its styling when paired with a disabled input using Tailwind's `peer` modifier.
 
-<ComponentPreview title="Label component" name="label">
+<ComponentPreview title="Label — Disabled" name="label">
   <Label.LabelDisabled />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Label } from 'gnome-ui/label';
 import { Input } from 'gnome-ui/input';
+
+const inputBase =
+  'flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50';
 
 export function LabelDisabled() {
   return (
@@ -63,30 +78,28 @@ export function LabelDisabled() {
       <Input 
         id="disabled-input"
         disabled
-        className="peer flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+        className={`peer ${inputBase}`}
         placeholder="Cannot be edited" 
       />
     </div>
   );
 }
-
 ```
 
-
----
-
-## Required field
+### Required field
 
 Add a visual indicator for required fields using a styled asterisk alongside the label text.
 
-<ComponentPreview title="Label component" name="label">
+<ComponentPreview title="Label — Required field" name="label">
   <Label.LabelRequired />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Label } from 'gnome-ui/label';
 import { Input } from 'gnome-ui/input';
+
+const inputBase =
+  'flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50';
 
 export function LabelRequired() {
   return (
@@ -97,19 +110,15 @@ export function LabelRequired() {
       <Input 
         id="username"
         required
-        className="flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+        className={inputBase}
         placeholder="Enter your username" 
       />
     </div>
   );
 }
-
 ```
 
-
-
-A styled label element for form controls.
-Renders a `<label>` element.
+## API reference
 
 ### Props
 
@@ -119,5 +128,12 @@ Renders a `<label>` element.
 | **htmlFor** | string | — | The id of the form element the label is associated with. |
 | **render** | ReactElement \| ComponentRenderFn | — | Allows you to replace the component's HTML element with a different tag, or compose it with another component. |
 
+## Accessibility
 
+- Associate the label with `htmlFor`/`id` or wrap the control inside it; clicking the label then focuses or toggles the control.
+- Inside `Field.Root` prefer `Field.Label`, which wires the association for you.
+- Mark required fields with text (for example "required") as well as an asterisk, and set `required` on the control.
 
+## Keyboard interactions
+
+`Label` is not focusable on its own and has no keyboard interactions.

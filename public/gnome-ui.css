@@ -1,0 +1,569 @@
+/*! gnome-ui.css — framework-agnostic GNOME / Ubuntu design tokens + reference component styles.
+ *  Source of truth for tokens: app/global.css (copied verbatim; sidebar-* tokens omitted: docs-site only).
+ *  Usage: <html class="gnome-root"> (+ class="dark" and/or data-theme="cyan|green|red|...").
+ *  Components use the `gnome-*` prefix. State is read from native/ARIA attributes and the same
+ *  data-* attributes Base UI emits (data-checked, data-disabled, data-selected, data-open ...).
+ *  Requires oklch() and color-mix() (all evergreen browsers since 2023). MIT licensed. */
+
+/* ==========================================================================
+   Tokens — light (default)
+   ========================================================================== */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.002 74);
+  --foreground: oklch(0.25 0.01 300);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.01 300);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.01 300);
+  --primary: oklch(0.61 0.18 35);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.94 0.005 300);
+  --secondary-foreground: oklch(0.25 0.01 300);
+  --muted: oklch(0.94 0.005 300);
+  --muted-foreground: oklch(0.5 0.01 300);
+  --accent: oklch(0.94 0.005 300);
+  --accent-foreground: oklch(0.61 0.18 35);
+  --destructive: oklch(0.55 0.18 25);
+  --success: oklch(0.55 0.15 150);
+  --success-foreground: oklch(0.45 0.15 150);
+  --warning: oklch(0.75 0.18 80);
+  --warning-foreground: oklch(0.5 0.15 80);
+  --border: oklch(0.85 0.01 300);
+  --input: oklch(0.85 0.01 300);
+  --ring: oklch(0.61 0.18 35);
+  --chart-1: oklch(0.61 0.18 35);
+  --chart-2: oklch(0.45 0.12 330);
+  --chart-3: oklch(0.55 0.12 250);
+  --chart-4: oklch(0.7 0.15 80);
+  --chart-5: oklch(0.75 0.15 50);
+  --font-sans: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Tokens — dark (class="dark" or data-color-scheme="dark") */
+.dark, [data-color-scheme="dark"] {
+  --background: oklch(0.17 0.02 330);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.22 0.02 330);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.22 0.02 330);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.65 0.18 35);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.28 0.02 330);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.28 0.02 330);
+  --muted-foreground: oklch(0.74 0.01 330);
+  --accent: oklch(0.28 0.02 330);
+  --accent-foreground: oklch(0.65 0.18 35);
+  --destructive: oklch(0.6 0.18 25);
+  --success: oklch(0.55 0.15 150);
+  --success-foreground: oklch(0.65 0.18 150);
+  --warning: oklch(0.75 0.18 80);
+  --warning-foreground: oklch(0.7 0.15 80);
+  --border: oklch(0.38 0.02 330);
+  --input: oklch(0.36 0.02 330);
+  --ring: oklch(0.65 0.18 35);
+  --chart-1: oklch(0.65 0.18 35);
+  --chart-2: oklch(0.5 0.15 330);
+  --chart-3: oklch(0.6 0.15 250);
+  --chart-4: oklch(0.65 0.15 150);
+  --chart-5: oklch(0.7 0.15 80);
+  color-scheme: dark;
+}
+
+/* Tokens — follow the OS when no explicit choice was made (opt out with class="light") */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light, [data-color-scheme="light"]) {
+    --background: oklch(0.17 0.02 330);
+    --foreground: oklch(0.97 0 0);
+    --card: oklch(0.22 0.02 330);
+    --card-foreground: oklch(0.95 0 0);
+    --popover: oklch(0.22 0.02 330);
+    --popover-foreground: oklch(0.95 0 0);
+    --primary: oklch(0.65 0.18 35);
+    --primary-foreground: oklch(0.98 0 0);
+    --secondary: oklch(0.28 0.02 330);
+    --secondary-foreground: oklch(0.95 0 0);
+    --muted: oklch(0.28 0.02 330);
+    --muted-foreground: oklch(0.74 0.01 330);
+    --accent: oklch(0.28 0.02 330);
+    --accent-foreground: oklch(0.65 0.18 35);
+    --destructive: oklch(0.6 0.18 25);
+    --success: oklch(0.55 0.15 150);
+    --success-foreground: oklch(0.65 0.18 150);
+    --warning: oklch(0.75 0.18 80);
+    --warning-foreground: oklch(0.7 0.15 80);
+    --border: oklch(0.38 0.02 330);
+    --input: oklch(0.36 0.02 330);
+    --ring: oklch(0.65 0.18 35);
+    --chart-1: oklch(0.65 0.18 35);
+    --chart-2: oklch(0.5 0.15 330);
+    --chart-3: oklch(0.6 0.15 250);
+    --chart-4: oklch(0.65 0.15 150);
+    --chart-5: oklch(0.7 0.15 80);
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   Color themes — <html data-theme="cyan">; works with .dark and the OS preference
+   ========================================================================== */
+:root[data-theme="cyan"] { --primary: oklch(0.58 0.16 230); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.58 0.16 230); --accent-foreground: oklch(0.58 0.16 230); --chart-1: oklch(0.58 0.16 230); }
+:root[data-theme="green"] { --primary: oklch(0.55 0.16 150); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.55 0.16 150); --accent-foreground: oklch(0.55 0.16 150); --chart-1: oklch(0.55 0.16 150); }
+:root[data-theme="red"] { --primary: oklch(0.55 0.22 25); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.55 0.22 25); --accent-foreground: oklch(0.55 0.22 25); --chart-1: oklch(0.55 0.22 25); }
+:root[data-theme="black"] { --primary: oklch(0.25 0 0); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.25 0 0); --accent-foreground: oklch(0.25 0 0); --chart-1: oklch(0.25 0 0); }
+:root[data-theme="white"] { --primary: oklch(0.7 0 0); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.7 0 0); --accent-foreground: oklch(0.35 0 0); --chart-1: oklch(0.7 0 0); }
+:root[data-theme="violet"] { --primary: oklch(0.5 0.2 300); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.5 0.2 300); --accent-foreground: oklch(0.5 0.2 300); --chart-1: oklch(0.5 0.2 300); }
+:root[data-theme="yellow"] { --primary: oklch(0.72 0.17 80); --primary-foreground: oklch(0.18 0.02 80); --ring: oklch(0.72 0.17 80); --accent-foreground: oklch(0.55 0.14 80); --chart-1: oklch(0.72 0.17 80); }
+:root[data-theme="gray"] { --primary: oklch(0.5 0.01 260); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.5 0.01 260); --accent-foreground: oklch(0.5 0.01 260); --chart-1: oklch(0.5 0.01 260); }
+:root[data-theme="rose"] { --primary: oklch(0.62 0.19 10); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.19 10); --accent-foreground: oklch(0.62 0.19 10); --chart-1: oklch(0.62 0.19 10); }
+:root[data-theme="indigo"] { --primary: oklch(0.56 0.17 275); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.56 0.17 275); --accent-foreground: oklch(0.56 0.17 275); --chart-1: oklch(0.56 0.17 275); }
+:root[data-theme="teal"] { --primary: oklch(0.6 0.14 195); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.6 0.14 195); --accent-foreground: oklch(0.6 0.14 195); --chart-1: oklch(0.6 0.14 195); }
+:root[data-theme="emerald"] { --primary: oklch(0.58 0.16 165); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.58 0.16 165); --accent-foreground: oklch(0.58 0.16 165); --chart-1: oklch(0.58 0.16 165); }
+:root[data-theme="amber"] { --primary: oklch(0.76 0.18 75); --primary-foreground: oklch(0.2 0.02 75); --ring: oklch(0.76 0.18 75); --accent-foreground: oklch(0.6 0.15 75); --chart-1: oklch(0.76 0.18 75); }
+:root[data-theme="fuchsia"] { --primary: oklch(0.63 0.22 330); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.63 0.22 330); --accent-foreground: oklch(0.63 0.22 330); --chart-1: oklch(0.63 0.22 330); }
+:root[data-theme="lime"] { --primary: oklch(0.78 0.17 135); --primary-foreground: oklch(0.2 0.02 135); --ring: oklch(0.78 0.17 135); --accent-foreground: oklch(0.6 0.14 135); --chart-1: oklch(0.78 0.17 135); }
+
+.dark[data-theme="cyan"], [data-color-scheme="dark"][data-theme="cyan"] { --primary: oklch(0.65 0.16 230); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.65 0.16 230); --accent-foreground: oklch(0.65 0.16 230); --chart-1: oklch(0.65 0.16 230); }
+.dark[data-theme="green"], [data-color-scheme="dark"][data-theme="green"] { --primary: oklch(0.62 0.16 150); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.16 150); --accent-foreground: oklch(0.62 0.16 150); --chart-1: oklch(0.62 0.16 150); }
+.dark[data-theme="red"], [data-color-scheme="dark"][data-theme="red"] { --primary: oklch(0.62 0.22 25); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.22 25); --accent-foreground: oklch(0.62 0.22 25); --chart-1: oklch(0.62 0.22 25); }
+.dark[data-theme="black"], [data-color-scheme="dark"][data-theme="black"] { --primary: oklch(0.9 0 0); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.9 0 0); --accent-foreground: oklch(0.9 0 0); --chart-1: oklch(0.9 0 0); }
+.dark[data-theme="white"], [data-color-scheme="dark"][data-theme="white"] { --primary: oklch(0.85 0 0); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.85 0 0); --accent-foreground: oklch(0.85 0 0); --chart-1: oklch(0.85 0 0); }
+.dark[data-theme="violet"], [data-color-scheme="dark"][data-theme="violet"] { --primary: oklch(0.6 0.2 300); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.6 0.2 300); --accent-foreground: oklch(0.6 0.2 300); --chart-1: oklch(0.6 0.2 300); }
+.dark[data-theme="yellow"], [data-color-scheme="dark"][data-theme="yellow"] { --primary: oklch(0.78 0.17 80); --primary-foreground: oklch(0.18 0.02 80); --ring: oklch(0.78 0.17 80); --accent-foreground: oklch(0.78 0.17 80); --chart-1: oklch(0.78 0.17 80); }
+.dark[data-theme="gray"], [data-color-scheme="dark"][data-theme="gray"] { --primary: oklch(0.6 0.01 260); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.6 0.01 260); --accent-foreground: oklch(0.6 0.01 260); --chart-1: oklch(0.6 0.01 260); }
+.dark[data-theme="rose"], [data-color-scheme="dark"][data-theme="rose"] { --primary: oklch(0.68 0.19 10); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.19 10); --accent-foreground: oklch(0.68 0.19 10); --chart-1: oklch(0.68 0.19 10); }
+.dark[data-theme="indigo"], [data-color-scheme="dark"][data-theme="indigo"] { --primary: oklch(0.63 0.17 275); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.63 0.17 275); --accent-foreground: oklch(0.63 0.17 275); --chart-1: oklch(0.63 0.17 275); }
+.dark[data-theme="teal"], [data-color-scheme="dark"][data-theme="teal"] { --primary: oklch(0.67 0.14 195); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.67 0.14 195); --accent-foreground: oklch(0.67 0.14 195); --chart-1: oklch(0.67 0.14 195); }
+.dark[data-theme="emerald"], [data-color-scheme="dark"][data-theme="emerald"] { --primary: oklch(0.65 0.16 165); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.65 0.16 165); --accent-foreground: oklch(0.65 0.16 165); --chart-1: oklch(0.65 0.16 165); }
+.dark[data-theme="amber"], [data-color-scheme="dark"][data-theme="amber"] { --primary: oklch(0.82 0.18 75); --primary-foreground: oklch(0.2 0.02 75); --ring: oklch(0.82 0.18 75); --accent-foreground: oklch(0.82 0.18 75); --chart-1: oklch(0.82 0.18 75); }
+.dark[data-theme="fuchsia"], [data-color-scheme="dark"][data-theme="fuchsia"] { --primary: oklch(0.69 0.22 330); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.69 0.22 330); --accent-foreground: oklch(0.69 0.22 330); --chart-1: oklch(0.69 0.22 330); }
+.dark[data-theme="lime"], [data-color-scheme="dark"][data-theme="lime"] { --primary: oklch(0.84 0.17 135); --primary-foreground: oklch(0.2 0.02 135); --ring: oklch(0.84 0.17 135); --accent-foreground: oklch(0.84 0.17 135); --chart-1: oklch(0.84 0.17 135); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light, [data-color-scheme="light"])[data-theme="cyan"] { --primary: oklch(0.65 0.16 230); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.65 0.16 230); --accent-foreground: oklch(0.65 0.16 230); --chart-1: oklch(0.65 0.16 230); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="green"] { --primary: oklch(0.62 0.16 150); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.16 150); --accent-foreground: oklch(0.62 0.16 150); --chart-1: oklch(0.62 0.16 150); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="red"] { --primary: oklch(0.62 0.22 25); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.22 25); --accent-foreground: oklch(0.62 0.22 25); --chart-1: oklch(0.62 0.22 25); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="black"] { --primary: oklch(0.9 0 0); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.9 0 0); --accent-foreground: oklch(0.9 0 0); --chart-1: oklch(0.9 0 0); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="white"] { --primary: oklch(0.85 0 0); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.85 0 0); --accent-foreground: oklch(0.85 0 0); --chart-1: oklch(0.85 0 0); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="violet"] { --primary: oklch(0.6 0.2 300); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.6 0.2 300); --accent-foreground: oklch(0.6 0.2 300); --chart-1: oklch(0.6 0.2 300); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="yellow"] { --primary: oklch(0.78 0.17 80); --primary-foreground: oklch(0.18 0.02 80); --ring: oklch(0.78 0.17 80); --accent-foreground: oklch(0.78 0.17 80); --chart-1: oklch(0.78 0.17 80); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="gray"] { --primary: oklch(0.6 0.01 260); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.6 0.01 260); --accent-foreground: oklch(0.6 0.01 260); --chart-1: oklch(0.6 0.01 260); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="rose"] { --primary: oklch(0.68 0.19 10); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.19 10); --accent-foreground: oklch(0.68 0.19 10); --chart-1: oklch(0.68 0.19 10); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="indigo"] { --primary: oklch(0.63 0.17 275); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.63 0.17 275); --accent-foreground: oklch(0.63 0.17 275); --chart-1: oklch(0.63 0.17 275); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="teal"] { --primary: oklch(0.67 0.14 195); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.67 0.14 195); --accent-foreground: oklch(0.67 0.14 195); --chart-1: oklch(0.67 0.14 195); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="emerald"] { --primary: oklch(0.65 0.16 165); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.65 0.16 165); --accent-foreground: oklch(0.65 0.16 165); --chart-1: oklch(0.65 0.16 165); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="amber"] { --primary: oklch(0.82 0.18 75); --primary-foreground: oklch(0.2 0.02 75); --ring: oklch(0.82 0.18 75); --accent-foreground: oklch(0.82 0.18 75); --chart-1: oklch(0.82 0.18 75); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="fuchsia"] { --primary: oklch(0.69 0.22 330); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.69 0.22 330); --accent-foreground: oklch(0.69 0.22 330); --chart-1: oklch(0.69 0.22 330); }
+  :root:not(.light, [data-color-scheme="light"])[data-theme="lime"] { --primary: oklch(0.84 0.17 135); --primary-foreground: oklch(0.2 0.02 135); --ring: oklch(0.84 0.17 135); --accent-foreground: oklch(0.84 0.17 135); --chart-1: oklch(0.84 0.17 135); }
+}
+
+/* ==========================================================================
+   Reset (scoped) + base
+   ========================================================================== */
+:where([class*="gnome-"], [class*="gnome-"]::before, [class*="gnome-"]::after) {
+  box-sizing: border-box;
+}
+:where(.gnome-root) {
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.gnome-root) :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.gnome-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Button   <button class="gnome-button gnome-button--secondary gnome-button--sm">
+   ========================================================================== */
+.gnome-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, filter 0.15s;
+}
+.gnome-button:hover { filter: brightness(0.95); }
+.gnome-button:active { filter: brightness(0.9); }
+.gnome-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-button:is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.gnome-button--secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--border); }
+.gnome-button--outline { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.gnome-button--ghost { background: transparent; color: var(--foreground); }
+.gnome-button--secondary:hover, .gnome-button--outline:hover, .gnome-button--ghost:hover { background: var(--accent); color: var(--accent-foreground); filter: none; }
+.gnome-button--destructive {
+  background: color-mix(in oklab, var(--destructive) 8%, transparent);
+  color: var(--destructive);
+  border-color: color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+.gnome-button--destructive:hover { background: color-mix(in oklab, var(--destructive) 15%, transparent); filter: none; }
+.gnome-button--xs { block-size: 1.75rem; padding-inline: 0.75rem; font-size: 0.75rem; }
+.gnome-button--sm { block-size: 2rem; padding-inline: 0.875rem; font-size: 0.75rem; }
+.gnome-button--lg { block-size: 2.5rem; padding-inline: 1.25rem; }
+.gnome-button--xl { block-size: 3rem; padding-inline: 1.5rem; font-size: 1rem; }
+.gnome-button--icon { inline-size: 2.25rem; padding-inline: 0; }
+.gnome-button > svg { inline-size: 1rem; block-size: 1rem; flex-shrink: 0; }
+
+/* ==========================================================================
+   Badge   <span class="gnome-badge gnome-badge--success">
+   ========================================================================== */
+.gnome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.gnome-badge--sm { padding-inline: 0.5rem; font-size: 0.625rem; }
+.gnome-badge--lg { padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+.gnome-badge--primary { background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--primary); border-color: color-mix(in oklab, var(--primary) 25%, transparent); }
+.gnome-badge--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.gnome-badge--success { background: color-mix(in oklab, var(--success) 10%, transparent); color: var(--success-foreground); border-color: color-mix(in oklab, var(--success) 20%, transparent); }
+.gnome-badge--warning { background: color-mix(in oklab, var(--warning) 10%, transparent); color: var(--warning-foreground); border-color: color-mix(in oklab, var(--warning) 20%, transparent); }
+.gnome-badge--destructive { background: color-mix(in oklab, var(--destructive) 10%, transparent); color: var(--destructive); border-color: color-mix(in oklab, var(--destructive) 25%, transparent); }
+.gnome-badge--outline { background: transparent; color: var(--foreground); }
+
+/* ==========================================================================
+   Card
+   ========================================================================== */
+.gnome-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.06);
+  transition: box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.gnome-card:hover { box-shadow: 0 4px 12px oklch(0 0 0 / 0.08); }
+.gnome-card--ghost { border-color: transparent; background: transparent; box-shadow: none; }
+.gnome-card--outlined { border-width: 2px; background: transparent; box-shadow: none; }
+.gnome-card--filled { border-color: color-mix(in oklab, var(--primary) 20%, transparent); background: color-mix(in oklab, var(--primary) 8%, transparent); box-shadow: none; }
+.gnome-card-header { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.5rem; }
+.gnome-card-title { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.gnome-card-description { margin: 0; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-card-content { padding: 0 1.5rem 1.5rem; }
+.gnome-card-footer { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.5rem 1.5rem; }
+
+/* ==========================================================================
+   Label / Input / Textarea / Field
+   ========================================================================== */
+.gnome-label { display: inline-block; font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--foreground); }
+.gnome-label[data-disabled], :disabled + .gnome-label { opacity: 0.6; }
+.gnome-field { display: flex; flex-direction: column; gap: 0.375rem; }
+.gnome-field-description { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }
+.gnome-field-error { margin: 0; font-size: 0.75rem; color: var(--destructive); }
+.gnome-input, .gnome-textarea {
+  display: block;
+  inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gnome-input { block-size: 2.5rem; }
+.gnome-textarea { min-block-size: 5rem; resize: vertical; }
+.gnome-input::placeholder, .gnome-textarea::placeholder { color: var(--muted-foreground); }
+.gnome-input:focus-visible, .gnome-textarea:focus-visible { border-color: var(--primary); outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-input:is([aria-invalid="true"], [data-invalid]), .gnome-textarea:is([aria-invalid="true"], [data-invalid]) { border-color: var(--destructive); }
+.gnome-input:disabled, .gnome-textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+.gnome-input::file-selector-button { border: 0; background: transparent; color: var(--foreground); font: inherit; font-weight: 500; margin-inline-end: 0.75rem; }
+
+/* ==========================================================================
+   Switch   <button class="gnome-switch" role="switch" aria-checked="true" data-checked>
+              <span class="gnome-switch-thumb"></span></button>
+   ========================================================================== */
+.gnome-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--input);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.gnome-switch-thumb {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--primary-foreground);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.25);
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+.gnome-switch:is([data-checked], [aria-checked="true"]) { background: var(--primary); }
+.gnome-switch:is([data-checked], [aria-checked="true"]) .gnome-switch-thumb { transform: translateX(1rem); }
+.gnome-switch:dir(rtl):is([data-checked], [aria-checked="true"]) .gnome-switch-thumb { transform: translateX(-1rem); }
+.gnome-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-switch:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; }
+
+/* ==========================================================================
+   Checkbox  (<button role="checkbox"> or <input type="checkbox">)
+   ========================================================================== */
+.gnome-checkbox {
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--card);
+  color: var(--primary-foreground);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.05);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.gnome-checkbox:hover { border-color: var(--border); }
+.gnome-checkbox::after { content: ""; display: none; }
+.gnome-checkbox:is(:checked, [data-checked], [aria-checked="true"], :indeterminate, [data-indeterminate], [aria-checked="mixed"]) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.gnome-checkbox:is(:checked, [data-checked], [aria-checked="true"])::after {
+  display: block;
+  inline-size: 0.3125rem;
+  block-size: 0.625rem;
+  margin-block-start: -0.0625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.gnome-checkbox:is(:indeterminate, [data-indeterminate], [aria-checked="mixed"])::after {
+  display: block;
+  inline-size: 0.625rem;
+  block-size: 2px;
+  background: currentColor;
+}
+.gnome-checkbox:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-checkbox:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; }
+
+/* ==========================================================================
+   Separator   <div class="gnome-separator" role="separator">
+   ========================================================================== */
+.gnome-separator { flex-shrink: 0; inline-size: 100%; block-size: 1px; margin: 0; border: 0; background: var(--border); }
+.gnome-separator:is([aria-orientation="vertical"], [data-orientation="vertical"]) { inline-size: 1px; block-size: auto; align-self: stretch; }
+
+/* ==========================================================================
+   Tabs   role=tablist > role=tab[aria-selected] + role=tabpanel
+   ========================================================================== */
+.gnome-tabs-list { display: flex; gap: 0.25rem; border-block-end: 1px solid var(--border); }
+.gnome-tab {
+  position: relative;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.gnome-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+.gnome-tab:hover { color: var(--foreground); }
+.gnome-tab:is([aria-selected="true"], [data-selected], [data-active]) { color: var(--primary); font-weight: 500; }
+.gnome-tab:is([aria-selected="true"], [data-selected], [data-active])::after { background: var(--primary); }
+.gnome-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 0.25rem; }
+.gnome-tab:is(:disabled, [data-disabled], [aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; }
+.gnome-tab-panel { padding: 1rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-tab-panel:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.gnome-tab-panel[hidden] { display: none; }
+
+/* ==========================================================================
+   Alert / Toast   <div class="gnome-alert gnome-alert--warning" role="alert">
+   ========================================================================== */
+.gnome-alert {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+}
+.gnome-alert-title { margin: 0; font-weight: 600; }
+.gnome-alert-description { margin: 0; color: var(--muted-foreground); }
+.gnome-alert--destructive { border-color: color-mix(in oklab, var(--destructive) 40%, transparent); background: color-mix(in oklab, var(--destructive) 8%, var(--card)); }
+.gnome-alert--destructive .gnome-alert-title { color: var(--destructive); }
+.gnome-alert--success { border-color: color-mix(in oklab, var(--success) 40%, transparent); background: color-mix(in oklab, var(--success) 8%, var(--card)); }
+.gnome-alert--warning { border-color: color-mix(in oklab, var(--warning) 50%, transparent); background: color-mix(in oklab, var(--warning) 10%, var(--card)); }
+.gnome-toast-viewport { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 50; display: grid; gap: 0.5rem; inline-size: min(22rem, calc(100vw - 2rem)); }
+.gnome-toast { box-shadow: 0 8px 24px oklch(0 0 0 / 0.15); animation: gnome-slide-in 0.2s ease-out; }
+@keyframes gnome-slide-in { from { opacity: 0; transform: translateY(0.5rem); } }
+
+/* ==========================================================================
+   Avatar   <span class="gnome-avatar"><img class="gnome-avatar-image"> | <span class="gnome-avatar-fallback">
+   ========================================================================== */
+.gnome-avatar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.gnome-avatar--sm { inline-size: 2rem; block-size: 2rem; font-size: 0.75rem; }
+.gnome-avatar--lg { inline-size: 3.5rem; block-size: 3.5rem; font-size: 1.125rem; }
+.gnome-avatar-image { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.gnome-avatar-fallback { display: flex; align-items: center; justify-content: center; inline-size: 100%; block-size: 100%; }
+
+/* ==========================================================================
+   Progress   <div class="gnome-progress" role="progressbar" aria-valuenow style="--gnome-progress:60%">
+   ========================================================================== */
+.gnome-progress { position: relative; inline-size: 100%; block-size: 0.5rem; overflow: hidden; border-radius: 999px; background: var(--muted); }
+.gnome-progress-indicator { display: block; block-size: 100%; inline-size: var(--gnome-progress, 0%); border-radius: inherit; background: var(--primary); transition: inline-size 0.3s ease; }
+.gnome-progress[data-indeterminate] .gnome-progress-indicator { inline-size: 40%; animation: gnome-indeterminate 1.2s ease-in-out infinite; }
+@keyframes gnome-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+:dir(rtl) .gnome-progress[data-indeterminate] .gnome-progress-indicator { animation-direction: reverse; }
+
+/* ==========================================================================
+   Tooltip (CSS only; the trigger must reference the content via aria-describedby)
+   <span class="gnome-tooltip"><button aria-describedby="t1">?</button>
+     <span class="gnome-tooltip-content" role="tooltip" id="t1">Hint</span></span>
+   ========================================================================== */
+.gnome-tooltip { position: relative; display: inline-flex; }
+.gnome-tooltip-content {
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 50%;
+  z-index: 50;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
+  translate: -50% 0.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s, translate 0.15s, visibility 0.15s;
+}
+:dir(rtl) .gnome-tooltip-content { translate: 50% 0.25rem; }
+.gnome-tooltip:is(:hover, :focus-within) > .gnome-tooltip-content { opacity: 1; visibility: visible; translate: -50% 0; }
+:dir(rtl) .gnome-tooltip:is(:hover, :focus-within) > .gnome-tooltip-content { translate: 50% 0; }
+
+/* ==========================================================================
+   Breadcrumb   <nav class="gnome-breadcrumb" aria-label="Breadcrumb"><ol class="gnome-breadcrumb-list">
+   ========================================================================== */
+.gnome-breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--muted-foreground); }
+.gnome-breadcrumb-item { display: inline-flex; align-items: center; gap: 0.375rem; }
+.gnome-breadcrumb-item:not(:last-child)::after { content: "/"; opacity: 0.5; }
+.gnome-breadcrumb-link { color: inherit; text-decoration: none; border-radius: 0.25rem; transition: color 0.15s; }
+.gnome-breadcrumb-link:hover { color: var(--foreground); }
+.gnome-breadcrumb-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-breadcrumb-link[aria-current="page"] { color: var(--foreground); font-weight: 500; pointer-events: none; }
+
+/* ==========================================================================
+   Pagination   <nav class="gnome-pagination" aria-label="Pagination"><ul class="gnome-pagination-list">
+   ========================================================================== */
+.gnome-pagination-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.gnome-pagination-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) + 2px);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.gnome-pagination-link:hover { background: var(--accent); color: var(--accent-foreground); }
+.gnome-pagination-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gnome-pagination-link[aria-current="page"] { border-color: var(--border); background: var(--card); font-weight: 600; }
+.gnome-pagination-link:is([aria-disabled="true"], :disabled, [data-disabled]) { opacity: 0.4; pointer-events: none; }
+
+/* ==========================================================================
+   Motion + RTL niceties
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  [class*="gnome-"], [class*="gnome-"]::before, [class*="gnome-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

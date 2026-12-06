@@ -1,0 +1,82 @@
+---
+title: "Components"
+description: "Catalog of all 40 gnome-ui components by category, each with live previews, API tables, accessibility and keyboard notes."
+---
+
+Every component is imported from its own entry point (`gnome-ui/<component>`), is headless and accessible, and is styled with Tailwind classes and the [design tokens](/docs/theming-and-tokens). New here? Start with [Getting started](/docs/getting-started).
+
+Each page follows the same structure: live preview, **Installation** and import, **Usage**, **Anatomy**, **Examples**, **API reference**, **Accessibility** and **Keyboard interactions**.
+
+## Actions
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Button`](/docs/components/Button) | `gnome-ui/button` | A native button that triggers actions, with focusableWhenDisabled for loading states and a render prop to change the element. |
+| [`Toggle`](/docs/components/Toggle) | `gnome-ui/toggle` | A two-state button that is pressed or not, plus ToggleGroup for single- or multiple-selection sets of toggles. |
+| [`Toolbar`](/docs/components/Toolbar) | `gnome-ui/toolbar` | A container that groups buttons, toggles, links and inputs into a single tab stop with arrow-key navigation. |
+
+## Forms
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Field`](/docs/components/Field) | `gnome-ui/field` | Building blocks for accessible form fields: label, control, description and error message wired together with validation states. |
+| [`Fieldset`](/docs/components/Fieldset) | `gnome-ui/fieldset` | Groups related form controls under a legend, giving assistive technology a shared label and a single place to disable them. |
+| [`Form`](/docs/components/Form) | `gnome-ui/form` | A native form element that consolidates validation and error handling, mapping client or server errors to named fields. |
+| [`Label`](/docs/components/Label) | `gnome-ui/label` | A styled label for form controls, associated by htmlFor or by wrapping the control, with disabled and required patterns. |
+| [`Input`](/docs/components/Input) | `gnome-ui/input` | A native input element that plugs into Field for labels, descriptions and validation, with disabled and file variants. |
+| [`Textarea`](/docs/components/Textarea) | `gnome-ui/textarea` | A multi-line text input for longer content, themed with design tokens, with disabled and labelled variants. |
+| [`Number Field`](/docs/components/Number) | `gnome-ui/number-field` | A numeric input with increment and decrement buttons, locale-aware formatting, min/max/step limits and a drag-to-scrub area. |
+| [`Checkbox`](/docs/components/Checkbox) | `gnome-ui/checkbox` | A control that toggles between checked, unchecked and indeterminate, with a hidden native input for forms and group support. |
+| [`Radio`](/docs/components/Radio) | `gnome-ui/radio` | A radio button used inside RadioGroup so users choose exactly one option from a set, with descriptions and controlled patterns. |
+| [`Switch`](/docs/components/Switch) | `gnome-ui/switch` | A binary on/off control for settings that apply immediately, an alternative to a checkbox with switch semantics. |
+| [`Slider`](/docs/components/Slider) | `gnome-ui/slider` | An input for choosing a value or a range within limits by dragging thumbs or using the keyboard, horizontal or vertical. |
+| [`Select`](/docs/components/Select) | `gnome-ui/select` | A button-triggered popup listing options to pick from, with grouped items, multiple selection and typeahead. |
+| [`Combobox`](/docs/components/Combobox) | `gnome-ui/combobox` | A searchable select input with a popup list for picking one or many values, with chips, filtering and groups. |
+| [`Autocomplete`](/docs/components/Autocomplete) | `gnome-ui/autocomplete` | A text input that suggests options as you type and fills the field with the chosen value, with filtering, groups and a clear button. |
+
+## Display
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Avatar`](/docs/components/Avatar) | `gnome-ui/avatar` | An image element with a text fallback that represents a user or entity, shown in several sizes and as overlapping groups. |
+| [`Badge`](/docs/components/Badge) | `gnome-ui/badge` | A compact label for statuses, categories and counts, available in seven color variants and three sizes. |
+| [`Card`](/docs/components/Card) | `gnome-ui/card` | A surface for grouping related content, composed of header, title, description, content and footer parts with four variants. |
+| [`Meter`](/docs/components/Meter) | `gnome-ui/meter` | Shows a scalar measurement within a known range, such as disk usage or battery level, with a label and formatted value. |
+| [`Progress`](/docs/components/Progress) | `gnome-ui/progress` | Shows the completion of a task as a bar, with determinate, indeterminate and stepped states and an accessible value text. |
+| [`Separator`](/docs/components/Separator) | `gnome-ui/separator` | A visual and semantic divider between content, horizontal or vertical, optionally with embedded text or icons. |
+
+## Navigation
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Breadcrumb`](/docs/components/Breadcrumb) | `gnome-ui/breadcrumb` | A navigation trail that shows the user's location in a hierarchy, with current-page marking, ellipsis collapsing and custom separators. |
+| [`Pagination`](/docs/components/Pagination) | `gnome-ui/pagination` | Page navigation with previous and next buttons, numbered page buttons, current-page marking and an ellipsis for long ranges. |
+| [`Tabs`](/docs/components/Tabs) | `gnome-ui/tabs` | Organizes content into panels shown one at a time, with an indicator animated by CSS variables and horizontal or vertical layouts. |
+| [`Navigation Menu`](/docs/components/Navigation) | `gnome-ui/navigation-menu` | A site navigation bar of links and trigger-opened content panels, with a shared viewport that resizes between items. |
+| [`Menubar`](/docs/components/Menubar) | `gnome-ui/menubar` | A horizontal application menu bar that coordinates several menus such as File, Edit and View with arrow-key navigation. |
+| [`Menu`](/docs/components/Menu) | `gnome-ui/menu` | A floating panel of actions opened from a button, with groups, checkbox and radio items, links and nested submenus. |
+| [`Context Menu`](/docs/components/Context-menu) | `gnome-ui/context-menu` | A menu opened by right click or long press that exposes actions for the surface under the pointer, with submenus and checkable items. |
+
+## Overlays
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Dialog`](/docs/components/Dialog) | `gnome-ui/dialog` | A modal or non-modal popup that opens above the page, with focus trapping, a backdrop, title, description and close controls. |
+| [`Alert Dialog`](/docs/components/Alert) | `gnome-ui/alert-dialog` | A modal dialog that interrupts the user with important content and expects a response, such as confirming a destructive action. |
+| [`Drawer`](/docs/components/Drawer) | `gnome-ui/drawer` | A panel that slides in from a screen edge, with swipe gestures, snap points and a navigation sidebar pattern. |
+| [`Popover`](/docs/components/Popover) | `gnome-ui/popover` | A popup anchored to a trigger for rich, interactive content such as forms or profile cards, with title, description and close button. |
+| [`Preview Card`](/docs/components/Preview) | `gnome-ui/preview-card` | A popup that appears when hovering a link to preview its destination, intended for pointer users as an optional enhancement. |
+| [`Tooltip`](/docs/components/Tooltip) | `gnome-ui/tooltip` | A small popup that shows a hint when an element is hovered or focused, with sides, delays, arrows and a shared provider. |
+| [`Toast`](/docs/components/Toast) | `gnome-ui/toast` | Non-blocking notifications created imperatively from a manager hook, with types, actions, promise states and a stacked viewport. |
+
+## Layout and disclosure
+
+| Component | Import | Description |
+| :--- | :--- | :--- |
+| [`Accordion`](/docs/components/Accordion) | `gnome-ui/accordion` | A stack of expandable headings that reveal or hide panels of content, with single or multiple open items and animated height. |
+| [`Collapsible`](/docs/components/Collapsible) | `gnome-ui/collapsible` | A single panel of content that a button shows or hides, with animated height for expandable details and terminal-style output. |
+| [`Scroll Area`](/docs/components/Scroll) | `gnome-ui/scroll-area` | A scroll container with custom, stylable scrollbars for vertical, horizontal or both axes, built on native scrolling. |
+
+## For tools and AI assistants
+
+The same list is available as JSON in [`/registry.json`](/registry.json), and every page can be read as Markdown by appending `.mdx` to its URL (for example [`/docs/components/Button.mdx`](/docs/components/Button.mdx)). See [Using gnome-ui with AI assistants](/docs/ai).

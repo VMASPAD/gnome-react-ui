@@ -1,0 +1,101 @@
+---
+title: "Flutter"
+description: "Apply the gnome-ui palette and radii to a Flutter app with gnome_theme.dart, a Material 3 ThemeData for light and dark mode (theme only, no widgets)."
+---
+
+<Callout type="info" title="Theme only">
+  `gnome_theme.dart` maps the gnome-ui design tokens to a Flutter Material 3 `ThemeData`. It does **not** include gnome-ui widgets: the components are React and have no Flutter port. You get the colors, radii and component themes, and you build screens with the regular Material widgets.
+</Callout>
+
+## What the file exports
+
+`GnomeTheme` is a class with static members only:
+
+| Member | Description |
+| :--- | :--- |
+| `GnomeTheme.lightTheme`, `GnomeTheme.darkTheme` | `ThemeData` with `useMaterial3: true`, a `ColorScheme`, a `TextTheme` and widget themes (buttons, inputs, cards, dialogs, tabs, switches) |
+| `light*` and `dark*` colors | For example `lightPrimary`, `lightBackground`, `lightBorder` and their dark counterparts |
+| `radiusSm`, `radiusMd`, `radiusLg`, `radiusXl` | `4`, `6`, `8` and `12` logical pixels |
+
+The font family is `Ubuntu`.
+
+## Install
+
+1. Download [`gnome_theme.dart`](/gnome_theme.dart) into `lib/` (or copy `public/gnome_theme.dart` from the repository):
+
+   ```bash
+   curl -o lib/gnome_theme.dart https://gnome-react-ui.vercel.app/gnome_theme.dart
+   ```
+
+2. Bundle the Ubuntu font ([Google Fonts](https://fonts.google.com/specimen/Ubuntu)) and declare it in `pubspec.yaml`. If it is missing, Flutter falls back to the platform font.
+
+   ```yaml
+   flutter:
+     uses-material-design: true
+     fonts:
+       - family: Ubuntu
+         fonts:
+           - asset: assets/fonts/Ubuntu-Light.ttf
+             weight: 300
+           - asset: assets/fonts/Ubuntu-Regular.ttf
+           - asset: assets/fonts/Ubuntu-Medium.ttf
+             weight: 500
+           - asset: assets/fonts/Ubuntu-Bold.ttf
+             weight: 700
+   ```
+
+## Use it
+
+```dart
+import 'package:flutter/material.dart';
+import 'gnome_theme.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: GnomeTheme.lightTheme,
+      darkTheme: GnomeTheme.darkTheme,
+      themeMode: ThemeMode.system, // or ThemeMode.light / ThemeMode.dark
+      home: Scaffold(
+        appBar: AppBar(title: const Text('gnome-ui')),
+        body: Center(
+          child: ElevatedButton(onPressed: () {}, child: const Text('Save')),
+        ),
+      ),
+    );
+  }
+}
+```
+
+## Colors match the web tokens
+
+Each constant is the sRGB conversion of the matching `oklch()` token in `app/global.css`:
+
+| Token | Light | Dark |
+| :--- | :--- | :--- |
+| `--background` | `#FBFAF9` | `#140C14` |
+| `--foreground` | `#222126` | `#F5F5F5` |
+| `--card` | `#FFFFFF` | `#20171F` |
+| `--primary` | `#D94F2D` | `#E75C3A` |
+| `--destructive` | `#C53637` | `#D74745` |
+| `--border` | `#CECCD3` | `#493F47` |
+| `--muted` | `#EBEAEE` | `#2F252E` |
+
+The conversion is a plain gamut-clipped one, so a browser's gamut mapping can differ by a few units for the most saturated colors. The accent themes (`data-theme`) are not part of the Dart file: override `ColorScheme.primary` with `GnomeTheme.lightTheme.copyWith(colorScheme: ...)` for another accent.
+
+## How it was validated
+
+On a fresh `flutter create` project (Flutter 3.50.2, Dart 3.14.2): `flutter analyze` reports no errors (two informational hints about `package:flutter/material.dart` in that SDK), and a widget test pumps a `MaterialApp` with both themes and passes. The file uses current classes (`CardThemeData`, `DialogThemeData`, `TabBarThemeData`, `WidgetState`, `Color.withValues`), so use a recent Flutter version.
+
+## Limitations
+
+- Theme only: no widgets, no components.
+- Not run on a device or emulator, and the Ubuntu font bundle was not tested on a device.
+- `google_fonts` is not used; bundle the font files instead.
+
+More detail: [`integrations/flutter`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/flutter). See the [support matrix](/docs/frameworks) for the other frameworks.

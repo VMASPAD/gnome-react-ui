@@ -1,29 +1,43 @@
 ---
-title: Theming and Tokens
-description: Orange-theme guide, Ubuntu typography, and CSS token usage rules for gnome-ui.
+title: "Theming and tokens"
+description: "Ubuntu Orange design tokens, CSS variables, light and dark mode, the 15 accent themes and Ubuntu typography rules for gnome-ui."
 ---
 
-# Theming and Orange Tokens
+gnome-ui centralizes its visual identity in CSS variables. Components never hardcode colors: they read semantic tokens such as `--primary` and `--border`, which keeps light, dark and accent themes consistent and easy to maintain. The token source is [`app/global.css`](https://github.com/VMASPAD/gnome-react-ui/blob/main/app/global.css); the same values are served as framework-free CSS in [`/gnome-ui.css`](/gnome-ui.css).
 
-gnome-ui centralizes visual identity through CSS variables. This keeps the UI consistent and makes light/dark support maintainable.
-
-## 1) Core tokens
-
-The main system tokens are:
+## Core tokens
 
 | Token | Purpose |
 | :--- | :--- |
-| `--primary` | Primary system color (orange) |
-| `--primary-foreground` | Contrast text over primary |
-| `--background` / `--foreground` | Surface and text baseline |
-| `--card`, `--muted`, `--border`, `--ring` | Surface variants, separators, and focus |
-| `--radius-*` | Corner radius scale |
-| `--font-sans`, `--font-mono` | Global typography |
+| `--primary` / `--primary-foreground` | Primary action color (Ubuntu Orange `oklch(0.61 0.18 35)`) and the text on top of it |
+| `--background` / `--foreground` | Page surface and default text |
+| `--card`, `--popover` (+ `-foreground`) | Raised surfaces and their text |
+| `--secondary`, `--muted`, `--accent` (+ `-foreground`) | Neutral surfaces, subdued text and hover states |
+| `--destructive`, `--success`, `--warning` | Status colors |
+| `--border`, `--input`, `--ring` | Separators, form borders and the focus ring |
+| `--chart-1` ... `--chart-5` | Data visualization palette |
+| `--radius` | Base corner radius (`0.5rem`); `sm`, `md`, `lg` and `xl` are derived from it |
+| `--font-sans`, `--font-mono` | Ubuntu and Ubuntu Mono stacks |
 
-## 2) System typography
+All colors use `oklch()`, so they need a browser from 2023 or later (Chrome and Edge 111, Safari 16.4, Firefox 113).
 
-- **Sans**: Ubuntu for general UI.
-- **Mono**: Ubuntu Mono for code, technical labels, and terminal blocks.
+## Use tokens with Tailwind CSS v4
+
+Map the variables to Tailwind colors once with `@theme inline`, then use the utilities everywhere. The full mapping and a ready-to-copy token block are in [Getting started](/docs/getting-started#2-add-tailwind-and-the-tokens).
+
+```tsx
+<button
+  className="rounded-lg border border-border bg-card text-foreground
+             hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+>
+  Action
+</button>
+```
+
+## Typography
+
+- **Sans:** Ubuntu for general UI.
+- **Mono:** Ubuntu Mono for code, technical labels and terminal blocks.
 
 ```tsx
 import { Ubuntu, Ubuntu_Mono } from "next/font/google";
@@ -48,52 +62,61 @@ const ubuntuMono = Ubuntu_Mono({
 }
 ```
 
-## 3) Color usage rules
+## Color usage rules
 
-### Do
+**Do**
 
 - Use token-based utilities: `bg-primary`, `text-foreground`, `border-border`.
-- Keep interaction states (hover/focus/disabled) derived from the same system.
-- Reuse `--ring` for accessible focus.
+- Derive hover, focus and disabled states from the same tokens.
+- Reuse `--ring` for every focus indicator so focus stays visible and consistent.
 
-### Avoid
+**Avoid**
 
 - Hardcoded component colors.
-- Mixing ad-hoc palettes outside token definitions.
-- Introducing undocumented local variants.
+- Ad-hoc palettes defined outside the token blocks.
+- Undocumented local variants.
 
-## 4) Recommended component pattern
+## Dark mode
 
-```tsx
-<button
-  className="rounded-lg border border-border bg-card text-foreground
-             hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
->
-  Action
-</button>
-```
-
-## 5) Dark mode
-
-Dark mode should override the same tokens, not create parallel per-component color systems.
+Dark mode overrides the same tokens under the `.dark` class. Components do not need a second set of classes.
 
 ```css
 .dark {
-  --background: oklch(0.2 0.02 330);
-  --foreground: oklch(0.95 0 0);
+  --background: oklch(0.17 0.02 330);
+  --foreground: oklch(0.97 0 0);
   --primary: oklch(0.65 0.18 35);
 }
 ```
 
-## 6) Quick consistency audit
+Toggle it by adding or removing `dark` on `<html>`. With Tailwind v4, declare the variant once: `@custom-variant dark (&:is(.dark *));`.
 
-Before merging visual changes:
+## Color themes
 
-1. Confirm there are no hardcoded colors outside theme definitions.
-2. Verify typography usage (`sans` for UI, `mono` for code).
-3. Validate contrast and focus in both light and dark modes.
-4. Ensure components inherit global tokens correctly.
+Setting `data-theme` on `<html>` swaps the accent (`--primary`, `--ring`, `--accent-foreground` and `--chart-1`) while every other token stays the same. Each theme has a light and a dark variant.
 
----
+```html
+<html class="dark" data-theme="violet"> ... </html>
+```
 
-For architecture, API contracts, and quality gates, read [Technical Guide](/docs/technical-guide).
+Available themes: `cyan`, `green`, `red`, `black`, `white`, `violet`, `yellow`, `gray`, `rose`, `indigo`, `teal`, `emerald`, `amber`, `fuchsia` and `lime`. Remove the attribute to return to Ubuntu Orange. Try them live on the [themes page](/themes).
+
+## Tokens without Tailwind
+
+[`/gnome-ui.css`](/gnome-ui.css) contains the same tokens (`:root`, `.dark`, `data-theme`) plus small `gnome-*` component classes. It has no dependency on Tailwind or any framework, which is how the [Vue, Svelte and Angular references](/docs/frameworks) work.
+
+```html
+<link rel="stylesheet" href="https://gnome-react-ui.vercel.app/gnome-ui.css" />
+<html lang="en" class="gnome-root" data-theme="teal">...</html>
+```
+
+## Consistency checklist
+
+Before merging a visual change:
+
+1. Confirm there are no hardcoded colors outside the token definitions.
+2. Use `sans` for UI and `mono` for code.
+3. Validate contrast and the visible focus ring in light and dark mode.
+4. Check that the component inherits tokens and reacts to `data-theme`.
+5. Check right-to-left layout with logical properties; see [RTL support](/docs/rtl).
+
+For architecture and quality gates read the [Technical guide](/docs/technical-guide).

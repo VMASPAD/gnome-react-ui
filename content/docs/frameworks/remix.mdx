@@ -1,0 +1,109 @@
+---
+title: "Remix and React Router"
+description: "Use gnome-ui in Remix v2 apps and React Router v7 framework mode: SSR setup, Tailwind CSS v4, the ssr.noExternal note and what Remix 3 means."
+---
+
+## Remix, React Router and Remix 3
+
+- **Remix v2** (`@remix-run/react`, last release 2.17) was merged into **React Router v7**. Its supported path is React Router's **framework mode** (`react-router` and `@react-router/dev`), which is what this guide and the example use.
+- **Remix 3** (npm `remix` at v3, `@remix-run/component`) is a different framework that does not use React. **gnome-ui does not apply to it.**
+
+Both Remix v2 and React Router framework mode are **Native** targets: the real `gnome-ui` package runs with SSR and hydration.
+
+## Install
+
+```bash
+npm i gnome-ui
+npm i -D tailwindcss @tailwindcss/vite
+```
+
+## Vite configuration
+
+```ts title="vite.config.ts"
+import { reactRouter } from "@react-router/dev/vite";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), reactRouter()],
+  // gnome-ui@1.9.x publishes extensionless relative imports. Node's native ESM loader cannot
+  // resolve them, so bundle the package for SSR.
+  ssr: { noExternal: ["gnome-ui"] },
+});
+```
+
+<Callout type="warn" title="Why ssr.noExternal?">
+  With `gnome-ui@1.9.7`, the server build fails with `Cannot find module .../button/Button` if Vite leaves the package external. Bundling it with `ssr.noExternal` fixes that. Vite SPA builds and the Next.js App Router are not affected. If a later release publishes explicit `.js` extensions, the line is harmless.
+</Callout>
+
+## Routes, root and styles
+
+```ts title="app/routes.ts"
+import { type RouteConfig, index } from "@react-router/dev/routes";
+
+export default [index("routes/home.tsx")] satisfies RouteConfig;
+```
+
+```tsx title="app/root.tsx"
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import "./app.css";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono&display=swap"
+        />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+```css title="app/app.css"
+@import "tailwindcss";
+@source "../node_modules/gnome-ui/dist";
+@custom-variant dark (&:is(.dark *));
+
+/* @theme inline { ... } and the :root / .dark token blocks: see Getting started */
+```
+
+You do **not** need `'use client'` in React Router: route modules render on the server and hydrate on the client.
+
+```tsx title="app/routes/home.tsx"
+import { Button } from "gnome-ui/button";
+import { Switch } from "gnome-ui/switch";
+
+export default function Home() {
+  return (
+    <main className="p-8">
+      <Button className="h-9 rounded-xl bg-primary px-4 text-primary-foreground">Save</Button>
+      <Switch.Root defaultChecked className="mt-4 h-6 w-11 rounded-full bg-muted data-[checked]:bg-primary">
+        <Switch.Thumb className="block size-5 rounded-full bg-background transition-transform data-[checked]:translate-x-5" />
+      </Switch.Root>
+    </main>
+  );
+}
+```
+
+## Validation
+
+The complete project is [`integrations/remix`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/remix). With `gnome-ui@1.9.7`, `react-router@8.5`, Vite 8, Tailwind 4 and React 19: `react-router typegen`, `tsc` and `react-router build` exit 0, and `react-router-serve` returned HTTP 200 with server-rendered gnome-ui markup (a `<button>` and `role="switch"`).
+
+Back to the [support matrix](/docs/frameworks).

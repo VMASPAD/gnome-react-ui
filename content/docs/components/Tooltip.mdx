@@ -1,13 +1,27 @@
 ---
-title: Tooltip
-description: A popup that appears when an element is hovered or focused, showing a hint for sighted users.
+title: "Tooltip"
+description: "A small popup that shows a hint when an element is hovered or focused, with sides, delays, arrows and a shared provider."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Tooltip component" name="tooltip">
+<ComponentPreview title="Tooltip" name="tooltip">
   <Tooltip.TooltipDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/tooltip`:
+
+```tsx
+import { Tooltip } from 'gnome-ui/tooltip';
+```
+
+Source: [`data/components/tooltip`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/tooltip).
+
+## Usage
 
 ```tsx
 import { Tooltip } from 'gnome-ui/tooltip';
@@ -16,21 +30,27 @@ import { Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight } from 'luc
 function TooltipArrowSvg() {
   return (
     <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
-      <path d="M0 0 L10 10 L20 0" className="fill-[oklch(0.25_0.02_330)] stroke-border stroke-[0.5]" />
+      <path
+        d="M9.66437 2.60207L4.2318 8.60207C3.7616 9.13191 4.14083 10 4.83073 10H15.6959C16.3858 10 16.765 9.13191 16.2948 8.60207L10.8622 2.60207C10.4883 2.17746 10.0383 2.17746 9.66437 2.60207Z"
+        className="fill-sidebar stroke-border stroke-[0.5]"
+      />
     </svg>
   );
 }
 
-const tools = [
-  { icon: Icons.Bold,        label: 'Bold',        kbd: '⌘B'  },
-  { icon: Icons.Italic,      label: 'Italic',      kbd: '⌘I'  },
-  { icon: Icons.Underline,   label: 'Underline',   kbd: '⌘U'  },
-  { icon: Icons.AlignLeft,   label: 'Align left',  kbd: '⌘⇧L' },
-  { icon: Icons.AlignCenter, label: 'Align center',kbd: '⌘⇧E' },
-  { icon: Icons.AlignRight,  label: 'Align right', kbd: '⌘⇧R' },
-];
+const popupCls =
+  'rounded-xl bg-sidebar px-2.5 py-1.5 text-xs font-medium text-white shadow-lg outline-none transition-all duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 origin-[var(--transform-origin)]';
 
 export function TooltipDefault() {
+  const tools = [
+    { icon: Bold,        label: 'Bold',           kbd: '⌘B' },
+    { icon: Italic,      label: 'Italic',          kbd: '⌘I' },
+    { icon: Underline,   label: 'Underline',       kbd: '⌘U' },
+    { icon: AlignLeft,   label: 'Align left',      kbd: '⌘⇧L' },
+    { icon: AlignCenter, label: 'Align center',    kbd: '⌘⇧E' },
+    { icon: AlignRight,  label: 'Align right',     kbd: '⌘⇧R' },
+  ];
+
   return (
     <Tooltip.Provider delay={500} closeDelay={100}>
       <div className="flex items-center gap-0.5 rounded-xl border border-border bg-card p-1.5 shadow-sm">
@@ -45,8 +65,8 @@ export function TooltipDefault() {
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Positioner sideOffset={8} side="bottom">
-                <Tooltip.Popup className="rounded-xl bg-[oklch(0.25_0.02_330)] px-2.5 py-1.5 text-xs font-medium text-white shadow-lg outline-none transition-all duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 origin-[var(--transform-origin)]">
-                  <Tooltip.Arrow className="flex">
+                <Tooltip.Popup className={popupCls}>
+                  <Tooltip.Arrow className="flex data-[side=bottom]:-translate-y-[1px] data-[side=top]:translate-y-[1px] data-[side=left]:-translate-x-[1px] data-[side=right]:translate-x-[1px]">
                     <TooltipArrowSvg />
                   </Tooltip.Arrow>
                   <span className="flex items-center gap-2">
@@ -66,8 +86,7 @@ export function TooltipDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Tooltip } from 'gnome-ui/tooltip';
@@ -86,13 +105,13 @@ import { Tooltip } from 'gnome-ui/tooltip';
 </Tooltip.Provider>
 ```
 
-# Examples
+## Examples
 
-## Sides
+### Sides
 
 The `side` prop on `Tooltip.Positioner` controls placement — top, right, bottom, or left — with automatic collision avoidance.
 
-<ComponentPreview title="Tooltip component" name="tooltip">
+<ComponentPreview title="Tooltip — Sides" name="tooltip">
   <Tooltip.TooltipSides />
 </ComponentPreview>
 
@@ -100,29 +119,32 @@ The `side` prop on `Tooltip.Positioner` controls placement — top, right, botto
 import { Tooltip } from 'gnome-ui/tooltip';
 import { Info } from 'lucide-react';
 
-const sides = [
-  { side: 'top'    as const, label: 'Top'    },
-  { side: 'right'  as const, label: 'Right'  },
-  { side: 'bottom' as const, label: 'Bottom' },
-  { side: 'left'   as const, label: 'Left'   },
-];
+const popupCls =
+  'rounded-xl bg-sidebar px-2.5 py-1.5 text-xs font-medium text-white shadow-lg outline-none transition-all duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 origin-[var(--transform-origin)]';
 
 export function TooltipSides() {
+  const sides = [
+    { side: 'top'    as const, label: 'Top',    icon: Info },
+    { side: 'right'  as const, label: 'Right',  icon: Info },
+    { side: 'left' as const, label: 'Left', icon: Info },
+    { side: 'bottom'   as const, label: 'Bottom',   icon: Info },
+  ];
+
   return (
     <Tooltip.Provider delay={300}>
       <div className="grid grid-cols-2 gap-3">
-        {sides.map(({ side, label }) => (
+        {sides.map(({ side, label, icon: Icon }) => (
           <Tooltip.Root key={side}>
             <Tooltip.Trigger
               render={<button />}
               className="flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm text-foreground transition-colors duration-150 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
             >
-              <Icons.Info className="size-3.5 shrink-0 text-muted-foreground" />
+              <Icon className="size-3.5 shrink-0 text-muted-foreground" />
               {label}
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Positioner sideOffset={8} side={side}>
-                <Tooltip.Popup className="rounded-xl bg-[oklch(0.25_0.02_330)] px-2.5 py-1.5 text-xs font-medium text-white shadow-lg outline-none transition-all duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 origin-[var(--transform-origin)]">
+                <Tooltip.Popup className={popupCls}>
                   Tooltip on the {label.toLowerCase()}
                 </Tooltip.Popup>
               </Tooltip.Positioner>
@@ -135,14 +157,11 @@ export function TooltipSides() {
 }
 ```
 
-
----
-
-## Rich tooltip
+### Rich tooltip
 
 Tooltips with an icon badge and description text, inspired by GNOME Files action bar. Uses a card-style popup instead of the dark pill variant.
 
-<ComponentPreview title="Tooltip component" name="tooltip">
+<ComponentPreview title="Tooltip — Rich tooltip" name="tooltip">
   <Tooltip.TooltipRich />
 </ComponentPreview>
 
@@ -150,15 +169,15 @@ Tooltips with an icon badge and description text, inspired by GNOME Files action
 import { Tooltip } from 'gnome-ui/tooltip';
 import { Download, Trash2, Share2, Copy, Settings } from 'lucide-react';
 
-const actions = [
-  { icon: Icons.Download, label: 'Download',   desc: 'Save file to disk'            },
-  { icon: Icons.Copy,     label: 'Duplicate',  desc: 'Create a copy in same folder'  },
-  { icon: Icons.Share2,   label: 'Share',      desc: 'Share via link or email'       },
-  { icon: Icons.Settings, label: 'Properties', desc: 'View file metadata'            },
-  { icon: Icons.Trash2,   label: 'Delete',     desc: 'Move to trash', danger: true   },
-];
-
 export function TooltipRich() {
+  const actions = [
+    { icon: Download, label: 'Download',   desc: 'Save file to disk'           },
+    { icon: Copy,     label: 'Duplicate',  desc: 'Create a copy in same folder' },
+    { icon: Share2,   label: 'Share',      desc: 'Share via link or email'     },
+    { icon: Settings, label: 'Properties', desc: 'View file metadata'           },
+    { icon: Trash2,   label: 'Delete',     desc: 'Move to trash',  danger: true },
+  ];
+
   return (
     <Tooltip.Provider delay={400} closeDelay={100}>
       <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-1.5 shadow-sm">
@@ -178,9 +197,12 @@ export function TooltipRich() {
             <Tooltip.Portal>
               <Tooltip.Positioner sideOffset={10} side="top">
                 <Tooltip.Popup className="rounded-xl border border-border bg-card p-3 shadow-xl outline-none transition-all duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 origin-[var(--transform-origin)]">
-                  <Tooltip.Arrow className="flex">
+                  <Tooltip.Arrow className="flex data-[side=bottom]:-translate-y-[1px] data-[side=top]:translate-y-[1px] data-[side=left]:-translate-x-[1px] data-[side=right]:translate-x-[1px]">
                     <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
-                      <path d="M0 0 L10 10 L20 0" className="fill-card stroke-border stroke-[0.5]" />
+                      <path
+                        d="M9.66437 2.60207L4.2318 8.60207C3.7616 9.13191 4.14083 10 4.83073 10H15.6959C16.3858 10 16.765 9.13191 16.2948 8.60207L10.8622 2.60207C10.4883 2.17746 10.0383 2.17746 9.66437 2.60207Z"
+                        className="fill-card stroke-border stroke-[0.5]"
+                      />
                     </svg>
                   </Tooltip.Arrow>
                   <div className="flex items-start gap-2.5">
@@ -203,16 +225,6 @@ export function TooltipRich() {
 }
 ```
 
-## TooltipArrow
-
-Displays an element positioned against the tooltip anchor.
-Renders a `&lt;div&gt;` element.
-
-Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
-
-
-
-
 ## API reference
 
 ### Provider
@@ -222,12 +234,12 @@ once a tooltip becomes visible, the adjacent tooltips will be shown instantly.
 
 **Provider Props:**
 
-| Prop       | Type        | Default | Description                                                                                                               |
-| :--------- | :---------- | :------ | :------------------------------------------------------------------------------------------------------------------------ |
-| delay      | `number`    | -       | How long to wait before opening a tooltip. Specified in milliseconds.                                                     |
-| closeDelay | `number`    | -       | How long to wait before closing a tooltip. Specified in milliseconds.                                                     |
-| timeout    | `number`    | `400`   | Another tooltip will open instantly if the previous tooltip&#xA;is closed within this timeout. Specified in milliseconds. |
-| children   | `ReactNode` | -       | -                                                                                                                         |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| delay | `number` | - | How long to wait before opening a tooltip. Specified in milliseconds. |
+| closeDelay | `number` | - | How long to wait before closing a tooltip. Specified in milliseconds. |
+| timeout | `number` | `400` | Another tooltip will open instantly if the previous tooltip is closed within this timeout. Specified in milliseconds. |
+| children | `ReactNode` | - | - |
 
 ### Root
 
@@ -236,21 +248,20 @@ Doesn’t render its own HTML element.
 
 **Root Props:**
 
-| Prop                                                     | Type                                                                       | Default  | Description                                                                                                                                                                                                                                                     |
-| :------------------------------------------------------- | :------------------------------------------------------------------------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| defaultOpen                                              | `boolean`                                                                  | `false`  | Whether the tooltip is initially open.To render a controlled tooltip, use the `open` prop instead.                                                                                                                                                              |
-| open                                                     | `boolean`                                                                  | -        | Whether the tooltip is currently open.                                                                                                                                                                                                                          |
-| onOpenChange                                             | `((open: boolean, eventDetails: Tooltip.Root.ChangeEventDetails) => void)` | -        | Event handler called when the tooltip is opened or closed.                                                                                                                                                                                                      |
-| actionsRef                                               | `RefObject<Tooltip.Root.Actions \| null>`                                  | -        | A ref to imperative actions.\* `unmount`: Unmounts the tooltip popup.                                                                                                                                                                                           |
-| \* `close`: Closes the tooltip imperatively when called. |
-| defaultTriggerId                                         | `string \| null`                                                           | -        | ID of the trigger that the tooltip is associated with.&#xA;This is useful in conjunction with the `defaultOpen` prop to create an initially open tooltip.                                                                                                       |
-| handle                                                   | `Tooltip.Handle<Payload>`                                                  | -        | A handle to associate the tooltip with a trigger.&#xA;If specified, allows external triggers to control the tooltip's open state.&#xA;Can be created with the Tooltip.createHandle() method.                                                                    |
-| onOpenChangeComplete                                     | `((open: boolean) => void)`                                                | -        | Event handler called after any animations complete when the tooltip is opened or closed.                                                                                                                                                                        |
-| triggerId                                                | `string \| null`                                                           | -        | ID of the trigger that the tooltip is associated with.&#xA;This is useful in conjunction with the `open` prop to create a controlled tooltip.&#xA;There's no need to specify this prop when the tooltip is uncontrolled (i.e. when the `open` prop is not set). |
-| trackCursorAxis                                          | `'none' \| 'x' \| 'y' \| 'both'`                                           | `'none'` | Determines which axis the tooltip should track the cursor on.                                                                                                                                                                                                   |
-| disabled                                                 | `boolean`                                                                  | `false`  | Whether the tooltip is disabled.                                                                                                                                                                                                                                |
-| disableHoverablePopup                                    | `boolean`                                                                  | `false`  | Whether the tooltip contents can be hovered without closing the tooltip.                                                                                                                                                                                        |
-| children                                                 | `ReactNode \| PayloadChildRenderFunction<Payload>`                         | -        | The content of the tooltip.&#xA;This can be a regular React node or a render function that receives the `payload` of the active trigger.                                                                                                                        |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| defaultOpen | `boolean` | `false` | Whether the tooltip is initially open. To render a controlled tooltip, use the `open` prop instead. |
+| open | `boolean` | - | Whether the tooltip is currently open. |
+| onOpenChange | `((open: boolean, eventDetails: Tooltip.Root.ChangeEventDetails) => void)` | - | Event handler called when the tooltip is opened or closed. |
+| actionsRef | `RefObject<Tooltip.Root.Actions \| null>` | - | A ref to imperative actions.<br />• `unmount`: Unmounts the tooltip popup.<br />• `close`: Closes the tooltip imperatively when called. |
+| defaultTriggerId | `string \| null` | - | ID of the trigger that the tooltip is associated with. This is useful in conjunction with the `defaultOpen` prop to create an initially open tooltip. |
+| handle | `Tooltip.Handle<Payload>` | - | A handle to associate the tooltip with a trigger. If specified, allows external triggers to control the tooltip's open state. Can be created with the Tooltip.createHandle() method. |
+| onOpenChangeComplete | `((open: boolean) => void)` | - | Event handler called after any animations complete when the tooltip is opened or closed. |
+| triggerId | `string \| null` | - | ID of the trigger that the tooltip is associated with. This is useful in conjunction with the `open` prop to create a controlled tooltip. There's no need to specify this prop when the tooltip is uncontrolled (i.e. when the `open` prop is not set). |
+| trackCursorAxis | `'none' \| 'x' \| 'y' \| 'both'` | `'none'` | Determines which axis the tooltip should track the cursor on. |
+| disabled | `boolean` | `false` | Whether the tooltip is disabled. |
+| disableHoverablePopup | `boolean` | `false` | Whether the tooltip contents can be hovered without closing the tooltip. |
+| children | `ReactNode \| PayloadChildRenderFunction<Payload>` | - | The content of the tooltip. This can be a regular React node or a render function that receives the `payload` of the active trigger. |
 
 ### Trigger
 
@@ -259,23 +270,23 @@ Renders a `<button>` element.
 
 **Trigger Props:**
 
-| Prop       | Type                                                                                 | Default | Description                                                                                                                                                                                                                                                                                      |
-| :--------- | :----------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| handle     | `Tooltip.Handle<Payload>`                                                            | -       | A handle to associate the trigger with a tooltip.                                                                                                                                                                                                                                                |
-| payload    | `Payload`                                                                            | -       | A payload to pass to the tooltip when it is opened.                                                                                                                                                                                                                                              |
-| disabled   | `boolean`                                                                            | `false` | If `true`, the tooltip will not open when interacting with this trigger.&#xA;Note that this doesn't apply the `disabled` attribute to the trigger element.&#xA;If you want to disable the trigger element itself, you can pass the `disabled` prop to the trigger element via the `render` prop. |
-| delay      | `number`                                                                             | `600`   | How long to wait before opening the tooltip. Specified in milliseconds.                                                                                                                                                                                                                          |
-| closeDelay | `number`                                                                             | `0`     | How long to wait before closing the tooltip. Specified in milliseconds.                                                                                                                                                                                                                          |
-| className  | `string \| ((state: Tooltip.Trigger.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                                                                                                                         |
-| style      | `CSSProperties \| ((state: Tooltip.Trigger.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                                                                                                                                |
-| render     | `ReactElement \| ((props: HTMLProps, state: Tooltip.Trigger.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render.                                                                                                     |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| handle | `Tooltip.Handle<Payload>` | - | A handle to associate the trigger with a tooltip. |
+| payload | `Payload` | - | A payload to pass to the tooltip when it is opened. |
+| disabled | `boolean` | `false` | If `true`, the tooltip will not open when interacting with this trigger. Note that this doesn't apply the `disabled` attribute to the trigger element. If you want to disable the trigger element itself, you can pass the `disabled` prop to the trigger element via the `render` prop. |
+| delay | `number` | `600` | How long to wait before opening the tooltip. Specified in milliseconds. |
+| closeDelay | `number` | `0` | How long to wait before closing the tooltip. Specified in milliseconds. |
+| className | `string \| ((state: Tooltip.Trigger.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Tooltip.Trigger.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Trigger.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Trigger Data Attributes:**
 
-| Attribute             | Type | Description                                                                                                    |
-| :-------------------- | :--- | :------------------------------------------------------------------------------------------------------------- |
-| data-popup-open       | -    | Present when the corresponding tooltip is open.                                                                |
-| data-trigger-disabled | -    | Present when the trigger is disabled, either by the `disabled` prop or by a parent `<Tooltip.Root>` component. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-popup-open | - | Present when the corresponding tooltip is open. |
+| data-trigger-disabled | - | Present when the trigger is disabled, either by the `disabled` prop or by a parent `<Tooltip.Root>` component. |
 
 ### Portal
 
@@ -285,13 +296,13 @@ Renders a `<div>` element.
 
 **Portal Props:**
 
-| Prop        | Type                                                                                | Default | Description                                                                                                                                                                                  |
-| :---------- | :---------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| container   | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` | -       | A parent element to render the portal element into.                                                                                                                                          |
-| className   | `string \| ((state: Tooltip.Portal.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style       | `CSSProperties \| ((state: Tooltip.Portal.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| keepMounted | `boolean`                                                                           | `false` | Whether to keep the portal mounted in the DOM while the popup is hidden.                                                                                                                     |
-| render      | `ReactElement \| ((props: HTMLProps, state: Tooltip.Portal.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| container | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` | - | A parent element to render the portal element into. |
+| className | `string \| ((state: Tooltip.Portal.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Tooltip.Portal.State) => CSSProperties \| undefined)` | - | - |
+| keepMounted | `boolean` | `false` | Whether to keep the portal mounted in the DOM while the popup is hidden. |
+| render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Portal.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Positioner
 
@@ -300,50 +311,43 @@ Renders a `<div>` element.
 
 **Positioner Props:**
 
-| Prop                  | Type                       | Default    | Description                                                                                                                                                                                                                                                                                                                                                                           |
-| :-------------------- | :------------------------- | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| disableAnchorTracking | `boolean`                  | `false`    | Whether to disable the popup from tracking any layout shift of its positioning anchor.                                                                                                                                                                                                                                                                                                |
-| align                 | `Align`                    | `'center'` | How to align the popup relative to the specified side.                                                                                                                                                                                                                                                                                                                                |
-| alignOffset           | `number \| OffsetFunction` | `0`        | Additional offset along the alignment axis in pixels.&#xA;Also accepts a function that returns the offset to read the dimensions of the anchor&#xA;and positioner elements, along with its side and alignment.The function takes a `data` object parameter with the following properties:\* `data.anchor`: the dimensions of the anchor element with properties `width` and `height`. |
-
-- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
-- `data.side`: which side of the anchor element the positioner is aligned against.
-- `data.align`: how the positioner is aligned relative to the specified side. |
-  | side | `Side` | `'top'` | Which side of the anchor element to align the popup against.&#xA;May automatically change to avoid collisions. |
-  | sideOffset | `number \| OffsetFunction` | `0` | Distance between the anchor and the popup in pixels.&#xA;Also accepts a function that returns the distance to read the dimensions of the anchor&#xA;and positioner elements, along with its side and alignment.The function takes a `data` object parameter with the following properties:\* `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
-- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
-- `data.side`: which side of the anchor element the positioner is aligned against.
-- `data.align`: how the positioner is aligned relative to the specified side. |
-  | arrowPadding | `number` | `5` | Minimum distance to maintain between the arrow and the edges of the popup.Use it to prevent the arrow element from hanging out of the rounded corners of a popup. |
-  | anchor | `Element \| VirtualElement \| RefObject<Element \| null> \| (() => Element \| VirtualElement \| null) \| null` | - | An element to position the popup against.&#xA;By default, the popup will be positioned against the trigger. |
-  | collisionAvoidance | `CollisionAvoidance` | - | Determines how to handle collisions when positioning the popup. |
-  | collisionBoundary | `Boundary` | `'clipping-ancestors'` | An element or a rectangle that delimits the area that the popup is confined to. |
-  | collisionPadding | `Padding` | `5` | Additional space to maintain from the edge of the collision boundary. |
-  | sticky | `boolean` | `false` | Whether to maintain the popup in the viewport after&#xA;the anchor element was scrolled out of view. |
-  | positionMethod | `'absolute' \| 'fixed'` | `'absolute'` | Determines which CSS `position` property to use. |
-  | className | `string \| ((state: Tooltip.Positioner.State) => string \| undefined)` | - | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state. |
-  | style | `CSSProperties \| ((state: Tooltip.Positioner.State) => CSSProperties \| undefined)` | - | - |
-  | render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Positioner.State) => ReactElement)` | - | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| disableAnchorTracking | `boolean` | `false` | Whether to disable the popup from tracking any layout shift of its positioning anchor. |
+| align | `Align` | `'center'` | How to align the popup relative to the specified side. |
+| alignOffset | `number \| OffsetFunction` | `0` | Additional offset along the alignment axis in pixels. Also accepts a function that returns the offset to read the dimensions of the anchor and positioner elements, along with its side and alignment. The function takes a `data` object parameter with the following properties:<br />• `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.<br />• `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.<br />• `data.side`: which side of the anchor element the positioner is aligned against.<br />• `data.align`: how the positioner is aligned relative to the specified side. |
+| side | `Side` | `'top'` | Which side of the anchor element to align the popup against. May automatically change to avoid collisions. |
+| sideOffset | `number \| OffsetFunction` | `0` | Distance between the anchor and the popup in pixels. Also accepts a function that returns the distance to read the dimensions of the anchor and positioner elements, along with its side and alignment. The function takes a `data` object parameter with the following properties:<br />• `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.<br />• `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.<br />• `data.side`: which side of the anchor element the positioner is aligned against.<br />• `data.align`: how the positioner is aligned relative to the specified side. |
+| arrowPadding | `number` | `5` | Minimum distance to maintain between the arrow and the edges of the popup. Use it to prevent the arrow element from hanging out of the rounded corners of a popup. |
+| anchor | `Element \| VirtualElement \| RefObject<Element \| null> \| (() => Element \| VirtualElement \| null) \| null` | - | An element to position the popup against. By default, the popup will be positioned against the trigger. |
+| collisionAvoidance | `CollisionAvoidance` | - | Determines how to handle collisions when positioning the popup. |
+| collisionBoundary | `Boundary` | `'clipping-ancestors'` | An element or a rectangle that delimits the area that the popup is confined to. |
+| collisionPadding | `Padding` | `5` | Additional space to maintain from the edge of the collision boundary. |
+| sticky | `boolean` | `false` | Whether to maintain the popup in the viewport after the anchor element was scrolled out of view. |
+| positionMethod | `'absolute' \| 'fixed'` | `'absolute'` | Determines which CSS `position` property to use. |
+| className | `string \| ((state: Tooltip.Positioner.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Tooltip.Positioner.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Positioner.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Positioner Data Attributes:**
 
-| Attribute          | Type                                                                       | Description                                                           |
-| :----------------- | :------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| data-open          | -                                                                          | Present when the tooltip is open.                                     |
-| data-closed        | -                                                                          | Present when the tooltip is closed.                                   |
-| data-anchor-hidden | -                                                                          | Present when the anchor is hidden.                                    |
-| data-align         | `'start' \| 'center' \| 'end'`                                             | Indicates how the popup is aligned relative to specified side.        |
-| data-side          | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-open | - | Present when the tooltip is open. |
+| data-closed | - | Present when the tooltip is closed. |
+| data-anchor-hidden | - | Present when the anchor is hidden. |
+| data-align | `'start' \| 'center' \| 'end'` | Indicates how the popup is aligned relative to specified side. |
+| data-side | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
 
 **Positioner CSS Variables:**
 
-| Variable           | Type     | Default | Description                                                                            |
-| :----------------- | :------- | :------ | :------------------------------------------------------------------------------------- |
-| --anchor-height    | `number` | -       | The anchor's height.                                                                   |
-| --anchor-width     | `number` | -       | The anchor's width.                                                                    |
-| --available-height | `number` | -       | The available height between the trigger and the edge of the viewport.                 |
-| --available-width  | `number` | -       | The available width between the trigger and the edge of the viewport.                  |
-| --transform-origin | `string` | -       | The coordinates that this element is anchored to. Used for animations and transitions. |
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| --anchor-height | `number` | - | The anchor's height. |
+| --anchor-width | `number` | - | The anchor's width. |
+| --available-height | `number` | - | The available height between the trigger and the edge of the viewport. |
+| --available-width | `number` | - | The available width between the trigger and the edge of the viewport. |
+| --transform-origin | `string` | - | The coordinates that this element is anchored to. Used for animations and transitions. |
 
 ### Popup
 
@@ -352,23 +356,23 @@ Renders a `<div>` element.
 
 **Popup Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Tooltip.Popup.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Tooltip.Popup.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Tooltip.Popup.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Tooltip.Popup.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Tooltip.Popup.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Popup.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Popup Data Attributes:**
 
-| Attribute           | Type                                                                       | Description                                                           |
-| :------------------ | :------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| data-open           | -                                                                          | Present when the tooltip is open.                                     |
-| data-closed         | -                                                                          | Present when the tooltip is closed.                                   |
-| data-align          | `'start' \| 'center' \| 'end'`                                             | Indicates how the popup is aligned relative to specified side.        |
-| data-instant        | `'delay' \| 'dismiss' \| 'focus'`                                          | Present if animations should be instant.                              |
-| data-side           | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
-| data-starting-style | -                                                                          | Present when the tooltip is animating in.                             |
-| data-ending-style   | -                                                                          | Present when the tooltip is animating out.                            |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-open | - | Present when the tooltip is open. |
+| data-closed | - | Present when the tooltip is closed. |
+| data-align | `'start' \| 'center' \| 'end'` | Indicates how the popup is aligned relative to specified side. |
+| data-instant | `'delay' \| 'dismiss' \| 'focus'` | Present if animations should be instant. |
+| data-side | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
+| data-starting-style | - | Present when the tooltip is animating in. |
+| data-ending-style | - | Present when the tooltip is animating out. |
 
 ### Arrow
 
@@ -377,19 +381,33 @@ Renders a `<div>` element.
 
 **Arrow Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Tooltip.Arrow.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Tooltip.Arrow.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Tooltip.Arrow.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Tooltip.Arrow.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Tooltip.Arrow.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Tooltip.Arrow.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Arrow Data Attributes:**
 
-| Attribute       | Type                                                                       | Description                                                           |
-| :-------------- | :------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| data-open       | -                                                                          | Present when the tooltip is open.                                     |
-| data-closed     | -                                                                          | Present when the tooltip is closed.                                   |
-| data-uncentered | -                                                                          | Present when the tooltip arrow is uncentered.                         |
-| data-align      | `'start' \| 'center' \| 'end'`                                             | Indicates how the popup is aligned relative to specified side.        |
-| data-instant    | `'delay' \| 'dismiss' \| 'focus'`                                          | Present if animations should be instant.                              |
-| data-side       | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-open | - | Present when the tooltip is open. |
+| data-closed | - | Present when the tooltip is closed. |
+| data-uncentered | - | Present when the tooltip arrow is uncentered. |
+| data-align | `'start' \| 'center' \| 'end'` | Indicates how the popup is aligned relative to specified side. |
+| data-instant | `'delay' \| 'dismiss' \| 'focus'` | Present if animations should be instant. |
+| data-side | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the popup is positioned relative to the trigger. |
+
+## Accessibility
+
+- The tooltip opens on hover and on keyboard focus, so keyboard users get the same hint.
+- Tooltips describe the trigger; they must not contain interactive content or the only copy of essential information.
+- For icon-only buttons, still add an `aria-label`: the tooltip text is supplementary.
+- Wrap related tooltips in `Tooltip.Provider` to share `delay` and skip the delay when moving between them.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Tab</kbd> | Focusing the trigger opens the tooltip. |
+| <kbd>Escape</kbd> | Closes the tooltip. |

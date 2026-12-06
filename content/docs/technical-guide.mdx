@@ -1,0 +1,122 @@
+---
+title: "Technical guide"
+description: "How gnome-ui is built: repository layout, composition contracts, accessibility rules, theming model and how the npm package is generated."
+---
+
+This guide explains how gnome-ui is put together, so you can use it with confidence, contribute to it, or point an AI assistant at the right files.
+
+## Architecture at a glance
+
+gnome-ui is a **headless component library plus a design-token system**. The components are derived from [Base UI](https://base-ui.com) and ship behavior, accessibility semantics and `data-*` state attributes; the look comes from CSS variables and the Tailwind classes you apply.
+
+| Layer | Where it lives | What it is |
+| :--- | :--- | :--- |
+| Source of truth | `data/components`, `data/lib` | TypeScript source of every component and its helpers. Edit here. |
+| Documentation demos | `data/docs/demos` | The live examples rendered in these docs. They import from `data/components`. |
+| Docs content | `content/docs` | MDX pages (this site). |
+| npm package | `package/gnome-ui` | Generated from `data/` and published as `gnome-ui`. |
+| Docs site | `app`, `components`, `lib` | Next.js App Router application with Fumadocs. |
+| Tokens | `app/global.css`, `public/gnome-ui.css` | CSS variables; the second file is the framework-free copy. |
+| Other platforms | `integrations`, `public/gnome_theme.dart` | Reference implementations and the Flutter theme. |
+
+## From `data/` to the npm package
+
+`data/` is the only place components are edited. The package folder is derived:
+
+```bash
+node scripts/sync-package.mjs          # copy data/components + data/lib into package/gnome-ui/src
+node scripts/sync-package.mjs --check  # exit 1 if package/gnome-ui/src is out of date
+```
+
+The sync script skips tests and demos, rewrites `@/data/...` imports to relative ones and regenerates the `exports` map of the package, with one subpath per component folder. Then `tsc` compiles `package/gnome-ui/src` to `dist/` (ES modules plus type declarations). Never edit `package/gnome-ui/src` or `dist` by hand.
+
+Consumers get:
+
+- **One entry point per component**: `gnome-ui/button`, `gnome-ui/dialog`, `gnome-ui/navigation-menu`, ... plus `gnome-ui` (everything) and `gnome-ui/lib/*` helpers. Prefer the per-component entry points for the smallest bundles.
+- **ES modules only**, with `sideEffects: false` for tree shaking.
+- **`'use client'` directives** in the component modules, so they can be imported from React Server Components and used from Client Components.
+- **Peer dependencies** `react` and `react-dom` 19 or newer.
+
+## Composition contracts
+
+Complex components are compound components: a namespace of small parts that you assemble. The shape is consistent across the library.
+
+```text
+Root          owns state (open, value, checked...) and context; usually renders no element
+Trigger       the control that opens or toggles it
+Portal        moves the popup to document.body
+Positioner    anchors and positions the popup (side, align, offsets, collisions)
+Popup         the visible surface
+Title / Description / Close   labelling and dismissal parts
+```
+
+Every part follows the same rules:
+
+1. **Renders one element** and forwards `ref` and all native props to it.
+2. **`render` prop** replaces the element or composes another component, keeping behavior and merging props and refs:
+
+   ```tsx
+   <Menu.LinkItem render={<a href="/docs" />}>Docs</Menu.LinkItem>
+   ```
+
+3. **`className` and `style` can be functions** of the part state: `className={(state) => state.open ? "bg-accent" : ""}`.
+4. **State is exposed as `data-*` attributes** (`data-open`, `data-checked`, `data-disabled`, `data-highlighted`, `data-starting-style`, `data-ending-style`...), so styling never needs extra JavaScript. Each component page lists its attributes and CSS variables.
+5. **Controlled or uncontrolled**: `value` with `onValueChange`, or `defaultValue`; `open` with `onOpenChange`, or `defaultOpen`. Change callbacks receive `eventDetails` with the reason for the change and a way to cancel it.
+6. **Native buttons by default.** When you change a button part's element through `render`, set `nativeButton={false}`.
+
+The own components (Badge, Breadcrumb, Card, Label, Pagination) use the same helper, so they support `render`, function `className` and state attributes too, and merge your classes over their defaults with `tailwind-merge`.
+
+## Accessibility contract
+
+Accessibility is part of the component contract, not an add-on:
+
+- **Roles and relationships** come from the components: `role="dialog"` with `aria-labelledby` and `aria-describedby`, `role="tablist"` with `aria-selected`, `role="combobox"` with `aria-expanded`, and so on.
+- **Keyboard support** follows the WAI-ARIA Authoring Practices: roving focus in tabs, toolbars and menus, arrow keys in sliders and radio groups, Escape to dismiss popups.
+- **Focus management**: modal popups trap focus and return it to the trigger on close.
+- **Right-to-left** is respected through `DirectionProvider`; see [RTL support](/docs/rtl).
+- **You supply names and visuals**: a visible, high-contrast focus ring (`focus-visible:outline-ring`), an accessible name for icon-only controls, and respect for `prefers-reduced-motion` (use `motion-reduce:` variants for animations).
+
+Each component page ends with an **Accessibility** and a **Keyboard interactions** section that describe exactly what to expect.
+
+## Theming contract
+
+Components read semantic tokens, never raw colors. A change of palette is a change of variables:
+
+- Light and dark come from `:root` and `.dark`.
+- Accent themes come from `data-theme="<name>"` on `<html>`.
+- Tailwind utilities map to tokens through `@theme inline` (`bg-primary` is `var(--primary)`).
+
+See [Theming and tokens](/docs/theming-and-tokens) for the full list.
+
+## Delivery strategy
+
+| Target | How it is delivered | Level |
+| :--- | :--- | :--- |
+| React, Next.js, Vite, React Router (Remix v2) | `npm i gnome-ui` | Native |
+| Vue, Svelte, Angular | `gnome-ui.css` plus copy-and-paste reference components | Reference implementation |
+| Flutter | `gnome_theme.dart` | Theme only |
+| AI assistants | `/llms.txt`, `/llms-full.txt`, per-page Markdown, `/registry.json`, `AGENTS.md` | Machine-readable docs |
+
+Base UI is a React library, so behavior (focus management, positioning, state machines) is **not** available outside React. The honest options for other frameworks are documented in [Frameworks](/docs/frameworks).
+
+## Quality gates
+
+Run these from the repository root before opening a pull request:
+
+```bash
+npm run typecheck           # docs site, components and tests
+npm test                    # Vitest suite for the own components and the wrappers
+npm run sync:package        # regenerate package/gnome-ui/src from data/
+npm run build:package       # sync, compile and verify the package exports
+npm run build               # Next.js production build of this site
+node scripts/generate-registry.mjs --check   # public/registry.json is up to date
+node scripts/check-docs-links.mjs            # internal links in content/ resolve
+```
+
+## Where to go next
+
+<Cards>
+  <Card title="Components" description="API, examples, accessibility and keyboard notes per component." href="/docs/components" />
+  <Card title="Frameworks" description="Support matrix and setup guides, including what is not supported." href="/docs/frameworks" />
+  <Card title="AI assistants" description="Give Claude, Cursor or Copilot the right context." href="/docs/ai" />
+</Cards>

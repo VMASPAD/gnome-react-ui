@@ -1,0 +1,20 @@
+{
+  "name": "@gnome-ui/vue-reference",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reference Vue 3 components styled by gnome-ui.css (not Base UI behavior).",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  }
+}

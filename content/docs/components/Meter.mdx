@@ -1,18 +1,29 @@
 ---
-title: Meter
-description: A component that represents a scalar value within a known range, or a fractional value.
+title: "Meter"
+description: "Shows a scalar measurement within a known range, such as disk usage or battery level, with a label and formatted value."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-
-<ComponentPreview title="Meter component" name="meter">
+<ComponentPreview title="Meter" name="meter">
   <Meter.MeterDefault />
 </ComponentPreview>
 
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/meter`:
+
 ```tsx
-import * as React from 'react';
+import { Meter } from 'gnome-ui/meter';
+```
+
+Source: [`data/components/meter`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/meter).
+
+## Usage
+
+```tsx
 import { Meter } from 'gnome-ui/meter';
 import { HardDrive } from 'lucide-react';
 
@@ -21,8 +32,8 @@ export function MeterDefault() {
     <Meter.Root value={65} className="flex w-full max-w-sm flex-col gap-2">
       <div className="flex w-full items-center justify-between">
         <Meter.Label className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icons.HardDrive className="size-4 text-muted-foreground" />
-          Storage
+          <HardDrive className="size-4 text-muted-foreground" />
+          Almacenamiento
         </Meter.Label>
         <Meter.Value className="text-sm font-medium text-muted-foreground" />
       </div>
@@ -32,11 +43,9 @@ export function MeterDefault() {
     </Meter.Root>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Meter } from 'gnome-ui/meter';
@@ -48,21 +57,19 @@ import { Meter } from 'gnome-ui/meter';
     <Meter.Indicator />
   </Meter.Track>
 </Meter.Root>
-
 ```
 
-# Examples
+## Examples
 
-## Custom Format
+### Custom Format
 
 You can format the displayed value using the `format` prop, which accepts options from `Intl.NumberFormatOptions`. Base UI automatically calculates the formatted string based on the `value`, `min`, and `max`.
 
-<ComponentPreview title="Meter component" name="meter">
+<ComponentPreview title="Meter — Custom Format" name="meter">
   <Meter.MeterFormatted />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Meter } from 'gnome-ui/meter';
 import { Activity } from 'lucide-react';
 
@@ -77,13 +84,14 @@ export function MeterFormatted() {
     >
       <div className="flex w-full items-center justify-between">
         <Meter.Label className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icons.Activity className="size-4 text-muted-foreground" />
-          Budget spent
+          <Activity className="size-4 text-muted-foreground" />
+          Presupuesto consumido
         </Meter.Label>
         <Meter.Value className="text-sm font-medium text-muted-foreground" />
       </div>
       <Meter.Track className="h-2.5 w-full overflow-hidden rounded-full bg-secondary">
-        <Meter.Indicator className="h-full bg-[oklch(0.55_0.12_250)] transition-all duration-500 ease-in-out" />
+        {/* Usando el azul de GNOME/Yaru para diferenciarlo */}
+        <Meter.Indicator className="h-full bg-chart-3 transition-all duration-500 ease-in-out" />
       </Meter.Track>
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>$0</span>
@@ -92,20 +100,7 @@ export function MeterFormatted() {
     </Meter.Root>
   );
 }
-
 ```
-
- 
-
-## MeterIndicator
-
-Visualizes the position of the value along the range.
-Renders a `&lt;div&gt;` element.
-
-Documentation: [Base UI Meter](https://base-ui.com/react/components/meter)
-
-
-
 
 ## API reference
 
@@ -116,18 +111,18 @@ Renders a `<div>` element.
 
 **Root Props:**
 
-| Prop             | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :--------------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| value            | `number`                                                                        | -       | The current value.                                                                                                                                                                           |
-| aria-valuetext   | `string`                                                                        | -       | A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter.                                                                                       |
-| getAriaValueText | `((formattedValue: string, value: number) => string)`                           | -       | A function that returns a string value that provides a human-readable text alternative for `aria-valuenow`, the current value of the meter.                                                  |
-| locale           | `Intl.LocalesArgument`                                                          | -       | The locale used by `Intl.NumberFormat` when formatting the value.&#xA;Defaults to the user's runtime locale.                                                                                 |
-| min              | `number`                                                                        | `0`     | The minimum value                                                                                                                                                                            |
-| max              | `number`                                                                        | `100`   | The maximum value                                                                                                                                                                            |
-| format           | `Intl.NumberFormatOptions`                                                      | -       | Options to format the value.                                                                                                                                                                 |
-| className        | `string \| ((state: Meter.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style            | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render           | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| value | `number` | - | The current value. |
+| aria-valuetext | `string` | - | A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter. |
+| getAriaValueText | `((formattedValue: string, value: number) => string)` | - | A function that returns a string value that provides a human-readable text alternative for `aria-valuenow`, the current value of the meter. |
+| locale | `Intl.LocalesArgument` | - | The locale used by `Intl.NumberFormat` when formatting the value. Defaults to the user's runtime locale. |
+| min | `number` | `0` | The minimum value |
+| max | `number` | `100` | The maximum value |
+| format | `Intl.NumberFormatOptions` | - | Options to format the value. |
+| className | `string \| ((state: Meter.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Track
 
@@ -136,11 +131,11 @@ Renders a `<div>` element.
 
 **Track Props:**
 
-| Prop      | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Meter.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Meter.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Indicator
 
@@ -149,11 +144,11 @@ Renders a `<div>` element.
 
 **Indicator Props:**
 
-| Prop      | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Meter.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Meter.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Value
 
@@ -162,12 +157,12 @@ Renders a `<span>` element.
 
 **Value Props:**
 
-| Prop      | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| children  | `((formattedValue: string, value: number) => ReactNode) \| null`                | -       | -                                                                                                                                                                                            |
-| className | `string \| ((state: Meter.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)`    | -       | \*                                                                                                                                                                                           |
-| render    | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| children | `((formattedValue: string, value: number) => ReactNode) \| null` | - | - |
+| className | `string \| ((state: Meter.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)` | - | \* |
+| render | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Label
 
@@ -176,8 +171,18 @@ Renders a `<span>` element.
 
 **Label Props:**
 
-| Prop      | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Meter.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Meter.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Meter.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Meter.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
+
+## Accessibility
+
+- The root has `role="meter"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` derived from `format`.
+- `Meter.Label` is connected through `aria-labelledby`.
+- Use `Progress` instead for the completion of a task over time.
+
+## Keyboard interactions
+
+`Meter` is not focusable on its own and has no keyboard interactions.

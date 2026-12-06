@@ -1,33 +1,59 @@
+// gnome-ui theme for Flutter (Material 3).
+//
+// Theme only: this file maps the gnome-ui design tokens (app/global.css,
+// `:root` and `.dark`) to a Flutter `ThemeData`. It does NOT provide the
+// gnome-ui widgets, which are React components (Base UI).
+//
+// Usage:
+//   1. Copy this file to `lib/gnome_theme.dart` and make the Ubuntu font
+//      available (bundled `assets/fonts` or the `google_fonts` package).
+//   2. Wire it into your app:
+//        MaterialApp(
+//          theme: GnomeTheme.lightTheme,
+//          darkTheme: GnomeTheme.darkTheme,
+//          themeMode: ThemeMode.system,
+//        );
+//
+// Colour values are the sRGB conversion of the CSS oklch tokens
+// (--background, --foreground, --card, --primary, --primary-foreground,
+// --destructive, --success, --warning, --border, --input, --muted,
+// --muted-foreground). Radii follow `--radius: 0.5rem` (8 px).
+//
+// Requires Flutter >= 3.35 (CardThemeData, DialogThemeData, TabBarThemeData,
+// WidgetState, Color.withValues). Analyzed with Flutter 3.50.2 / Dart 3.14.2.
+
 import 'package:flutter/material.dart';
 
 class GnomeTheme {
+  GnomeTheme._();
+
   // ── Light Theme Colors ─────────────────────────────────────────────────────
-  static const Color lightBackground = Color(0xFFFCFCFC);
-  static const Color lightForeground = Color(0xFF3D3D3D);
+  static const Color lightBackground = Color(0xFFFBFAF9);
+  static const Color lightForeground = Color(0xFF222126);
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightPrimary = Color(0xFFE95420); // Ubuntu Orange
-  static const Color lightOnPrimary = Color(0xFFFFFFFF);
-  static const Color lightDestructive = Color(0xFFC7162B); // Yaru Red
-  static const Color lightSuccess = Color(0xFF2CA05A); // Yaru Green
-  static const Color lightWarning = Color(0xFFEDC948);
-  static const Color lightBorder = Color(0xFFD6D6D6);
-  static const Color lightInput = Color(0xFFE5E5E5);
-  static const Color lightMuted = Color(0xFFF0F0F0);
-  static const Color lightMutedForeground = Color(0xFF7A7A7A);
+  static const Color lightPrimary = Color(0xFFD94F2D); // --primary (Ubuntu Orange family)
+  static const Color lightOnPrimary = Color(0xFFF8F8F8);
+  static const Color lightDestructive = Color(0xFFC53637); // --destructive
+  static const Color lightSuccess = Color(0xFF05893E); // --success
+  static const Color lightWarning = Color(0xFFE89D00);
+  static const Color lightBorder = Color(0xFFCECCD3);
+  static const Color lightInput = Color(0xFFCECCD3);
+  static const Color lightMuted = Color(0xFFEBEAEE);
+  static const Color lightMutedForeground = Color(0xFF646268);
 
   // ── Dark Theme Colors ──────────────────────────────────────────────────────
-  static const Color darkBackground = Color(0xFF1E1E1E); // Dark Aubergine/Grey
-  static const Color darkForeground = Color(0xFFF7F7F7);
-  static const Color darkCard = Color(0xFF2D2D2D);
-  static const Color darkPrimary = Color(0xFFE95420);
-  static const Color darkOnPrimary = Color(0xFFFFFFFF);
-  static const Color darkDestructive = Color(0xFFE04A46);
-  static const Color darkSuccess = Color(0xFF35A962);
-  static const Color darkWarning = Color(0xFFF2D364);
-  static const Color darkBorder = Color(0xFF4A4A4A);
-  static const Color darkInput = Color(0xFF3E3E3E);
-  static const Color darkMuted = Color(0xFF333333);
-  static const Color darkMutedForeground = Color(0xFFA1A1A1);
+  static const Color darkBackground = Color(0xFF140C14); // --background (dark aubergine tint)
+  static const Color darkForeground = Color(0xFFF5F5F5);
+  static const Color darkCard = Color(0xFF20171F);
+  static const Color darkPrimary = Color(0xFFE75C3A);
+  static const Color darkOnPrimary = Color(0xFFF8F8F8);
+  static const Color darkDestructive = Color(0xFFD74745);
+  static const Color darkSuccess = Color(0xFF05893E);
+  static const Color darkWarning = Color(0xFFE89D00);
+  static const Color darkBorder = Color(0xFF493F47);
+  static const Color darkInput = Color(0xFF433942);
+  static const Color darkMuted = Color(0xFF2F252E);
+  static const Color darkMutedForeground = Color(0xFFAFA9AE);
 
   // ── Radii ──────────────────────────────────────────────────────────────────
   static const double radiusSm = 4.0;
@@ -69,6 +95,8 @@ class GnomeTheme {
       onSurface: lightForeground,
       outline: lightBorder,
       outlineVariant: lightInput,
+      surfaceContainerHighest: lightMuted,
+      onSurfaceVariant: lightMutedForeground,
     );
 
     return ThemeData(
@@ -109,25 +137,25 @@ class GnomeTheme {
 
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: lightCard,
-        indicatorColor: lightPrimary.withOpacity(0.15),
-        labelTextStyle: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        indicatorColor: lightPrimary.withValues(alpha: 0.15),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return const TextStyle(color: lightPrimary, fontWeight: FontWeight.w600, fontSize: 12);
           }
           return const TextStyle(color: lightMutedForeground, fontWeight: FontWeight.w500, fontSize: 12);
         }),
-        iconTheme: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: lightPrimary);
           }
           return const IconThemeData(color: lightMutedForeground);
         }),
       ),
 
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: lightCard,
         elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.1),
+        shadowColor: Colors.black.withValues(alpha: 0.1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusLg),
           side: const BorderSide(color: lightBorder, width: 1),
@@ -141,7 +169,7 @@ class GnomeTheme {
           backgroundColor: lightPrimary,
           foregroundColor: lightOnPrimary,
           elevation: 2,
-          shadowColor: lightPrimary.withOpacity(0.4),
+          shadowColor: lightPrimary.withValues(alpha: 0.4),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
@@ -215,7 +243,7 @@ class GnomeTheme {
         ),
       ),
 
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: lightCard,
         elevation: 24,
         shape: RoundedRectangleBorder(
@@ -245,43 +273,43 @@ class GnomeTheme {
       ),
 
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return lightPrimary;
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return lightPrimary;
           return Colors.transparent;
         }),
-        checkColor: MaterialStateProperty.all(lightOnPrimary),
+        checkColor: WidgetStateProperty.all(lightOnPrimary),
         side: const BorderSide(color: lightBorder, width: 2),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
       ),
 
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return lightPrimary;
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return lightPrimary;
           return lightBorder;
         }),
       ),
 
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return lightOnPrimary;
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return lightOnPrimary;
           return lightBorder;
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return lightPrimary;
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return lightPrimary;
           return lightMuted;
         }),
-        trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
 
       sliderTheme: const SliderThemeData(
         activeTrackColor: lightPrimary,
         inactiveTrackColor: lightMuted,
         thumbColor: lightPrimary,
-        overlayColor: Color(0x33E95420), // Primary with 20% opacity
+        overlayColor: Color(0x33D94F2D), // Primary with 20% opacity
         valueIndicatorColor: lightPrimary,
       ),
 
-      tabBarTheme: const TabBarTheme(
+      tabBarTheme: const TabBarThemeData(
         labelColor: lightPrimary,
         unselectedLabelColor: lightMutedForeground,
         indicatorColor: lightPrimary,
@@ -292,15 +320,15 @@ class GnomeTheme {
         iconColor: lightMutedForeground,
         textColor: lightForeground,
         selectedColor: lightPrimary,
-        selectedTileColor: Color(0x11E95420),
+        selectedTileColor: Color(0x11D94F2D),
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
 
       menuTheme: MenuThemeData(
         style: MenuStyle(
-          backgroundColor: MaterialStateProperty.all(lightCard),
-          elevation: MaterialStateProperty.all(8),
-          shape: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(lightCard),
+          elevation: WidgetStateProperty.all(8),
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radiusMd),
               side: const BorderSide(color: lightBorder, width: 1),
@@ -321,7 +349,7 @@ class GnomeTheme {
 
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: lightForeground.withOpacity(0.9),
+          color: lightForeground.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(radiusSm),
         ),
         textStyle: const TextStyle(color: lightBackground, fontSize: 12),
@@ -343,6 +371,8 @@ class GnomeTheme {
       onSurface: darkForeground,
       outline: darkBorder,
       outlineVariant: darkInput,
+      surfaceContainerHighest: darkMuted,
+      onSurfaceVariant: darkMutedForeground,
     );
 
     return ThemeData(
@@ -383,25 +413,25 @@ class GnomeTheme {
 
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: darkCard,
-        indicatorColor: darkPrimary.withOpacity(0.2),
-        labelTextStyle: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        indicatorColor: darkPrimary.withValues(alpha: 0.2),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return const TextStyle(color: darkPrimary, fontWeight: FontWeight.w600, fontSize: 12);
           }
           return const TextStyle(color: darkMutedForeground, fontWeight: FontWeight.w500, fontSize: 12);
         }),
-        iconTheme: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: darkPrimary);
           }
           return const IconThemeData(color: darkMutedForeground);
         }),
       ),
 
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: darkCard,
         elevation: 4,
-        shadowColor: Colors.black.withOpacity(0.4),
+        shadowColor: Colors.black.withValues(alpha: 0.4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusLg),
           side: const BorderSide(color: darkBorder, width: 1),
@@ -415,7 +445,7 @@ class GnomeTheme {
           backgroundColor: darkPrimary,
           foregroundColor: darkOnPrimary,
           elevation: 4,
-          shadowColor: Colors.black.withOpacity(0.5),
+          shadowColor: Colors.black.withValues(alpha: 0.5),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
@@ -489,7 +519,7 @@ class GnomeTheme {
         ),
       ),
 
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: darkCard,
         elevation: 24,
         shape: RoundedRectangleBorder(
@@ -519,43 +549,43 @@ class GnomeTheme {
       ),
 
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return darkPrimary;
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return darkPrimary;
           return Colors.transparent;
         }),
-        checkColor: MaterialStateProperty.all(darkOnPrimary),
+        checkColor: WidgetStateProperty.all(darkOnPrimary),
         side: const BorderSide(color: darkBorder, width: 2),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
       ),
 
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return darkPrimary;
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return darkPrimary;
           return darkBorder;
         }),
       ),
 
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return darkOnPrimary;
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return darkOnPrimary;
           return darkForeground;
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) return darkPrimary;
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return darkPrimary;
           return darkMuted;
         }),
-        trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
 
       sliderTheme: const SliderThemeData(
         activeTrackColor: darkPrimary,
         inactiveTrackColor: darkMuted,
         thumbColor: darkPrimary,
-        overlayColor: Color(0x33E95420), // Primary with 20% opacity
+        overlayColor: Color(0x33E75C3A), // Primary with 20% opacity
         valueIndicatorColor: darkPrimary,
       ),
 
-      tabBarTheme: const TabBarTheme(
+      tabBarTheme: const TabBarThemeData(
         labelColor: darkPrimary,
         unselectedLabelColor: darkMutedForeground,
         indicatorColor: darkPrimary,
@@ -566,15 +596,15 @@ class GnomeTheme {
         iconColor: darkMutedForeground,
         textColor: darkForeground,
         selectedColor: darkPrimary,
-        selectedTileColor: Color(0x22E95420),
+        selectedTileColor: Color(0x22E75C3A),
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
 
       menuTheme: MenuThemeData(
         style: MenuStyle(
-          backgroundColor: MaterialStateProperty.all(darkCard),
-          elevation: MaterialStateProperty.all(12),
-          shape: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(darkCard),
+          elevation: WidgetStateProperty.all(12),
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radiusMd),
               side: const BorderSide(color: darkBorder, width: 1),
@@ -595,7 +625,7 @@ class GnomeTheme {
 
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: darkForeground.withOpacity(0.9),
+          color: darkForeground.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(radiusSm),
         ),
         textStyle: const TextStyle(color: darkBackground, fontSize: 12),

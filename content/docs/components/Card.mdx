@@ -1,14 +1,19 @@
 ---
-title: Card
-description: A flexible surface component for grouping related content. Composed of `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`.
+title: "Card"
+description: "A surface for grouping related content, composed of header, title, description, content and footer parts with four variants."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Card component" name="card">
+<ComponentPreview title="Card" name="card">
   <CardDemo.CardDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/card`:
 
 ```tsx
 import {
@@ -19,6 +24,14 @@ import {
   CardContent,
   CardFooter,
 } from 'gnome-ui/card';
+```
+
+Source: [`data/components/card`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/card).
+
+## Usage
+
+```tsx
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from 'gnome-ui/card';
 import { ArrowRight } from 'lucide-react';
 
 export function CardDefault() {
@@ -32,11 +45,15 @@ export function CardDefault() {
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Drag and drop files, create archives, and connect to remote servers.
+          Drag and drop files, create archives, and connect to remote servers
+          seamlessly.
         </p>
       </CardContent>
       <CardFooter>
-        <a href="#" className="text-xs font-semibold text-primary flex items-center gap-1">
+        <a
+          href="#"
+          className="text-xs font-semibold text-primary flex items-center gap-1 hover:translate-x-1 transition-transform duration-150"
+        >
           Open Files <ArrowRight className="h-3 w-3" />
         </a>
       </CardFooter>
@@ -45,8 +62,7 @@ export function CardDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import {
@@ -68,40 +84,71 @@ import {
 </Card>
 ```
 
-# Examples
+## Examples
 
-## Variants
+### Variants
 
 Four variants designed to fit different layout contexts — from elevated surfaces to subtle filled accents.
 
-<ComponentPreview title="Card component" name="card">
+<ComponentPreview title="Card — Variants" name="card">
   <CardDemo.CardVariants />
 </ComponentPreview>
 
 ```tsx
 import { Card } from 'gnome-ui/card';
-import { FileText, Star, Settings } from 'lucide-react';
+import { Star, FileText, Settings } from 'lucide-react';
 
 export function CardVariants() {
+  const variants = [
+    {
+      variant: "default" as const,
+      label: "Default",
+      icon: FileText,
+      desc: "Standard card with a subtle shadow.",
+    },
+    {
+      variant: "ghost" as const,
+      label: "Ghost",
+      icon: Star,
+      desc: "Transparent background, hover accent.",
+    },
+    {
+      variant: "outlined" as const,
+      label: "Outlined",
+      icon: Settings,
+      desc: "Thicker border, highlights on hover.",
+    },
+    {
+      variant: "filled" as const,
+      label: "Filled",
+      icon: Star,
+      desc: "Tinted primary background.",
+    },
+  ] as const;
+
   return (
     <div className="grid grid-cols-2 gap-4">
-      <Card variant="default" className="p-5">Default</Card>
-      <Card variant="ghost" className="p-5">Ghost</Card>
-      <Card variant="outlined" className="p-5">Outlined</Card>
-      <Card variant="filled" className="p-5">Filled</Card>
+      {variants.map(({ variant, label, icon: Icon, desc }) => (
+        <Card key={variant} variant={variant} className="p-5">
+          <div className="flex items-center gap-2 mb-2">
+            <Icon className="h-4 w-4 text-primary" />
+            <span className="font-semibold text-sm text-foreground">
+              {label}
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
+        </Card>
+      ))}
     </div>
   );
 }
 ```
 
-
----
-
-## With Footer
+### With Footer
 
 Add a `CardFooter` with actions or metadata at the bottom of the card.
 
-<ComponentPreview title="Card component" name="card">
+<ComponentPreview title="Card — With Footer" name="card">
   <CardDemo.CardWithFooter />
 </ComponentPreview>
 
@@ -112,6 +159,7 @@ import { ArrowRight } from 'lucide-react';
 export function CardWithFooter() {
   return (
     <Card className="w-72 overflow-hidden">
+      {/* Colored accent bar at top */}
       <div className="h-1 bg-primary w-full" />
       <CardHeader>
         <CardTitle>GNOME Settings</CardTitle>
@@ -119,7 +167,10 @@ export function CardWithFooter() {
       </CardHeader>
       <CardContent className="space-y-2">
         {["Appearance", "Privacy", "Network"].map((item) => (
-          <div key={item} className="flex items-center justify-between rounded-lg px-3 py-2 bg-muted/50 hover:bg-accent/50 transition-colors cursor-pointer">
+          <div
+            key={item}
+            className="flex items-center justify-between rounded-lg px-3 py-2 bg-muted/50 hover:bg-accent/50 transition-colors cursor-pointer"
+          >
             <span className="text-sm font-medium text-foreground">{item}</span>
             <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
           </div>
@@ -133,8 +184,7 @@ export function CardWithFooter() {
 }
 ```
 
-
----
+## API reference
 
 ### Props — Card
 
@@ -174,4 +224,12 @@ export function CardWithFooter() {
 | :--- | :--- | :--- | :--- |
 | **className** | `string` | — | Additional CSS classes. |
 
+## Accessibility
 
+- `CardTitle` renders an `<h3>`; adjust the heading level with the `render` prop so the page outline stays correct.
+- `Card` is a plain `<div>`. If the whole card is clickable, make the title a link and stretch it over the card instead of nesting interactive elements.
+- Keep actions in `CardFooter` reachable by keyboard in a logical order.
+
+## Keyboard interactions
+
+`Card` is not focusable on its own and has no keyboard interactions.

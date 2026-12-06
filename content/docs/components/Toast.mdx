@@ -1,107 +1,484 @@
 ---
-title: Toast
-description: Notification system. The architecture requires `Toast.Provider` wrapping the app, `Toast.Portal > Toast.Viewport` for the container, and `Toast.useToastManager()` for creating toasts. `Toast.Title` and `Toast.Description` render the toast object content automatically — **no `children`**.
+title: "Toast"
+description: "Non-blocking notifications created imperatively from a manager hook, with types, actions, promise states and a stacked viewport."
 ---
 
-import ComponentPreview from "@/components/component-preview";
+<ComponentPreview title="Toast" name="toast">
+  <Toast.ToastBasic />
+</ComponentPreview>
 
-<ComponentPreview title="Toast component" name="toast">
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/toast`:
+
+```tsx
+import { Toast } from 'gnome-ui/toast';
+```
+
+Source: [`data/components/toast`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/toast).
+
+## Usage
+
+```tsx
+import * as React from 'react';
+import { Toast } from 'gnome-ui/toast';
+import { X, Info } from 'lucide-react';
+
+const toastRootCls =
+  "relative flex w-80 flex-col rounded-xl border border-border bg-card text-card-foreground shadow-lg " +
+  "outline-none overflow-hidden cursor-default select-none " +
+  // Animation / performance
+  "will-change-transform transition-[transform,opacity] duration-250 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+  "[--offset-y:calc(var(--toast-offset-y,0px))] " +
+  // Collapsed: scale by index
+  "[transform:translateY(calc(var(--toast-index)*-6px))_scale(calc(1-var(--toast-index)*0.04))] " +
+  // Expanded: translate to offset
+  "data-[expanded]:[transform:translateY(var(--toast-offset-y))] " +
+  // Swipe
+  "data-[swiping]:[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+var(--toast-offset-y)))] " +
+  "data-[swiping]:transition-none " +
+  // Enter animation
+  "data-[starting-style]:opacity-0 data-[starting-style]:translate-y-3 " +
+  // Exit animation
+  "data-[ending-style]:opacity-0 data-[ending-style]:translate-x-[120%] " +
+  // Swipe-direction-aware exit animations
+  "data-[swipe-direction='right']:data-[ending-style]:translate-x-[120%] " +
+  "data-[swipe-direction='down']:data-[ending-style]:translate-y-[150%] data-[swipe-direction='down']:data-[ending-style]:translate-x-0";
+
+const toastContentCls =
+  "overflow-hidden transition-opacity duration-200 opacity-100";
+
+const toastCloseCls =
+  "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground " +
+  "hover:bg-muted hover:text-foreground transition-colors duration-150 outline-none " +
+  "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1";
+
+const viewportCls =
+  "fixed bottom-4 right-4 z-50 flex flex-col-reverse items-end gap-2 " +
+  "pointer-events-none [&>*]:pointer-events-auto " +
+  // When expanded, toasts stack with offset
+  "data-[expanded]:gap-0";
+
+function ToastListBasic() {
+  const { toasts } = Toast.useToastManager();
+  return (
+    <>
+      {toasts.map((toast) => (
+        <Toast.Root key={toast.id} toast={toast} className={toastRootCls}>
+          <Toast.Content className={toastContentCls + " flex items-start gap-3 p-4"}>
+            <Info className="size-4 shrink-0 mt-0.5 text-primary" />
+            <div className="flex-1 min-w-0">
+              <Toast.Title className="text-sm font-medium text-foreground leading-none mb-1" />
+              <Toast.Description className="text-xs text-muted-foreground leading-relaxed" />
+            </div>
+            <Toast.Close className={toastCloseCls} aria-label="Close">
+              <X className="size-3.5" />
+            </Toast.Close>
+          </Toast.Content>
+        </Toast.Root>
+      ))}
+    </>
+  );
+}
+
+export function ToastBasic() {
+  return (
+    <Toast.Provider>
+      <ToastBasicTrigger />
+      <Toast.Portal>
+        <Toast.Viewport className={viewportCls}>
+          <ToastListBasic />
+        </Toast.Viewport>
+      </Toast.Portal>
+    </Toast.Provider>
+  );
+}
+
+function ToastBasicTrigger() {
+  const toastManager = Toast.useToastManager();
+  const [count, setCount] = React.useState(0);
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const n = count + 1;
+        setCount(n);
+        toastManager.add({
+          title: "Changes saved",
+          description: `Your workspace settings have been updated (${n}).`,
+        });
+      }}
+      className={
+        "rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-foreground " +
+        "hover:bg-muted transition-colors duration-150 outline-none " +
+        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+      }
+    >
+      Save changes
+    </button>
+  );
+}
+```
+
+## Anatomy
+
+```tsx
+import { Toast } from 'gnome-ui/toast';
+
+<Toast.Provider>
+  <App />
+  <Toast.Portal>
+    <Toast.Viewport>
+      {/* one Toast.Root per entry of Toast.useToastManager().toasts */}
+      <Toast.Root toast={toast}>
+        <Toast.Content>
+          <Toast.Title />
+          <Toast.Description />
+          <Toast.Action />
+          <Toast.Close />
+        </Toast.Content>
+      </Toast.Root>
+    </Toast.Viewport>
+  </Toast.Portal>
+</Toast.Provider>
+```
+
+## Examples
+
+### Types
+
+<ComponentPreview title="Toast — Types" name="toast">
   <Toast.ToastWithTypes />
 </ComponentPreview>
 
 ```tsx
-    import { Toast } from "gnome-ui/toast";
+import * as React from 'react';
+import { Toast } from 'gnome-ui/toast';
+import { X, CheckCircle, AlertCircle, Info } from 'lucide-react';
 
-    // Helper function — accesses useToastManager() INSIDE the Provider
-    function ToastList() {
-      const { toasts } = Toast.useToastManager();
-      return toasts.map((toast) => (
-        <Toast.Root key={toast.id} toast={toast}>
-          <Toast.Content>
-            {/* Title and Description without children — render automatically */}
-            <Toast.Title />
-            <Toast.Description />
-            <Toast.Close aria-label="Close">
-              <Icons.X />
-            </Toast.Close>
-          </Toast.Content>
-        </Toast.Root>
-      ));
-    }
+const toastRootCls =
+  "relative flex w-80 flex-col rounded-xl border border-border bg-card text-card-foreground shadow-lg " +
+  "outline-none overflow-hidden cursor-default select-none " +
+  // Animation / performance
+  "will-change-transform transition-[transform,opacity] duration-250 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+  "[--offset-y:calc(var(--toast-offset-y,0px))] " +
+  // Collapsed: scale by index
+  "[transform:translateY(calc(var(--toast-index)*-6px))_scale(calc(1-var(--toast-index)*0.04))] " +
+  // Expanded: translate to offset
+  "data-[expanded]:[transform:translateY(var(--toast-offset-y))] " +
+  // Swipe
+  "data-[swiping]:[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+var(--toast-offset-y)))] " +
+  "data-[swiping]:transition-none " +
+  // Enter animation
+  "data-[starting-style]:opacity-0 data-[starting-style]:translate-y-3 " +
+  // Exit animation
+  "data-[ending-style]:opacity-0 data-[ending-style]:translate-x-[120%] " +
+  // Swipe-direction-aware exit animations
+  "data-[swipe-direction='right']:data-[ending-style]:translate-x-[120%] " +
+  "data-[swipe-direction='down']:data-[ending-style]:translate-y-[150%] data-[swipe-direction='down']:data-[ending-style]:translate-x-0";
 
-    function TriggerButton() {
-      const toastManager = Toast.useToastManager();
-      return (
-        <button onClick={() => toastManager.add({
-          title: "Changes saved",
-          description: "Your settings have been updated.",
-        })}>
-          Save changes
-        </button>
-      );
-    }
+const toastContentCls =
+  "overflow-hidden transition-opacity duration-200 opacity-100";
 
-    export function ToastBasic() {
-      return (
-        <Toast.Provider>
-          <TriggerButton />
-          <Toast.Portal>
-            <Toast.Viewport className="fixed bottom-4 right-4 z-50 flex flex-col-reverse gap-2">
-              <ToastList />
-            </Toast.Viewport>
-          </Toast.Portal>
-        </Toast.Provider>
-      );
-    }
-    ```
+const toastCloseCls =
+  "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground " +
+  "hover:bg-muted hover:text-foreground transition-colors duration-150 outline-none " +
+  "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1";
 
+const viewportCls =
+  "fixed bottom-4 right-4 z-50 flex flex-col-reverse items-end gap-2 " +
+  "pointer-events-none [&>*]:pointer-events-auto " +
+  // When expanded, toasts stack with offset
+  "data-[expanded]:gap-0";
 
-## Promise
+type ToastType = "success" | "error" | "warning" | "info";
+
+const typeConfig: Record<
+  ToastType,
+  { icon: React.ComponentType<{ className?: string }>; iconCls: string; label: string }
+> = {
+  success: {
+    icon: CheckCircle,
+    iconCls: "text-green-500",
+    label: "File uploaded",
+  },
+  error: {
+    icon: AlertCircle,
+    iconCls: "text-red-500",
+    label: "Upload failed",
+  },
+  warning: {
+    icon: AlertCircle,
+    iconCls: "text-yellow-500",
+    label: "Storage almost full",
+  },
+  info: {
+    icon: Info,
+    iconCls: "text-blue-500",
+    label: "New version available",
+  },
+};
+
+function ToastListWithTypes() {
+  const { toasts } = Toast.useToastManager();
+  return (
+    <>
+      {toasts.map((toast) => {
+        const type = (toast.type as ToastType) ?? "info";
+        const config = typeConfig[type] ?? typeConfig.info;
+        const Icon = config.icon;
+
+        return (
+          <Toast.Root key={toast.id} toast={toast} className={toastRootCls}>
+            <Toast.Content className={toastContentCls + " p-4"}>
+              <div className="flex items-start gap-3">
+                <Icon className={"size-4 shrink-0 mt-0.5 " + config.iconCls} />
+                <div className="flex-1 min-w-0">
+                  <Toast.Title className="text-sm font-medium text-foreground leading-none mb-1" />
+                  <Toast.Description className="text-xs text-muted-foreground leading-relaxed" />
+                </div>
+                <Toast.Close className={toastCloseCls} aria-label="Close">
+                  <X className="size-3.5" />
+                </Toast.Close>
+              </div>
+              {/* Action button */}
+              {toast.actionProps && (
+                <div className="mt-3 flex justify-end">
+                  <Toast.Action
+                    {...toast.actionProps}
+                    className={
+                      "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium " +
+                      "text-foreground border border-border hover:bg-muted " +
+                      "transition-colors duration-150 outline-none " +
+                      "focus-visible:outline-2 focus-visible:outline-ring"
+                    }
+                  />
+                </div>
+              )}
+            </Toast.Content>
+          </Toast.Root>
+        );
+      })}
+    </>
+  );
+}
+
+export function ToastWithTypes() {
+  return (
+    <Toast.Provider>
+      <ToastTypeTriggers />
+      <Toast.Portal>
+        <Toast.Viewport className={viewportCls}>
+          <ToastListWithTypes />
+        </Toast.Viewport>
+      </Toast.Portal>
+    </Toast.Provider>
+  );
+}
+
+function ToastTypeTriggers() {
+  const toastManager = Toast.useToastManager();
+
+  const fire = (type: ToastType) => {
+    const cfg = typeConfig[type];
+    toastManager.add({
+      title: cfg.label,
+      description:
+        type === "success"
+          ? "report-q4.pdf was uploaded successfully."
+          : type === "error"
+          ? "The file exceeds the 100 MB limit."
+          : type === "warning"
+          ? "You have used 90% of your 5 GB quota."
+          : "v2.4.0 is available. Refresh to update.",
+      type,
+      actionProps:
+        type === "success"
+          ? { children: "Undo", onClick: () => {} }
+          : undefined,
+    });
+  };
+
+  const btnCls =
+    "rounded-xl border border-border px-3 py-1.5 text-xs font-medium " +
+    "hover:bg-muted transition-colors duration-150 outline-none " +
+    "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2";
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      <button type="button" onClick={() => fire("success")} className={btnCls + " text-green-600 dark:text-green-400"}>
+        Success
+      </button>
+      <button type="button" onClick={() => fire("error")} className={btnCls + " text-red-600 dark:text-red-400"}>
+        Error
+      </button>
+      <button type="button" onClick={() => fire("warning")} className={btnCls + " text-yellow-600 dark:text-yellow-400"}>
+        Warning
+      </button>
+      <button type="button" onClick={() => fire("info")} className={btnCls + " text-blue-600 dark:text-blue-400"}>
+        Info
+      </button>
+    </div>
+  );
+}
+```
+
+### Promise
 
 `toastManager.promise()` automatically manages the `loading → success / error` states. Each state accepts `title`, `description`, and the rest of the options. The `success` state receives the resolved value as an argument.
 
-<Tabs.Root className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm" defaultValue="preview">
-  <Tabs.List className="relative z-0 flex border-b border-gray-200 bg-gray-50 px-2">
-    <Tabs.Tab className="relative flex h-10 min-w-[96px] cursor-pointer items-center justify-center px-4 text-center text-sm font-medium whitespace-nowrap text-gray-500 outline-none select-none transition-colors duration-150 hover:text-gray-800 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:rounded data-[active]:text-gray-900 data-[active]:font-semibold" value="preview">Preview</Tabs.Tab>
-    <Tabs.Tab className="relative flex h-10 min-w-[96px] cursor-pointer items-center justify-center px-4 text-center text-sm font-medium whitespace-nowrap text-gray-500 outline-none select-none transition-colors duration-150 hover:text-gray-800 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:rounded data-[active]:text-gray-900 data-[active]:font-semibold" value="code">Code</Tabs.Tab>
-  </Tabs.List>
-  <Tabs.Panel className="flex min-h-[120px] items-center justify-center p-6 outline-none" value="preview">
-    <Toast.ToastPromise />
-  </Tabs.Panel>
-  <Tabs.Panel className="p-0 outline-none" value="code">
-    ```tsx
-    const toastManager = Toast.useToastManager();
+<ComponentPreview title="Toast — Promise" name="toast">
+  <Toast.ToastPromise />
+</ComponentPreview>
 
-    await toastManager.promise(
-      fetch("/api/export").then((r) => r.json()),
-      {
-        // Each state accepts title, description, and more options
-        loading: {
-          title: "Exporting…",
-          description: "Preparing your data export.",
-        },
-        success: (filename) => ({
-          title: "Export ready",
-          description: `${filename} is ready to download.`,
+```tsx
+import * as React from 'react';
+import { Toast } from 'gnome-ui/toast';
+import { X, CheckCircle, AlertCircle, Info, Loader2 } from 'lucide-react';
+
+const toastRootCls =
+  "relative flex w-80 flex-col rounded-xl border border-border bg-card text-card-foreground shadow-lg " +
+  "outline-none overflow-hidden cursor-default select-none " +
+  // Animation / performance
+  "will-change-transform transition-[transform,opacity] duration-250 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+  "[--offset-y:calc(var(--toast-offset-y,0px))] " +
+  // Collapsed: scale by index
+  "[transform:translateY(calc(var(--toast-index)*-6px))_scale(calc(1-var(--toast-index)*0.04))] " +
+  // Expanded: translate to offset
+  "data-[expanded]:[transform:translateY(var(--toast-offset-y))] " +
+  // Swipe
+  "data-[swiping]:[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+var(--toast-offset-y)))] " +
+  "data-[swiping]:transition-none " +
+  // Enter animation
+  "data-[starting-style]:opacity-0 data-[starting-style]:translate-y-3 " +
+  // Exit animation
+  "data-[ending-style]:opacity-0 data-[ending-style]:translate-x-[120%] " +
+  // Swipe-direction-aware exit animations
+  "data-[swipe-direction='right']:data-[ending-style]:translate-x-[120%] " +
+  "data-[swipe-direction='down']:data-[ending-style]:translate-y-[150%] data-[swipe-direction='down']:data-[ending-style]:translate-x-0";
+
+const toastContentCls =
+  "overflow-hidden transition-opacity duration-200 opacity-100";
+
+const toastCloseCls =
+  "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground " +
+  "hover:bg-muted hover:text-foreground transition-colors duration-150 outline-none " +
+  "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1";
+
+const viewportCls =
+  "fixed bottom-4 right-4 z-50 flex flex-col-reverse items-end gap-2 " +
+  "pointer-events-none [&>*]:pointer-events-auto " +
+  // When expanded, toasts stack with offset
+  "data-[expanded]:gap-0";
+
+function ToastListPromise() {
+  const { toasts } = Toast.useToastManager();
+  return (
+    <>
+      {toasts.map((toast) => {
+        const type = toast.type as "loading" | "success" | "error" | undefined;
+
+        return (
+          <Toast.Root key={toast.id} toast={toast} className={toastRootCls}>
+            <Toast.Content className={toastContentCls + " flex items-start gap-3 p-4"}>
+              {type === "loading" ? (
+                <Loader2 className="size-4 shrink-0 mt-0.5 text-muted-foreground animate-spin" />
+              ) : type === "success" ? (
+                <CheckCircle className="size-4 shrink-0 mt-0.5 text-green-500" />
+              ) : type === "error" ? (
+                <AlertCircle className="size-4 shrink-0 mt-0.5 text-red-500" />
+              ) : (
+                <Info className="size-4 shrink-0 mt-0.5 text-primary" />
+              )}
+              <div className="flex-1 min-w-0">
+                <Toast.Title className="text-sm font-medium text-foreground leading-none mb-1" />
+                <Toast.Description className="text-xs text-muted-foreground leading-relaxed" />
+              </div>
+              {type !== "loading" && (
+                <Toast.Close className={toastCloseCls} aria-label="Close">
+                  <X className="size-3.5" />
+                </Toast.Close>
+              )}
+            </Toast.Content>
+          </Toast.Root>
+        );
+      })}
+    </>
+  );
+}
+
+export function ToastPromise() {
+  return (
+    <Toast.Provider>
+      <ToastPromiseTrigger />
+      <Toast.Portal>
+        <Toast.Viewport className={viewportCls}>
+          <ToastListPromise />
+        </Toast.Viewport>
+      </Toast.Portal>
+    </Toast.Provider>
+  );
+}
+
+function ToastPromiseTrigger() {
+  const toastManager = Toast.useToastManager();
+  const [pending, setPending] = React.useState(false);
+
+  const runPromise = async () => {
+    if (pending) return;
+    setPending(true);
+    try {
+      await toastManager.promise(
+        new Promise<string>((resolve, reject) => {
+          setTimeout(() => {
+            if (Math.random() > 0.3) {
+              resolve("data-export.csv");
+            } else {
+              reject(new Error("Server timeout"));
+            }
+          }, 2000);
         }),
-        error: (err) => ({
-          title: "Export failed",
-          description: err instanceof Error ? err.message : "Something went wrong.",
-        }),
+        {
+          loading: { title: "Exporting…", description: "Preparing your data export." },
+          success: (filename) => ({
+            title: "Export ready",
+            description: `${filename} is ready to download.`,
+          }),
+          error: (err) => ({
+            title: "Export failed",
+            description: err instanceof Error ? err.message : "Something went wrong.",
+          }),
+        }
+      );
+    } catch {
+      /* handled by toastManager.promise */
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={runPromise}
+      disabled={pending}
+      className={
+        "rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-foreground " +
+        "hover:bg-muted transition-colors duration-150 outline-none " +
+        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 " +
+        "disabled:opacity-50 disabled:cursor-not-allowed"
       }
-    );
-    ```
-  </Tabs.Panel>
-</Tabs.Root>
-## ToastAction
-
-Performs an action when clicked.
-Renders a `&lt;button&gt;` element.
-
-Documentation: [Base UI Toast](https://base-ui.com/react/components/toast)
-
-
-
+    >
+      {pending ? "Exporting…" : "Export data"}
+    </button>
+  );
+}
+```
 
 ## API reference
 
@@ -111,12 +488,12 @@ Provides a context for creating and managing toasts.
 
 **Provider Props:**
 
-| Prop         | Type           | Default | Description                                                                                                                                               |
-| :----------- | :------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| limit        | `number`       | `3`     | The maximum number of toasts that can be displayed at once.&#xA;When the limit is reached, the oldest toast will be removed to make room for the new one. |
-| toastManager | `ToastManager` | -       | A global manager for toasts to use outside of a React component.                                                                                          |
-| timeout      | `number`       | `5000`  | The default amount of time (in ms) before a toast is auto dismissed.&#xA;A value of `0` will prevent the toast from being dismissed automatically.        |
-| children     | `ReactNode`    | -       | -                                                                                                                                                         |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| limit | `number` | `3` | The maximum number of toasts that can be displayed at once. When the limit is reached, the oldest toast will be removed to make room for the new one. |
+| toastManager | `ToastManager` | - | A global manager for toasts to use outside of a React component. |
+| timeout | `number` | `5000` | The default amount of time (in ms) before a toast is auto dismissed. A value of `0` will prevent the toast from being dismissed automatically. |
+| children | `ReactNode` | - | - |
 
 ### Viewport
 
@@ -125,23 +502,23 @@ Renders a `<div>` element.
 
 **Viewport Props:**
 
-| Prop      | Type                                                                                | Default | Description                                                                                                                                                                                  |
-| :-------- | :---------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toast.Viewport.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toast.Viewport.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toast.Viewport.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toast.Viewport.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Viewport.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Viewport.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Viewport Data Attributes:**
 
-| Attribute     | Type      | Description                                    |
-| :------------ | :-------- | :--------------------------------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-expanded | `boolean` | Indicates toasts are expanded in the viewport. |
 
 **Viewport CSS Variables:**
 
-| Variable                 | Type     | Default | Description                                  |
-| :----------------------- | :------- | :------ | :------------------------------------------- |
-| --toast-frontmost-height | `number` | -       | Indicates the height of the frontmost toast. |
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| --toast-frontmost-height | `number` | - | Indicates the height of the frontmost toast. |
 
 ### Portal
 
@@ -151,12 +528,12 @@ Renders a `<div>` element.
 
 **Portal Props:**
 
-| Prop      | Type                                                                                | Default | Description                                                                                                                                                                                  |
-| :-------- | :---------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| container | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` | -       | A parent element to render the portal element into.                                                                                                                                          |
-| className | `string \| ((state: any) => string \| undefined)`                                   | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: any) => CSSProperties \| undefined)`                     | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: any) => ReactElement)`                  | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| container | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` | - | A parent element to render the portal element into. |
+| className | `string \| ((state: any) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: any) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: any) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Root
 
@@ -165,35 +542,35 @@ Renders a `<div>` element.
 
 **Root Props:**
 
-| Prop           | Type                                                                             | Default             | Description                                                                                                                                                                                  |
-| :------------- | :------------------------------------------------------------------------------- | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| swipeDirection | `'up' \| 'down' \| 'left' \| 'right' \| ('left' \| 'right' \| 'up' \| 'down')[]` | `['down', 'right']` | Direction(s) in which the toast can be swiped to dismiss.                                                                                                                                    |
-| toast          | `Toast.Root.ToastObject<any>`                                                    | -                   | The toast to render.                                                                                                                                                                         |
-| className      | `string \| ((state: Toast.Root.State) => string \| undefined)`                   | -                   | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style          | `CSSProperties \| ((state: Toast.Root.State) => CSSProperties \| undefined)`     | -                   | -                                                                                                                                                                                            |
-| render         | `ReactElement \| ((props: HTMLProps, state: Toast.Root.State) => ReactElement)`  | -                   | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| swipeDirection | `'up' \| 'down' \| 'left' \| 'right' \| ('left' \| 'right' \| 'up' \| 'down')[]` | `['down', 'right']` | Direction(s) in which the toast can be swiped to dismiss. |
+| toast | `Toast.Root.ToastObject<any>` | - | The toast to render. |
+| className | `string \| ((state: Toast.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Root Data Attributes:**
 
-| Attribute            | Type                                  | Description                                                    |
-| :------------------- | :------------------------------------ | :------------------------------------------------------------- |
-| data-expanded        | `boolean`                             | Present when the toast is expanded in the viewport.            |
-| data-limited         | `boolean`                             | Present when the toast was removed due to exceeding the limit. |
-| data-swipe-direction | `'up' \| 'down' \| 'left' \| 'right'` | The direction the toast was swiped.                            |
-| data-swiping         | `boolean`                             | Present when the toast is being swiped.                        |
-| data-type            | `string`                              | The type of the toast.                                         |
-| data-starting-style  | -                                     | Present when the toast is animating in.                        |
-| data-ending-style    | -                                     | Present when the toast is animating out.                       |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-expanded | `boolean` | Present when the toast is expanded in the viewport. |
+| data-limited | `boolean` | Present when the toast was removed due to exceeding the limit. |
+| data-swipe-direction | `'up' \| 'down' \| 'left' \| 'right'` | The direction the toast was swiped. |
+| data-swiping | `boolean` | Present when the toast is being swiped. |
+| data-type | `string` | The type of the toast. |
+| data-starting-style | - | Present when the toast is animating in. |
+| data-ending-style | - | Present when the toast is animating out. |
 
 **Root CSS Variables:**
 
-| Variable                 | Type     | Default | Description                                                                  |
-| :----------------------- | :------- | :------ | :--------------------------------------------------------------------------- |
-| --toast-height           | `number` | -       | Indicates the measured natural height of the toast in pixels.                |
-| --toast-index            | `number` | -       | Indicates the index of the toast in the list.                                |
-| --toast-offset-y         | `number` | -       | Indicates the vertical pixels offset of the toast in the list when expanded. |
-| --toast-swipe-movement-x | `number` | -       | Indicates the horizontal swipe movement of the toast.                        |
-| --toast-swipe-movement-y | `number` | -       | Indicates the vertical swipe movement of the toast.                          |
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| --toast-height | `number` | - | Indicates the measured natural height of the toast in pixels. |
+| --toast-index | `number` | - | Indicates the index of the toast in the list. |
+| --toast-offset-y | `number` | - | Indicates the vertical pixels offset of the toast in the list when expanded. |
+| --toast-swipe-movement-x | `number` | - | Indicates the horizontal swipe movement of the toast. |
+| --toast-swipe-movement-y | `number` | - | Indicates the vertical swipe movement of the toast. |
 
 ### Content
 
@@ -202,18 +579,18 @@ Renders a `<div>` element.
 
 **Content Props:**
 
-| Prop      | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toast.Content.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toast.Content.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toast.Content.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toast.Content.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Content.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Content.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Content Data Attributes:**
 
-| Attribute     | Type      | Description                                                        |
-| :------------ | :-------- | :----------------------------------------------------------------- |
-| data-behind   | `boolean` | Present when the toast is behind the frontmost toast in the stack. |
-| data-expanded | `boolean` | Present when the toast viewport is expanded.                       |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-behind | `boolean` | Present when the toast is behind the frontmost toast in the stack. |
+| data-expanded | `boolean` | Present when the toast viewport is expanded. |
 
 ### Title
 
@@ -222,16 +599,16 @@ Renders an `<h2>` element.
 
 **Title Props:**
 
-| Prop      | Type                                                                             | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toast.Title.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toast.Title.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toast.Title.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toast.Title.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Title.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Title.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Title Data Attributes:**
 
-| Attribute | Type     | Description            |
-| :-------- | :------- | :--------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-type | `string` | The type of the toast. |
 
 ### Description
@@ -242,16 +619,16 @@ Renders a `<p>` element.
 
 **Description Props:**
 
-| Prop      | Type                                                                                   | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toast.Description.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toast.Description.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toast.Description.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toast.Description.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Description.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Description.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Description Data Attributes:**
 
-| Attribute | Type     | Description            |
-| :-------- | :------- | :--------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-type | `string` | The type of the toast. |
 
 ### Action
@@ -261,17 +638,17 @@ Renders a `<button>` element.
 
 **Action Props:**
 
-| Prop         | Type                                                                              | Default | Description                                                                                                                                                                                  |
-| :----------- | :-------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nativeButton | `boolean`                                                                         | `true`  | Whether the component renders a native `<button>` element when replacing it&#xA;via the `render` prop.&#xA;Set to `false` if the rendered element is not a button (e.g. `<div>`).            |
-| className    | `string \| ((state: Toast.Action.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style        | `CSSProperties \| ((state: Toast.Action.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render       | `ReactElement \| ((props: HTMLProps, state: Toast.Action.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| nativeButton | `boolean` | `true` | Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (e.g. `<div>`). |
+| className | `string \| ((state: Toast.Action.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Action.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Action.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Action Data Attributes:**
 
-| Attribute | Type     | Description            |
-| :-------- | :------- | :--------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-type | `string` | The type of the toast. |
 
 ### Close
@@ -281,17 +658,17 @@ Renders a `<button>` element.
 
 **Close Props:**
 
-| Prop         | Type                                                                             | Default | Description                                                                                                                                                                                  |
-| :----------- | :------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nativeButton | `boolean`                                                                        | `true`  | Whether the component renders a native `<button>` element when replacing it&#xA;via the `render` prop.&#xA;Set to `false` if the rendered element is not a button (e.g. `<div>`).            |
-| className    | `string \| ((state: Toast.Close.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style        | `CSSProperties \| ((state: Toast.Close.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render       | `ReactElement \| ((props: HTMLProps, state: Toast.Close.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| nativeButton | `boolean` | `true` | Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (e.g. `<div>`). |
+| className | `string \| ((state: Toast.Close.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Close.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Close.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Close Data Attributes:**
 
-| Attribute | Type     | Description            |
-| :-------- | :------- | :--------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-type | `string` | The type of the toast. |
 
 ### Positioner
@@ -301,49 +678,42 @@ Renders a `<div>` element.
 
 **Positioner Props:**
 
-| Prop                  | Type                       | Default    | Description                                                                                                                                                                                                                                                                                                                                                                           |
-| :-------------------- | :------------------------- | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| disableAnchorTracking | `boolean`                  | `false`    | Whether to disable the popup from tracking any layout shift of its positioning anchor.                                                                                                                                                                                                                                                                                                |
-| toast                 | `ToastObject<any>`         | -          | The toast object associated with the positioner.                                                                                                                                                                                                                                                                                                                                      |
-| align                 | `Align`                    | `'center'` | How to align the popup relative to the specified side.                                                                                                                                                                                                                                                                                                                                |
-| alignOffset           | `number \| OffsetFunction` | `0`        | Additional offset along the alignment axis in pixels.&#xA;Also accepts a function that returns the offset to read the dimensions of the anchor&#xA;and positioner elements, along with its side and alignment.The function takes a `data` object parameter with the following properties:\* `data.anchor`: the dimensions of the anchor element with properties `width` and `height`. |
-
-- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
-- `data.side`: which side of the anchor element the positioner is aligned against.
-- `data.align`: how the positioner is aligned relative to the specified side. |
-  | side | `Side` | `'top'` | Which side of the anchor element to align the toast against.&#xA;May automatically change to avoid collisions. |
-  | sideOffset | `number \| OffsetFunction` | `0` | Distance between the anchor and the popup in pixels.&#xA;Also accepts a function that returns the distance to read the dimensions of the anchor&#xA;and positioner elements, along with its side and alignment.The function takes a `data` object parameter with the following properties:\* `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
-- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
-- `data.side`: which side of the anchor element the positioner is aligned against.
-- `data.align`: how the positioner is aligned relative to the specified side. |
-  | arrowPadding | `number` | `5` | Minimum distance to maintain between the arrow and the edges of the popup.Use it to prevent the arrow element from hanging out of the rounded corners of a popup. |
-  | anchor | `Element \| null` | - | An element to position the toast against. |
-  | collisionAvoidance | `CollisionAvoidance` | - | Determines how to handle collisions when positioning the popup. |
-  | collisionBoundary | `Boundary` | `'clipping-ancestors'` | An element or a rectangle that delimits the area that the popup is confined to. |
-  | collisionPadding | `Padding` | `5` | Additional space to maintain from the edge of the collision boundary. |
-  | sticky | `boolean` | `false` | Whether to maintain the popup in the viewport after&#xA;the anchor element was scrolled out of view. |
-  | positionMethod | `'absolute' \| 'fixed'` | `'absolute'` | Determines which CSS `position` property to use. |
-  | className | `string \| ((state: Toast.Positioner.State) => string \| undefined)` | - | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state. |
-  | style | `CSSProperties \| ((state: Toast.Positioner.State) => CSSProperties \| undefined)` | - | - |
-  | render | `ReactElement \| ((props: HTMLProps, state: Toast.Positioner.State) => ReactElement)` | - | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| disableAnchorTracking | `boolean` | `false` | Whether to disable the popup from tracking any layout shift of its positioning anchor. |
+| toast | `ToastObject<any>` | - | The toast object associated with the positioner. |
+| align | `Align` | `'center'` | How to align the popup relative to the specified side. |
+| alignOffset | `number \| OffsetFunction` | `0` | Additional offset along the alignment axis in pixels. Also accepts a function that returns the offset to read the dimensions of the anchor and positioner elements, along with its side and alignment. The function takes a `data` object parameter with the following properties:<br />• `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.<br />• `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.<br />• `data.side`: which side of the anchor element the positioner is aligned against.<br />• `data.align`: how the positioner is aligned relative to the specified side. |
+| side | `Side` | `'top'` | Which side of the anchor element to align the toast against. May automatically change to avoid collisions. |
+| sideOffset | `number \| OffsetFunction` | `0` | Distance between the anchor and the popup in pixels. Also accepts a function that returns the distance to read the dimensions of the anchor and positioner elements, along with its side and alignment. The function takes a `data` object parameter with the following properties:<br />• `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.<br />• `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.<br />• `data.side`: which side of the anchor element the positioner is aligned against.<br />• `data.align`: how the positioner is aligned relative to the specified side. |
+| arrowPadding | `number` | `5` | Minimum distance to maintain between the arrow and the edges of the popup. Use it to prevent the arrow element from hanging out of the rounded corners of a popup. |
+| anchor | `Element \| null` | - | An element to position the toast against. |
+| collisionAvoidance | `CollisionAvoidance` | - | Determines how to handle collisions when positioning the popup. |
+| collisionBoundary | `Boundary` | `'clipping-ancestors'` | An element or a rectangle that delimits the area that the popup is confined to. |
+| collisionPadding | `Padding` | `5` | Additional space to maintain from the edge of the collision boundary. |
+| sticky | `boolean` | `false` | Whether to maintain the popup in the viewport after the anchor element was scrolled out of view. |
+| positionMethod | `'absolute' \| 'fixed'` | `'absolute'` | Determines which CSS `position` property to use. |
+| className | `string \| ((state: Toast.Positioner.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Positioner.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Positioner.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Positioner Data Attributes:**
 
-| Attribute          | Type                                                                       | Description                                                           |
-| :----------------- | :------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| data-anchor-hidden | -                                                                          | Present when the anchor is hidden.                                    |
-| data-align         | `'start' \| 'center' \| 'end'`                                             | Indicates how the toast is aligned relative to specified side.        |
-| data-side          | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the toast is positioned relative to the trigger. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-anchor-hidden | - | Present when the anchor is hidden. |
+| data-align | `'start' \| 'center' \| 'end'` | Indicates how the toast is aligned relative to specified side. |
+| data-side | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the toast is positioned relative to the trigger. |
 
 **Positioner CSS Variables:**
 
-| Variable           | Type     | Default | Description                                                                            |
-| :----------------- | :------- | :------ | :------------------------------------------------------------------------------------- |
-| --anchor-height    | `number` | -       | The anchor's height.                                                                   |
-| --anchor-width     | `number` | -       | The anchor's width.                                                                    |
-| --available-height | `number` | -       | The available height between the anchor and the edge of the viewport.                  |
-| --available-width  | `number` | -       | The available width between the anchor and the edge of the viewport.                   |
-| --transform-origin | `string` | -       | The coordinates that this element is anchored to. Used for animations and transitions. |
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| --anchor-height | `number` | - | The anchor's height. |
+| --anchor-width | `number` | - | The anchor's width. |
+| --available-height | `number` | - | The available height between the anchor and the edge of the viewport. |
+| --available-width | `number` | - | The available width between the anchor and the edge of the viewport. |
+| --transform-origin | `string` | - | The coordinates that this element is anchored to. Used for animations and transitions. |
 
 ### Arrow
 
@@ -352,69 +722,69 @@ Renders a `<div>` element.
 
 **Arrow Props:**
 
-| Prop      | Type                                                                             | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toast.Arrow.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toast.Arrow.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toast.Arrow.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toast.Arrow.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toast.Arrow.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toast.Arrow.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Arrow Data Attributes:**
 
-| Attribute       | Type                                                                       | Description                                                          |
-| :-------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| data-uncentered | -                                                                          | Present when the toast arrow is uncentered.                          |
-| data-align      | `'start' \| 'center' \| 'end'`                                             | Indicates how the toast is aligned relative to specified side.       |
-| data-side       | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the toast is positioned relative to the anchor. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-uncentered | - | Present when the toast arrow is uncentered. |
+| data-align | `'start' \| 'center' \| 'end'` | Indicates how the toast is aligned relative to specified side. |
+| data-side | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'` | Indicates which side the toast is positioned relative to the anchor. |
 
-## useToastManager
+### useToastManager
 
 Manages toasts, called inside of a `<Toast.Provider>`.
 
-```tsx title="Usage"
+```tsx
 const toastManager = Toast.useToastManager();
 ```
 
-### Return value
+#### Return value
 
 **Return Value:**
 
-| Property | Type                                                                                      | Description                                                                                                             |
-| :------- | :---------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| toasts   | `Toast.Root.ToastObject[]`                                                                | The array of toast objects.                                                                                             |
-| add      | `(options: ToastManagerAddOptions) => string`                                             | Add a toast to the toast list.                                                                                          |
-| close    | `(toastId: string) => void`                                                               | Closes and removes a toast from the toast list.                                                                         |
-| update   | `(toastId: string, options: ToastManagerUpdateOptions) => void`                           | Update a toast in the toast list.                                                                                       |
-| promise  | `<Value>(promise: Promise<Value>, options: ToastManagerPromiseOptions) => Promise<Value>` | Create a toast that resolves with a value, with three possible states for the toast: `loading`, `success`, and `error`. |
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| toasts | `Toast.Root.ToastObject[]` | The array of toast objects. |
+| add | `(options: ToastManagerAddOptions) => string` | Add a toast to the toast list. |
+| close | `(toastId: string) => void` | Closes and removes a toast from the toast list. |
+| update | `(toastId: string, options: ToastManagerUpdateOptions) => void` | Update a toast in the toast list. |
+| promise | `<Value>(promise: Promise<Value>, options: ToastManagerPromiseOptions) => Promise<Value>` | Create a toast that resolves with a value, with three possible states for the toast: `loading`, `success`, and `error`. |
 
-### Method options
+#### Method options
 
 **Props:**
 
-| Prop        | Type              | Default | Description                                                                                |
-| :---------- | :---------------- | :------ | :----------------------------------------------------------------------------------------- |
-| title       | `React.ReactNode` | -       | The title of the toast.                                                                    |
-| description | `React.ReactNode` | -       | The description of the toast.                                                              |
-| type        | `string`          | -       | The type of the toast. Used to conditionally style the toast or render different elements. |
-| timeout     | `number`          | -       | The amount of time (in ms) before the toast is auto dismissed.                             |
-| priority    | `'low' \| 'high'` | `'low'` | The priority of the toast. <br /><br /> - `low` - The toast will be announced politely. <br /> - `high` - The toast will be announced urgently. |
-| onClose     | `() => void`                            | -       | A callback invoked when the toast is closed.                                                                                                  |
-| onRemove    | `() => void`                            | -       | A callback invoked when the toast is removed from the list after animations complete when closed.                                             |
-| actionProps | `React.ComponentPropsWithRef<'button'>` | -       | The props of the action button.                                                                                                               |
-| data        | `Record<string, unknown>`               | -       | The data of the toast.                                                                                                                        |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| title | `React.ReactNode` | - | The title of the toast. |
+| description | `React.ReactNode` | - | The description of the toast. |
+| type | `string` | - | The type of the toast. Used to conditionally style the toast or render different elements. |
+| timeout | `number` | - | The amount of time (in ms) before the toast is auto dismissed. |
+| priority | `'low' \| 'high'` | `'low'` | The priority of the toast. <br /><br /> - `low` - The toast will be announced politely. <br /> - `high` - The toast will be announced urgently. |
+| onClose | `() => void` | - | A callback invoked when the toast is closed. |
+| onRemove | `() => void` | - | A callback invoked when the toast is removed from the list after animations complete when closed. |
+| actionProps | `React.ComponentPropsWithRef<'button'>` | - | The props of the action button. |
+| data | `Record<string, unknown>` | - | The data of the toast. |
 
-### `add` method
+#### `add` method
 
 Creates a toast by adding it to the toast list.
 
 Returns a `toastId` that can be used to update or close the toast later.
 
-```jsx title="Usage"
+```jsx
 const toastId = toastManager.add({
   description: 'Hello, world!',
 });
-````
+```
 
-```jsx title="Example" {2,7-9}
+```jsx
 function App() {
   const toastManager = Toast.useToastManager();
   return (
@@ -435,29 +805,29 @@ function App() {
 For high priority toasts, the `title` and `description` strings are what are used to announce the toast to screen readers.
 Screen readers do not announce any extra content rendered inside `<Toast.Root>`, including the `<Toast.Title>` or `<Toast.Description>` components, unless they intentionally navigate to the toast viewport.
 
-### `update` method
+#### `update` method
 
 Updates the toast with new options.
 
-```jsx title="Usage"
+```jsx
 toastManager.update(toastId, {
   description: 'New description',
 });
 ```
 
-### `close` method
+#### `close` method
 
 Closes the toast, removing it from the toast list after any animations complete.
 
-```jsx title="Usage"
+```jsx
 toastManager.close(toastId);
 ```
 
-### `promise` method
+#### `promise` method
 
 Creates an asynchronous toast with three possible states: `loading`, `success`, and `error`.
 
-```tsx title="Description configuration"
+```tsx
 const promise = toastManager.promise(
   new Promise((resolve) => {
     setTimeout(() => resolve('world!'), 1000);
@@ -471,9 +841,9 @@ const promise = toastManager.promise(
 );
 ```
 
-Each state also accepts the [method options](/react/components/toast.md) object to granularly control the toast for each state:
+Each state also accepts the [method options](#method-options) object to granularly control the toast for each state:
 
-```tsx title="Method options configuration"
+```tsx
 const promise = toastManager.promise(
   new Promise((resolve) => {
     setTimeout(() => resolve('world!'), 1000);
@@ -500,3 +870,17 @@ const promise = toastManager.promise(
   },
 );
 ```
+
+## Accessibility
+
+- `Toast.Viewport` is a `role="region"` live region (`aria-live="polite"`); each toast is announced when added.
+- Use `priority: "high"` for urgent messages so they are announced assertively.
+- Toasts pause their timer on hover and focus. Do not put critical actions only in a toast, since it can time out.
+- F6 moves focus to the viewport so keyboard users can reach toast actions.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>F6</kbd> | Moves focus to the toast viewport. |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves between toasts and their buttons. |

@@ -1,20 +1,33 @@
 ---
-title: Avatar
-description: An easily stylable avatar component.
+title: "Avatar"
+description: "An image element with a text fallback that represents a user or entity, shown in several sizes and as overlapping groups."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-
-<ComponentPreview title="Avatar component" name="avatar">
+<ComponentPreview title="Avatar" name="avatar">
   <Avatar.AvatarDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/avatar`:
+
+```tsx
+import { Avatar } from 'gnome-ui/avatar';
+```
+
+Source: [`data/components/avatar`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/avatar).
+
+## Usage
 
 ```tsx
 import { Avatar } from 'gnome-ui/avatar';
 import { User } from 'lucide-react';
 
-function AvatarDefault() {
+export function AvatarDefault() {
   return (
     <div className="flex items-center gap-4">
       {/* With image */}
@@ -49,8 +62,7 @@ function AvatarDefault() {
 }
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Avatar } from 'gnome-ui/avatar';
@@ -61,31 +73,31 @@ import { Avatar } from 'gnome-ui/avatar';
 </Avatar.Root>
 ```
 
-# Examples
+## Examples
 
-## Sizes
+### Sizes
 
 Avatar rendered at multiple sizes, useful for different layout contexts such as headers, lists, and profile pages.
 
-<ComponentPreview title="Avatar component" name="avatar">
+<ComponentPreview title="Avatar — Sizes" name="avatar">
   <Avatar.AvatarSizes />
 </ComponentPreview>
 
 ```tsx
 import { Avatar } from 'gnome-ui/avatar';
 
-const sizes = [
-  { cls: 'h-7 w-7', text: 'text-[10px]', initials: 'JD' },
-  { cls: 'h-9 w-9', text: 'text-xs', initials: 'JD' },
-  { cls: 'h-11 w-11', text: 'text-sm', initials: 'JD' },
-  { cls: 'h-14 w-14', text: 'text-base', initials: 'JD' },
-  { cls: 'h-20 w-20', text: 'text-xl', initials: 'JD' },
-];
+export function AvatarSizes() {
+  const sizes = [
+    { cls: 'h-7 w-7', text: 'text-[10px]', icon: 'size-3.5', initials: 'JD' },
+    { cls: 'h-9 w-9', text: 'text-xs',     icon: 'size-4',   initials: 'JD' },
+    { cls: 'h-11 w-11', text: 'text-sm',   icon: 'size-5',   initials: 'JD' },
+    { cls: 'h-14 w-14', text: 'text-base', icon: 'size-6',   initials: 'JD' },
+    { cls: 'h-20 w-20', text: 'text-xl',   icon: 'size-8',   initials: 'JD' },
+  ];
 
-function AvatarSizes() {
   return (
     <div className="flex items-center gap-4">
-      {sizes.map(({ cls, text, initials }, i) => (
+      {sizes.map(({ cls, text, icon, initials }, i) => (
         <Avatar.Root
           key={i}
           className={`relative flex shrink-0 overflow-hidden rounded-full ring-2 ring-border ${cls}`}
@@ -107,14 +119,11 @@ function AvatarSizes() {
 }
 ```
 
-
----
-
-## Group
+### Group
 
 Overlapping avatar stack with an overflow badge and a collaborator list, inspired by GNOME's shared folder and contacts UI.
 
-<ComponentPreview title="Avatar component" name="avatar">
+<ComponentPreview title="Avatar — Group" name="avatar">
   <Avatar.AvatarGroup />
 </ComponentPreview>
 
@@ -122,7 +131,7 @@ Overlapping avatar stack with an overflow badge and a collaborator list, inspire
 import { Avatar } from 'gnome-ui/avatar';
 import { User, Bot, Shield } from 'lucide-react';
 
-const users = [
+const GROUP_USERS = [
   {
     src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=128&h=128&dpr=2&q=80',
     initials: 'SA',
@@ -149,17 +158,17 @@ const users = [
   },
 ];
 
-function AvatarGroup() {
+export function AvatarGroup() {
   return (
     <div className="flex flex-col gap-3">
       {/* Stack */}
       <div className="flex items-center">
         <div className="flex -space-x-2.5">
-          {users.map(({ src, initials, bg, text }, i) => (
+          {GROUP_USERS.map(({ src, initials, bg, text }, i) => (
             <Avatar.Root
               key={i}
               className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-card"
-              style={{ zIndex: users.length - i }}
+              style={{ zIndex: GROUP_USERS.length - i }}
             >
               <Avatar.Image src={src} className="h-full w-full object-cover" />
               <Avatar.Fallback
@@ -181,9 +190,9 @@ function AvatarGroup() {
         <span className="ml-3 text-sm text-muted-foreground">12 members</span>
       </div>
 
-      {/* List with meta */}
+      {/* List with meta — GNOME Contacts row style */}
       <div className="flex flex-col divide-y divide-border rounded-xl border border-border bg-card overflow-hidden">
-        {users.slice(0, 3).map(({ src, initials, bg, text }, i) => {
+        {GROUP_USERS.slice(0, 3).map(({ src, initials, bg, text }, i) => {
           const names = ['Sara A.', 'Marco K.', 'Elena L.'];
           const roles = ['Owner', 'Editor', 'Viewer'];
           const RoleIcon = i === 0 ? Shield : i === 1 ? Bot : User;
@@ -198,9 +207,7 @@ function AvatarGroup() {
                   {initials}
                 </Avatar.Fallback>
               </Avatar.Root>
-              <span className="flex-1 text-sm font-medium text-foreground">
-                {names[i]}
-              </span>
+              <span className="flex-1 text-sm font-medium text-foreground">{names[i]}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
                 <RoleIcon className="size-3 shrink-0" />
                 {roles[i]}
@@ -214,18 +221,6 @@ function AvatarGroup() {
 }
 ```
 
-
-
-## AvatarFallback
-
-Rendered when the image fails to load or when no image is provided.
-Renders a `&lt;span&gt;` element.
-
-Documentation: [Base UI Avatar](https://base-ui.com/react/components/avatar)
-
-
-
-
 ## API reference
 
 ### Root
@@ -235,11 +230,11 @@ Renders a `<span>` element.
 
 **Root Props:**
 
-| Prop      | Type                                                                             | Default | Description                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Avatar.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Avatar.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Avatar.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Avatar.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Avatar.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Avatar.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Image
 
@@ -248,12 +243,12 @@ Renders an `<img>` element.
 
 **Image Props:**
 
-| Prop                  | Type                                                                              | Default | Description                                                                                                                                                                                  |
-| :-------------------- | :-------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| onLoadingStatusChange | `((status: ImageLoadingStatus) => void)`                                          | -       | Callback fired when the loading status changes.                                                                                                                                              |
-| className             | `string \| ((state: Avatar.Image.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style                 | `CSSProperties \| ((state: Avatar.Image.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render                | `ReactElement \| ((props: HTMLProps, state: Avatar.Image.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| onLoadingStatusChange | `((status: ImageLoadingStatus) => void)` | - | Callback fired when the loading status changes. |
+| className | `string \| ((state: Avatar.Image.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Avatar.Image.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Avatar.Image.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 ### Fallback
 
@@ -262,9 +257,19 @@ Renders a `<span>` element.
 
 **Fallback Props:**
 
-| Prop      | Type                                                                                 | Default | Description                                                                                                                                                                                  |
-| :-------- | :----------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| delay     | `number`                                                                             | -       | How long to wait before showing the fallback. Specified in milliseconds.                                                                                                                     |
-| className | `string \| ((state: Avatar.Fallback.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Avatar.Fallback.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Avatar.Fallback.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| delay | `number` | - | How long to wait before showing the fallback. Specified in milliseconds. |
+| className | `string \| ((state: Avatar.Fallback.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Avatar.Fallback.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Avatar.Fallback.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
+
+## Accessibility
+
+- Give `Avatar.Image` a meaningful `alt` (the person or entity name); use `alt=""` when the name is already shown next to it.
+- `Avatar.Fallback` renders initials or an icon while the image loads or when it fails, so the avatar is never empty.
+- Avatars are not interactive. Wrap them in a link or button if they should be.
+
+## Keyboard interactions
+
+`Avatar` is not focusable on its own and has no keyboard interactions.

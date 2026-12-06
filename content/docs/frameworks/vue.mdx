@@ -1,0 +1,70 @@
+---
+title: "Vue"
+description: "Use the gnome-ui look in Vue 3 with gnome-ui.css and reference single-file components for Button, Badge, Card, Input, Switch, Checkbox and Tabs."
+---
+
+<Callout type="warn" title="Reference implementation (CSS + components, not Base UI behavior)">
+  Base UI is React-only, so there is **no Vue port** of the gnome-ui package. These are small, copy-and-paste components that reproduce the look with [`gnome-ui.css`](/gnome-ui.css) and implement the accessibility patterns by hand. They are not published to npm.
+</Callout>
+
+## What is included
+
+`GnomeButton`, `GnomeBadge`, `GnomeCard` (with `Header`, `Title`, `Description`, `Content` and `Footer`), `GnomeInput`, `GnomeSwitch`, `GnomeCheckbox` and `GnomeTabs`. Alert, avatar, progress, tooltip, breadcrumb, pagination and separator need no component: use plain markup with the `gnome-*` classes.
+
+Source: [`integrations/vue`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/vue) (13 files, Vue 3 `<script setup lang="ts">`).
+
+## Use it
+
+1. Copy `integrations/vue/src` into your app, for example `src/components/gnome`.
+2. Load the stylesheet once and add `class="gnome-root"` to your app root (add `dark` and `data-theme="violet"` if you want them).
+
+```ts title="main.ts"
+import "path/to/gnome-ui.css"; // or <link rel="stylesheet" href="https://gnome-react-ui.vercel.app/gnome-ui.css">
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { GnomeButton, GnomeSwitch, GnomeTabs } from "./components/gnome";
+
+const notifications = ref(true);
+const tab = ref("overview");
+</script>
+
+<template>
+  <div style="display: flex; align-items: center; gap: 0.75rem">
+    <GnomeSwitch id="notify" v-model="notifications" />
+    <label class="gnome-label" for="notify">Notifications</label>
+  </div>
+
+  <GnomeTabs
+    v-model="tab"
+    :items="[{ value: 'overview', label: 'Overview' }, { value: 'activity', label: 'Activity' }]"
+    label="Sections"
+  >
+    <template #overview>Overview content</template>
+    <template #activity>Activity content</template>
+  </GnomeTabs>
+
+  <GnomeButton variant="outline" size="sm">Save</GnomeButton>
+</template>
+```
+
+## Accessibility notes
+
+- Switch is a real `<button role="switch" aria-checked>`; pair it with `<label for>` or `aria-label`.
+- Checkbox is a native `<input type="checkbox">`, and `indeterminate` is set as a DOM property.
+- Tabs implement the WAI-ARIA tabs pattern: `tablist`, `tab` and `tabpanel` roles, roving `tabindex`, Arrow keys (RTL aware), Home and End.
+
+## How it was validated
+
+In an isolated scratch project with Vue 3.5: all 13 SFCs compile with `@vue/compiler-sfc`, and `vue-tsc --noEmit` exits 0 including the example app (an invalid `variant` is rejected by the type checker).
+
+## Limitations
+
+- No overlays: dialog, menu, popover, select and tooltip positioning are not included.
+- Not tested in a browser test suite or inside Nuxt.
+- Only the attributes read by the CSS are supported; there are no Base UI data attributes beyond those.
+- Requires `oklch()` and `color-mix()` support (browsers from 2023).
+
+See the [support matrix](/docs/frameworks) for the other frameworks.

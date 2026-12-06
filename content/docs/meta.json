@@ -1,0 +1,15 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "getting-started",
+    "theming-and-tokens",
+    "rtl",
+    "technical-guide",
+    "---Integrations---",
+    "frameworks",
+    "ai",
+    "---Components---",
+    "components"
+  ]
+}

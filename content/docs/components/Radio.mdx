@@ -1,89 +1,237 @@
 ---
-title: Radio
-description: An accessible and stylable radio button. `Radio.Root` renders a `<span>` with a hidden `<input>` next to it — always wrapped in a `<label>` for maximum accessibility. `RadioGroup` manages shared state.
+title: "Radio"
+description: "A radio button used inside RadioGroup so users choose exactly one option from a set, with descriptions and controlled patterns."
 ---
 
-import ComponentPreview from "@/components/component-preview";
+<ComponentPreview title="Radio" name="radio">
+  <Radio.RadioGroupBasic />
+</ComponentPreview>
 
-<ComponentPreview title="Radio component" name="radio">
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/radio`:
+
+```tsx
+import { Radio } from 'gnome-ui/radio';
+import { RadioGroup } from 'gnome-ui/radio-group';
+```
+
+Source: [`data/components/radio`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/radio).
+
+## Usage
+
+```tsx
+import { Radio } from 'gnome-ui/radio';
+import { RadioGroup } from 'gnome-ui/radio-group';
+
+const rootCls =
+  "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-background " +
+  "outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 " +
+  "transition-colors duration-150 cursor-pointer " +
+  "data-[checked]:border-primary data-[checked]:bg-primary " +
+  "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
+
+const indicatorCls =
+  "size-1.5 rounded-full bg-primary-foreground " +
+  "data-[unchecked]:hidden";
+
+const labelRowCls =
+  "flex cursor-pointer items-center gap-2.5 text-sm text-foreground " +
+  "has-[span[data-disabled]]:cursor-not-allowed has-[span[data-disabled]]:opacity-50";
+
+export function RadioGroupBasic() {
+  return (
+    <RadioGroup
+      defaultValue="system"
+      aria-label="Theme"
+      className="flex flex-col gap-2"
+    >
+      <p className="mb-1 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        Theme
+      </p>
+      {[
+        { value: "light", label: "Light" },
+        { value: "dark", label: "Dark" },
+        { value: "system", label: "System" },
+      ].map(({ value, label }) => (
+        <label key={value} className={labelRowCls}>
+          <Radio.Root value={value} className={rootCls}>
+            <Radio.Indicator className={indicatorCls} />
+          </Radio.Root>
+          {label}
+        </label>
+      ))}
+    </RadioGroup>
+  );
+}
+```
+
+## Anatomy
+
+```tsx
+import { Radio } from 'gnome-ui/radio';
+import { RadioGroup } from 'gnome-ui/radio-group';
+
+<RadioGroup>
+  <label>
+    <Radio.Root value="a">
+      <Radio.Indicator />
+    </Radio.Root>
+    Option A
+  </label>
+</RadioGroup>
+```
+
+## Examples
+
+### With descriptions
+
+<ComponentPreview title="Radio — With descriptions" name="radio">
   <Radio.RadioGroupWithDescriptions />
 </ComponentPreview>
 
 ```tsx
-    import { Radio } from "gnome-ui/radio";
-    import { RadioGroup } from "gnome-ui/radio-group";
+import { Radio } from 'gnome-ui/radio';
+import { RadioGroup } from 'gnome-ui/radio-group';
 
-    export function RadioGroupBasic() {
-      return (
-        <RadioGroup defaultValue="system" aria-label="Theme">
-          {["Light", "Dark", "System"].map((label) => (
-            <label key={label}>
-              <Radio.Root value={label.toLowerCase()}>
-                <Radio.Indicator />
-              </Radio.Root>
+const rootCls =
+  "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-background " +
+  "outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 " +
+  "transition-colors duration-150 cursor-pointer " +
+  "data-[checked]:border-primary data-[checked]:bg-primary " +
+  "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
+
+const indicatorCls =
+  "size-1.5 rounded-full bg-primary-foreground " +
+  "data-[unchecked]:hidden";
+
+const plans = [
+  {
+    value: "free",
+    label: "Free",
+    description: "For personal projects and experimentation.",
+  },
+  {
+    value: "pro",
+    label: "Pro",
+    description: "For professionals who need more power and storage.",
+  },
+  {
+    value: "team",
+    label: "Team",
+    description: "For teams collaborating on multiple projects.",
+  },
+];
+
+export function RadioGroupWithDescriptions() {
+  return (
+    <RadioGroup
+      defaultValue="pro"
+      aria-label="Billing plan"
+      className="flex flex-col gap-2 w-72"
+    >
+      <p className="mb-1 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        Billing plan
+      </p>
+      {plans.map(({ value, label, description }) => (
+        <label
+          key={value}
+          className={
+            "flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-3 " +
+            "transition-colors duration-150 hover:bg-accent " +
+            "has-[span[data-checked]]:border-primary has-[span[data-checked]]:bg-primary/5"
+          }
+        >
+          <Radio.Root value={value} className={rootCls + " mt-0.5"}>
+            <Radio.Indicator className={indicatorCls} />
+          </Radio.Root>
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-foreground leading-none mb-1">
               {label}
-            </label>
-          ))}
-        </RadioGroup>
-      );
-    }
-    ```
+            </p>
+            <p className="text-xs text-muted-foreground leading-snug">
+              {description}
+            </p>
+          </div>
+        </label>
+      ))}
+    </RadioGroup>
+  );
+}
+```
 
-
-## Controlled
+### Controlled
 
 Use `value` + `onValueChange` to control state externally. Individual options accept `disabled`.
 
-<Tabs.Root className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm" defaultValue="preview">
-  <Tabs.List className="relative z-0 flex border-b border-gray-200 bg-gray-50 px-2">
-    <Tabs.Tab className="relative flex h-10 min-w-[96px] cursor-pointer items-center justify-center px-4 text-center text-sm font-medium whitespace-nowrap text-gray-500 outline-none select-none transition-colors duration-150 hover:text-gray-800 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:rounded data-[active]:text-gray-900 data-[active]:font-semibold" value="preview">Preview</Tabs.Tab>
-    <Tabs.Tab className="relative flex h-10 min-w-[96px] cursor-pointer items-center justify-center px-4 text-center text-sm font-medium whitespace-nowrap text-gray-500 outline-none select-none transition-colors duration-150 hover:text-gray-800 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:rounded data-[active]:text-gray-900 data-[active]:font-semibold" value="code">Code</Tabs.Tab>
-  </Tabs.List>
-  <Tabs.Panel className="flex min-h-[180px] items-center justify-center p-6 outline-none" value="preview">
-    <Radio.RadioGroupControlled />
-  </Tabs.Panel>
-  <Tabs.Panel className="p-0 outline-none" value="code">
-    ```tsx
-    export function RadioGroupControlled() {
-      const [value, setValue] = React.useState("mentions");
+<ComponentPreview title="Radio — Controlled" name="radio">
+  <Radio.RadioGroupControlled />
+</ComponentPreview>
 
-      return (
-        <RadioGroup
-          value={value}
-          onValueChange={(v) => setValue(v as string)}
-          aria-label="Notifications"
-        >
-          <Radio.Root value="all">
-            <Radio.Indicator />
-          </Radio.Root>
-          All activity
+```tsx
+import * as React from 'react';
+import { Radio } from 'gnome-ui/radio';
+import { RadioGroup } from 'gnome-ui/radio-group';
 
-          <Radio.Root value="mentions">
-            <Radio.Indicator />
-          </Radio.Root>
-          Mentions only
+const rootCls =
+  "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-background " +
+  "outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 " +
+  "transition-colors duration-150 cursor-pointer " +
+  "data-[checked]:border-primary data-[checked]:bg-primary " +
+  "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50";
 
-          <Radio.Root value="none" disabled>
-            <Radio.Indicator />
-          </Radio.Root>
-          None
-        </RadioGroup>
-      );
-    }
-    ```
-  </Tabs.Panel>
-</Tabs.Root>
+const indicatorCls =
+  "size-1.5 rounded-full bg-primary-foreground " +
+  "data-[unchecked]:hidden";
 
+const notifications = [
+  { value: "all", label: "All activity" },
+  { value: "mentions", label: "Mentions only" },
+  { value: "none", label: "None", disabled: true },
+];
 
-## RadioIndicator
+export function RadioGroupControlled() {
+  const [value, setValue] = React.useState("mentions");
 
-Indicates whether the radio button is selected.
-Renders a `&lt;span&gt;` element.
+  return (
+    <div className="flex flex-col gap-4 w-64">
+      <RadioGroup
+        value={value}
+        onValueChange={(v) => setValue(v as string)}
+        aria-label="Notifications"
+        className="flex flex-col gap-2"
+      >
+        <p className="mb-1 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+          Notifications
+        </p>
+        {notifications.map(({ value: v, label, disabled }) => (
+          <label
+            key={v}
+            className={
+              "flex cursor-pointer items-center gap-2.5 text-sm text-foreground " +
+              (disabled ? "cursor-not-allowed opacity-50" : "")
+            }
+          >
+            <Radio.Root value={v} disabled={disabled} className={rootCls}>
+              <Radio.Indicator className={indicatorCls} />
+            </Radio.Root>
+            {label}
+          </label>
+        ))}
+      </RadioGroup>
 
-Documentation: [Base UI Radio](https://base-ui.com/react/components/radio)
-
-
-
+      <p className="text-xs text-muted-foreground border-t border-border pt-3">
+        Selected:{" "}
+        <span className="font-medium text-foreground">{value}</span>
+      </p>
+    </div>
+  );
+}
+```
 
 ## API reference
 
@@ -96,25 +244,25 @@ Renders a `<div>` element.
 
 **RadioGroup Props:**
 
-| Prop          | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :------------ | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name          | `string`                                                                        | -       | Identifies the field when a form is submitted.                                                                                                                                               |
-| defaultValue  | `Value`                                                                         | -       | The uncontrolled value of the radio button that should be initially selected.To render a controlled radio group, use the `value` prop instead.                                               |
-| value         | `Value`                                                                         | -       | The controlled value of the radio item that should be currently selected.To render an uncontrolled radio group, use the `defaultValue` prop instead.                                         |
-| onValueChange | `((value: Value, eventDetails: Radio.Group.ChangeEventDetails) => void)`        | -       | Callback fired when the value changes.                                                                                                                                                       |
-| disabled      | `boolean`                                                                       | `false` | Whether the component should ignore user interaction.                                                                                                                                        |
-| readOnly      | `boolean`                                                                       | `false` | Whether the user should be unable to select a different radio button in the group.                                                                                                           |
-| required      | `boolean`                                                                       | `false` | Whether the user must choose a value before submitting a form.                                                                                                                               |
-| inputRef      | `Ref<HTMLInputElement>`                                                         | -       | A ref to access the hidden input element.                                                                                                                                                    |
-| className     | `string \| ((state: RadioGroup.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style         | `CSSProperties \| ((state: RadioGroup.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render        | `ReactElement \| ((props: HTMLProps, state: RadioGroup.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| name | `string` | - | Identifies the field when a form is submitted. |
+| defaultValue | `Value` | - | The uncontrolled value of the radio button that should be initially selected. To render a controlled radio group, use the `value` prop instead. |
+| value | `Value` | - | The controlled value of the radio item that should be currently selected. To render an uncontrolled radio group, use the `defaultValue` prop instead. |
+| onValueChange | `((value: Value, eventDetails: Radio.Group.ChangeEventDetails) => void)` | - | Callback fired when the value changes. |
+| disabled | `boolean` | `false` | Whether the component should ignore user interaction. |
+| readOnly | `boolean` | `false` | Whether the user should be unable to select a different radio button in the group. |
+| required | `boolean` | `false` | Whether the user must choose a value before submitting a form. |
+| inputRef | `Ref<HTMLInputElement>` | - | A ref to access the hidden input element. |
+| className | `string \| ((state: RadioGroup.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: RadioGroup.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: RadioGroup.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **RadioGroup Data Attributes:**
 
-| Attribute     | Type | Description                               |
-| :------------ | :--- | :---------------------------------------- |
-| data-disabled | -    | Present when the radio group is disabled. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-disabled | - | Present when the radio group is disabled. |
 
 ### Root
 
@@ -123,33 +271,33 @@ Renders a `<span>` element and a hidden `<input>` beside.
 
 **Root Props:**
 
-| Prop         | Type                                                                            | Default | Description                                                                                                                                                                                  |
-| :----------- | :------------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| value        | `Value`                                                                         | -       | The unique identifying value of the radio in a group.                                                                                                                                        |
-| nativeButton | `boolean`                                                                       | `false` | Whether the component renders a native `<button>` element when replacing it&#xA;via the `render` prop.&#xA;Set to `true` if the rendered element is a native button.                         |
-| disabled     | `boolean`                                                                       | -       | Whether the component should ignore user interaction.                                                                                                                                        |
-| readOnly     | `boolean`                                                                       | -       | Whether the user should be unable to select the radio button.                                                                                                                                |
-| required     | `boolean`                                                                       | -       | Whether the user must choose a value before submitting a form.                                                                                                                               |
-| inputRef     | `Ref<HTMLInputElement>`                                                         | -       | A ref to access the hidden input element.                                                                                                                                                    |
-| className    | `string \| ((state: Radio.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style        | `CSSProperties \| ((state: Radio.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render       | `ReactElement \| ((props: HTMLProps, state: Radio.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| value | `Value` | - | The unique identifying value of the radio in a group. |
+| nativeButton | `boolean` | `false` | Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `true` if the rendered element is a native button. |
+| disabled | `boolean` | - | Whether the component should ignore user interaction. |
+| readOnly | `boolean` | - | Whether the user should be unable to select the radio button. |
+| required | `boolean` | - | Whether the user must choose a value before submitting a form. |
+| inputRef | `Ref<HTMLInputElement>` | - | A ref to access the hidden input element. |
+| className | `string \| ((state: Radio.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Radio.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Radio.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Root Data Attributes:**
 
-| Attribute      | Type | Description                                                              |
-| :------------- | :--- | :----------------------------------------------------------------------- |
-| data-checked   | -    | Present when the radio is checked.                                       |
-| data-unchecked | -    | Present when the radio is not checked.                                   |
-| data-disabled  | -    | Present when the radio is disabled.                                      |
-| data-readonly  | -    | Present when the radio is readonly.                                      |
-| data-required  | -    | Present when the radio is required.                                      |
-| data-valid     | -    | Present when the radio is in valid state (when wrapped in Field.Root).   |
-| data-invalid   | -    | Present when the radio is in invalid state (when wrapped in Field.Root). |
-| data-dirty     | -    | Present when the radio's value has changed (when wrapped in Field.Root). |
-| data-touched   | -    | Present when the radio has been touched (when wrapped in Field.Root).    |
-| data-filled    | -    | Present when the radio is checked (when wrapped in Field.Root).          |
-| data-focused   | -    | Present when the radio is focused (when wrapped in Field.Root).          |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-checked | - | Present when the radio is checked. |
+| data-unchecked | - | Present when the radio is not checked. |
+| data-disabled | - | Present when the radio is disabled. |
+| data-readonly | - | Present when the radio is readonly. |
+| data-required | - | Present when the radio is required. |
+| data-valid | - | Present when the radio is in valid state (when wrapped in Field. Root). |
+| data-invalid | - | Present when the radio is in invalid state (when wrapped in Field. Root). |
+| data-dirty | - | Present when the radio's value has changed (when wrapped in Field. Root). |
+| data-touched | - | Present when the radio has been touched (when wrapped in Field. Root). |
+| data-filled | - | Present when the radio is checked (when wrapped in Field. Root). |
+| data-focused | - | Present when the radio is focused (when wrapped in Field. Root). |
 
 ### Indicator
 
@@ -158,25 +306,40 @@ Renders a `<span>` element.
 
 **Indicator Props:**
 
-| Prop        | Type                                                                                 | Default | Description                                                                                                                                                                                  |
-| :---------- | :----------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className   | `string \| ((state: Radio.Indicator.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style       | `CSSProperties \| ((state: Radio.Indicator.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| keepMounted | `boolean`                                                                            | `false` | Whether to keep the HTML element in the DOM when the radio button is inactive.                                                                                                               |
-| render      | `ReactElement \| ((props: HTMLProps, state: Radio.Indicator.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Radio.Indicator.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Radio.Indicator.State) => CSSProperties \| undefined)` | - | - |
+| keepMounted | `boolean` | `false` | Whether to keep the HTML element in the DOM when the radio button is inactive. |
+| render | `ReactElement \| ((props: HTMLProps, state: Radio.Indicator.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Indicator Data Attributes:**
 
-| Attribute      | Type | Description                                                              |
-| :------------- | :--- | :----------------------------------------------------------------------- |
-| data-checked   | -    | Present when the radio is checked.                                       |
-| data-unchecked | -    | Present when the radio is not checked.                                   |
-| data-disabled  | -    | Present when the radio is disabled.                                      |
-| data-readonly  | -    | Present when the radio is readonly.                                      |
-| data-required  | -    | Present when the radio is required.                                      |
-| data-valid     | -    | Present when the radio is in valid state (when wrapped in Field.Root).   |
-| data-invalid   | -    | Present when the radio is in invalid state (when wrapped in Field.Root). |
-| data-dirty     | -    | Present when the radio's value has changed (when wrapped in Field.Root). |
-| data-touched   | -    | Present when the radio has been touched (when wrapped in Field.Root).    |
-| data-filled    | -    | Present when the radio is checked (when wrapped in Field.Root).          |
-| data-focused   | -    | Present when the radio is focused (when wrapped in Field.Root).          |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-checked | - | Present when the radio is checked. |
+| data-unchecked | - | Present when the radio is not checked. |
+| data-disabled | - | Present when the radio is disabled. |
+| data-readonly | - | Present when the radio is readonly. |
+| data-required | - | Present when the radio is required. |
+| data-valid | - | Present when the radio is in valid state (when wrapped in Field. Root). |
+| data-invalid | - | Present when the radio is in invalid state (when wrapped in Field. Root). |
+| data-dirty | - | Present when the radio's value has changed (when wrapped in Field. Root). |
+| data-touched | - | Present when the radio has been touched (when wrapped in Field. Root). |
+| data-filled | - | Present when the radio is checked (when wrapped in Field. Root). |
+| data-focused | - | Present when the radio is focused (when wrapped in Field. Root). |
+
+## Accessibility
+
+- `RadioGroup` has `role="radiogroup"`; each `Radio.Root` is a `<span role="radio">` with `aria-checked` and a hidden native input.
+- Wrap each radio in a `<label>` and give the group a name with `aria-label`, `aria-labelledby` or a `Fieldset.Legend`.
+- Only one radio of the group is in the Tab order; arrow keys move between options.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Arrow Down</kbd> / <kbd>Arrow Right</kbd> | Selects the next radio (mirrored in RTL). |
+| <kbd>Arrow Up</kbd> / <kbd>Arrow Left</kbd> | Selects the previous radio. |
+| <kbd>Space</kbd> | Selects the focused radio. |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Moves focus into and out of the group. |

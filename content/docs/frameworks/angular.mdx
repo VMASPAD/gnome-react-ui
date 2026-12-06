@@ -1,0 +1,77 @@
+---
+title: "Angular"
+description: "Use the gnome-ui look in Angular 20+ with gnome-ui.css, standalone directives and signal-based components for button, card, switch and tabs."
+---
+
+<Callout type="warn" title="Reference implementation (CSS + components, not Base UI behavior)">
+  Base UI is React-only, so there is **no Angular port** of the gnome-ui package. These standalone, signal-based building blocks reproduce the look with [`gnome-ui.css`](/gnome-ui.css) and implement the accessibility patterns by hand. Copy them into your project; they are not published to npm.
+</Callout>
+
+Written for Angular 20 and newer (signal `input()` and `model()`, host bindings, `@for` and `@if`) and verified with Angular 22.
+
+## What is included
+
+Style directives on native elements, which keep native keyboard and form behavior:
+
+| Selector | Notes |
+| :--- | :--- |
+| `button[gnomeButton]`, `a[gnomeButton]` | `variant`, `size`, `iconOnly`, `type`, `disabled` |
+| `[gnomeBadge]` | `variant`, `size` |
+| `[gnomeCard]` and its parts | `gnomeCardHeader`, `gnomeCardTitle`, `gnomeCardDescription`, `gnomeCardContent`, `gnomeCardFooter` |
+| `input[gnomeInput]` | `invalid`; works with `ngModel` and reactive forms |
+| `input[type=checkbox][gnomeCheckbox]` | `indeterminate` |
+
+Components: `<gnome-switch>` (`[(checked)]`, `disabled`, `inputId`, `ariaLabel`) and `<gnome-tabs>` with `<gnome-tab-panel>`.
+
+Source: [`integrations/angular`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/angular).
+
+## Use it
+
+Copy `integrations/angular/src` into your app, add `gnome-ui.css` to the `styles` array of `angular.json` (or a `<link>` in `index.html`) and put `class="gnome-root"` on your root element.
+
+```ts
+import { Component, signal } from "@angular/core";
+import { GnomeButton, GnomeSwitch, GnomeTabs, GnomeTabPanel } from "./gnome";
+
+@Component({
+  selector: "app-settings",
+  imports: [GnomeButton, GnomeSwitch, GnomeTabs, GnomeTabPanel],
+  template: `
+    <gnome-switch inputId="notify" [(checked)]="notifications" />
+    <label class="gnome-label" for="notify">Notifications</label>
+
+    <gnome-tabs [items]="items" [(value)]="tab" label="Sections">
+      <gnome-tab-panel value="overview">Overview content</gnome-tab-panel>
+      <gnome-tab-panel value="activity">Activity content</gnome-tab-panel>
+    </gnome-tabs>
+
+    <button gnomeButton variant="outline" size="sm">Save</button>
+  `,
+})
+export class Settings {
+  notifications = signal(true);
+  tab = signal("overview");
+  items = [
+    { value: "overview", label: "Overview" },
+    { value: "activity", label: "Activity" },
+  ];
+}
+```
+
+## Accessibility notes
+
+- The switch renders `<button role="switch" aria-checked>`; the checkbox is the native input.
+- Tabs follow the WAI-ARIA tabs pattern: roving `tabindex`, Arrow keys (RTL aware), Home and End.
+- Choose a heading level that fits your page for the card title (`<h2 gnomeCardTitle>`).
+
+## How it was validated
+
+Compiled with `@angular/compiler-cli` 22 (`ngc -p tsconfig.json --noEmit` with `strictTemplates: true`) in an isolated scratch project: 0 errors, and an intentionally wrong `variant` is rejected by template type checking.
+
+## Limitations
+
+- Not bundled with the Angular CLI, not run in a browser and not covered by unit tests.
+- `gnome-switch` does not implement `ControlValueAccessor`; use `[(checked)]`.
+- No overlays and no Base UI behavior.
+
+See the [support matrix](/docs/frameworks) for the other frameworks.

@@ -1,13 +1,27 @@
 ---
-title: Toolbar
-description: A container for grouping a set of controls, such as buttons, toggle groups, or menus, often used for text editors or application toolbars.
+title: "Toolbar"
+description: "A container that groups buttons, toggles, links and inputs into a single tab stop with arrow-key navigation."
 ---
 
-import ComponentPreview from "@/components/component-preview";
-
-<ComponentPreview title="Toolbar component" name="toolbar">
+<ComponentPreview title="Toolbar" name="toolbar">
   <Toolbar.ToolbarDefault />
 </ComponentPreview>
+
+## Installation
+
+```bash
+npm i gnome-ui
+```
+
+Import from the component entry point `gnome-ui/toolbar`:
+
+```tsx
+import { Toolbar } from 'gnome-ui/toolbar';
+```
+
+Source: [`data/components/toolbar`](https://github.com/VMASPAD/gnome-react-ui/tree/main/data/components/toolbar).
+
+## Usage
 
 ```tsx
 import * as React from 'react';
@@ -15,6 +29,9 @@ import { Toolbar } from 'gnome-ui/toolbar';
 import { Toggle } from 'gnome-ui/toggle';
 import { ToggleGroup } from 'gnome-ui/toggle-group';
 import { Bold, Italic, Strikethrough, AlignLeft, AlignCenter, AlignRight, Link, Image } from 'lucide-react';
+
+const toolbarButtonBase =
+  'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground';
 
 export function ToolbarDefault() {
   const [format, setFormat] = React.useState<string[]>([]);
@@ -24,14 +41,14 @@ export function ToolbarDefault() {
     <Toolbar.Root className="flex w-full max-w-2xl flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-2 shadow-sm">
       <Toolbar.Group className="flex items-center gap-1">
         <ToggleGroup multiple value={format} onValueChange={setFormat} className="flex gap-1">
-          <Toggle value="bold" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Bold">
-            <Icons.Bold className="size-4" />
+          <Toggle value="bold" className={toolbarButtonBase} aria-label="Bold">
+            <Bold className="size-4" />
           </Toggle>
-          <Toggle value="italic" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Italic">
-            <Icons.Italic className="size-4" />
+          <Toggle value="italic" className={toolbarButtonBase} aria-label="Italic">
+            <Italic className="size-4" />
           </Toggle>
-          <Toggle value="strikethrough" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Strikethrough">
-            <Icons.Strikethrough className="size-4" />
+          <Toggle value="strikethrough" className={toolbarButtonBase} aria-label="Strikethrough">
+            <Strikethrough className="size-4" />
           </Toggle>
         </ToggleGroup>
       </Toolbar.Group>
@@ -40,14 +57,14 @@ export function ToolbarDefault() {
 
       <Toolbar.Group className="flex items-center gap-1">
         <ToggleGroup value={align} onValueChange={setAlign} className="flex gap-1">
-          <Toggle value="left" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Align Left">
-            <Icons.AlignLeft className="size-4" />
+          <Toggle value="left" className={toolbarButtonBase} aria-label="Align Left">
+            <AlignLeft className="size-4" />
           </Toggle>
-          <Toggle value="center" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Align Center">
-            <Icons.AlignCenter className="size-4" />
+          <Toggle value="center" className={toolbarButtonBase} aria-label="Align Center">
+            <AlignCenter className="size-4" />
           </Toggle>
-          <Toggle value="right" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Align Right">
-            <Icons.AlignRight className="size-4" />
+          <Toggle value="right" className={toolbarButtonBase} aria-label="Align Right">
+            <AlignRight className="size-4" />
           </Toggle>
         </ToggleGroup>
       </Toolbar.Group>
@@ -55,21 +72,19 @@ export function ToolbarDefault() {
       <Toolbar.Separator className="mx-2 h-5 w-px bg-border" />
 
       <Toolbar.Group className="flex items-center gap-1">
-        <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Add Link">
-          <Icons.Link className="size-4" />
+        <Toolbar.Button className={toolbarButtonBase} aria-label="Add Link">
+          <Link className="size-4" />
         </Toolbar.Button>
-        <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Add Image">
-          <Icons.Image className="size-4" />
+        <Toolbar.Button className={toolbarButtonBase} aria-label="Add Image">
+          <Image className="size-4" />
         </Toolbar.Button>
       </Toolbar.Group>
     </Toolbar.Root>
   );
 }
-
 ```
 
-
-# Anatomy
+## Anatomy
 
 ```tsx
 import { Toolbar } from 'gnome-ui/toolbar';
@@ -82,57 +97,56 @@ import { Toolbar } from 'gnome-ui/toolbar';
   <Toolbar.Separator />
   <Toolbar.Link />
 </Toolbar.Root>
-
 ```
 
-# Examples
+## Examples
 
-## Vertical Orientation
+### Vertical Orientation
 
 Set `orientation="vertical"` to create a side toolbar.
 
-<ComponentPreview title="Toolbar component" name="toolbar">
+<ComponentPreview title="Toolbar — Vertical Orientation" name="toolbar">
   <Toolbar.ToolbarVertical />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Toolbar } from 'gnome-ui/toolbar';
 import { Bold, Italic, AlignLeft } from 'lucide-react';
+
+const toolbarButtonBase =
+  'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground';
 
 export function ToolbarVertical() {
   return (
     <Toolbar.Root orientation="vertical" className="flex h-fit w-14 flex-col items-center gap-2 rounded-xl border border-border bg-card py-2 shadow-sm">
-      <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Bold">
-        <Icons.Bold className="size-4" />
+      <Toolbar.Button className={toolbarButtonBase} aria-label="Bold">
+        <Bold className="size-4" />
       </Toolbar.Button>
-      <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Italic">
-        <Icons.Italic className="size-4" />
+      <Toolbar.Button className={toolbarButtonBase} aria-label="Italic">
+        <Italic className="size-4" />
       </Toolbar.Button>
       <Toolbar.Separator className="my-1 h-px w-5 bg-border" />
-      <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground" aria-label="Align Left">
-        <Icons.AlignLeft className="size-4" />
+      <Toolbar.Button className={toolbarButtonBase} aria-label="Align Left">
+        <AlignLeft className="size-4" />
       </Toolbar.Button>
     </Toolbar.Root>
   );
 }
-
 ```
 
-
----
-
-## With Input
+### With Input
 
 Toolbars can contain inputs for search or other controls, fully integrated with the toolbar's keyboard navigation.
 
-<ComponentPreview title="Toolbar component" name="toolbar">
+<ComponentPreview title="Toolbar — With Input" name="toolbar">
   <Toolbar.ToolbarWithInput />
 </ComponentPreview>
 
 ```tsx
-import * as React from 'react';
 import { Toolbar } from 'gnome-ui/toolbar';
+
+const toolbarButtonBase =
+  'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground';
 
 export function ToolbarWithInput() {
   return (
@@ -141,26 +155,13 @@ export function ToolbarWithInput() {
         className="flex h-9 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring placeholder:text-muted-foreground" 
         placeholder="Search tool..." 
       />
-      <Toolbar.Button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-primary data-[pressed]:text-primary-foreground shrink-0 bg-primary text-primary-foreground hover:brightness-95 hover:bg-primary">
-        Go
+      <Toolbar.Button className={`${toolbarButtonBase} shrink-0 bg-primary text-primary-foreground hover:brightness-95 hover:bg-primary`}>
+        Ir
       </Toolbar.Button>
     </Toolbar.Root>
   );
 }
-
 ```
- 
-
-
-## ToolbarButton
-
-A button that can be used as-is or as a trigger for other components.
-Renders a `&lt;button&gt;` element.
-
-Documentation: [Base UI Toolbar](https://base-ui.com/react/components/toolbar)
-
-
-
 
 ## API reference
 
@@ -171,21 +172,21 @@ Renders a `<div>` element.
 
 **Root Props:**
 
-| Prop        | Type                                                                              | Default        | Description                                                                                                                                                                                  |
-| :---------- | :-------------------------------------------------------------------------------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| loopFocus   | `boolean`                                                                         | `true`         | If `true`, using keyboard navigation will wrap focus to the other end of the toolbar once the end is reached.                                                                                |
-| disabled    | `boolean`                                                                         | -              | -                                                                                                                                                                                            |
-| orientation | `Toolbar.Root.Orientation`                                                        | `'horizontal'` | The orientation of the toolbar.                                                                                                                                                              |
-| className   | `string \| ((state: Toolbar.Root.State) => string \| undefined)`                  | -              | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style       | `CSSProperties \| ((state: Toolbar.Root.State) => CSSProperties \| undefined)`    | -              | \*                                                                                                                                                                                           |
-| render      | `ReactElement \| ((props: HTMLProps, state: Toolbar.Root.State) => ReactElement)` | -              | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| loopFocus | `boolean` | `true` | If `true`, using keyboard navigation will wrap focus to the other end of the toolbar once the end is reached. |
+| disabled | `boolean` | - | - |
+| orientation | `Toolbar.Root.Orientation` | `'horizontal'` | The orientation of the toolbar. |
+| className | `string \| ((state: Toolbar.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toolbar.Root.State) => CSSProperties \| undefined)` | - | \* |
+| render | `ReactElement \| ((props: HTMLProps, state: Toolbar.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Root Data Attributes:**
 
-| Attribute        | Type                         | Description                               |
-| :--------------- | :--------------------------- | :---------------------------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
-| data-disabled    | -                            | Present when the toolbar is disabled.     |
+| data-disabled | - | Present when the toolbar is disabled. |
 
 ### Button
 
@@ -194,22 +195,22 @@ Renders a `<button>` element.
 
 **Button Props:**
 
-| Prop                  | Type                                                                                | Default | Description                                                                                                                                                                                  |
-| :-------------------- | :---------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| focusableWhenDisabled | `boolean`                                                                           | `true`  | When `true` the item remains focuseable when disabled.                                                                                                                                       |
-| nativeButton          | `boolean`                                                                           | `true`  | Whether the component renders a native `<button>` element when replacing it&#xA;via the `render` prop.&#xA;Set to `false` if the rendered element is not a button (e.g. `<div>`).            |
-| disabled              | `boolean`                                                                           | `false` | When `true` the item is disabled.                                                                                                                                                            |
-| className             | `string \| ((state: Toolbar.Button.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style                 | `CSSProperties \| ((state: Toolbar.Button.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render                | `ReactElement \| ((props: HTMLProps, state: Toolbar.Button.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| focusableWhenDisabled | `boolean` | `true` | When `true` the item remains focuseable when disabled. |
+| nativeButton | `boolean` | `true` | Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (e.g. `<div>`). |
+| disabled | `boolean` | `false` | When `true` the item is disabled. |
+| className | `string \| ((state: Toolbar.Button.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toolbar.Button.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toolbar.Button.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Button Data Attributes:**
 
-| Attribute        | Type                         | Description                                              |
-| :--------------- | :--------------------------- | :------------------------------------------------------- |
-| data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar.                |
-| data-disabled    | -                            | Present when the button is disabled.                     |
-| data-focusable   | -                            | Present when the button remains focusable when disabled. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
+| data-disabled | - | Present when the button is disabled. |
+| data-focusable | - | Present when the button remains focusable when disabled. |
 
 ### Link
 
@@ -218,16 +219,16 @@ Renders an `<a>` element.
 
 **Link Props:**
 
-| Prop      | Type                                                                              | Default | Description                                                                                                                                                                                  |
-| :-------- | :-------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| className | `string \| ((state: Toolbar.Link.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toolbar.Link.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toolbar.Link.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| className | `string \| ((state: Toolbar.Link.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toolbar.Link.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toolbar.Link.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Link Data Attributes:**
 
-| Attribute        | Type                         | Description                               |
-| :--------------- | :--------------------------- | :---------------------------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
 
 ### Input
@@ -237,22 +238,22 @@ Renders an `<input>` element.
 
 **Input Props:**
 
-| Prop                  | Type                                                                               | Default | Description                                                                                                                                                                                  |
-| :-------------------- | :--------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| defaultValue          | `string \| number \| string[]`                                                     | -       | -                                                                                                                                                                                            |
-| focusableWhenDisabled | `boolean`                                                                          | `true`  | When `true` the item remains focuseable when disabled.                                                                                                                                       |
-| disabled              | `boolean`                                                                          | `false` | When `true` the item is disabled.                                                                                                                                                            |
-| className             | `string \| ((state: Toolbar.Input.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style                 | `CSSProperties \| ((state: Toolbar.Input.State) => CSSProperties \| undefined)`    | -       | \*                                                                                                                                                                                           |
-| render                | `ReactElement \| ((props: HTMLProps, state: Toolbar.Input.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| defaultValue | `string \| number \| string[]` | - | - |
+| focusableWhenDisabled | `boolean` | `true` | When `true` the item remains focuseable when disabled. |
+| disabled | `boolean` | `false` | When `true` the item is disabled. |
+| className | `string \| ((state: Toolbar.Input.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toolbar.Input.State) => CSSProperties \| undefined)` | - | \* |
+| render | `ReactElement \| ((props: HTMLProps, state: Toolbar.Input.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Input Data Attributes:**
 
-| Attribute        | Type                         | Description                                             |
-| :--------------- | :--------------------------- | :------------------------------------------------------ |
-| data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar.               |
-| data-disabled    | -                            | Present when the input is disabled.                     |
-| data-focusable   | -                            | Present when the input remains focusable when disabled. |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
+| data-disabled | - | Present when the input is disabled. |
+| data-focusable | - | Present when the input remains focusable when disabled. |
 
 ### Group
 
@@ -261,19 +262,19 @@ Renders a `<div>` element.
 
 **Group Props:**
 
-| Prop      | Type                                                                              | Default | Description                                                                                                                                                                                  |
-| :-------- | :-------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| disabled  | `boolean`                                                                         | `false` | When `true` all toolbar items in the group are disabled.                                                                                                                                     |
-| className | `string \| ((state: Toolbar.Root.State) => string \| undefined)`                  | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style     | `CSSProperties \| ((state: Toolbar.Root.State) => CSSProperties \| undefined)`    | -       | -                                                                                                                                                                                            |
-| render    | `ReactElement \| ((props: HTMLProps, state: Toolbar.Root.State) => ReactElement)` | -       | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| disabled | `boolean` | `false` | When `true` all toolbar items in the group are disabled. |
+| className | `string \| ((state: Toolbar.Root.State) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: Toolbar.Root.State) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: Toolbar.Root.State) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Group Data Attributes:**
 
-| Attribute        | Type                         | Description                               |
-| :--------------- | :--------------------------- | :---------------------------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
-| data-disabled    | -                            | Present when the group is disabled.       |
+| data-disabled | - | Present when the group is disabled. |
 
 ### Separator
 
@@ -282,15 +283,30 @@ Renders a `<div>` element.
 
 **Separator Props:**
 
-| Prop        | Type                                                                          | Default        | Description                                                                                                                                                                                  |
-| :---------- | :---------------------------------------------------------------------------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| orientation | `Orientation`                                                                 | `'horizontal'` | The orientation of the separator.                                                                                                                                                            |
-| className   | `string \| ((state: SeparatorState) => string \| undefined)`                  | -              | CSS class applied to the element, or a function that&#xA;returns a class based on the component’s state.                                                                                     |
-| style       | `CSSProperties \| ((state: SeparatorState) => CSSProperties \| undefined)`    | -              | -                                                                                                                                                                                            |
-| render      | `ReactElement \| ((props: HTMLProps, state: SeparatorState) => ReactElement)` | -              | Allows you to replace the component’s HTML element&#xA;with a different tag, or compose it with another component.Accepts a `ReactElement` or a function that returns the element to render. |
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| orientation | `Orientation` | `'horizontal'` | The orientation of the separator. |
+| className | `string \| ((state: SeparatorState) => string \| undefined)` | - | CSS class applied to the element, or a function that returns a class based on the component’s state. |
+| style | `CSSProperties \| ((state: SeparatorState) => CSSProperties \| undefined)` | - | - |
+| render | `ReactElement \| ((props: HTMLProps, state: SeparatorState) => ReactElement)` | - | Allows you to replace the component’s HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
 
 **Separator Data Attributes:**
 
-| Attribute        | Type                         | Description                               |
-| :--------------- | :--------------------------- | :---------------------------------------- |
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
 | data-orientation | `'horizontal' \| 'vertical'` | Indicates the orientation of the toolbar. |
+
+## Accessibility
+
+- `Toolbar.Root` has `role="toolbar"` and `aria-orientation`; give it an `aria-label`.
+- Items share one tab stop (roving focus), so the toolbar costs a keyboard user a single Tab press.
+- Use `Toolbar.Group` to group related items, and `Toolbar.Separator` between groups.
+
+## Keyboard interactions
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Arrow Right</kbd> / <kbd>Arrow Left</kbd> | Moves between items in a horizontal toolbar (mirrored in RTL). |
+| <kbd>Arrow Down</kbd> / <kbd>Arrow Up</kbd> | Moves between items in a vertical toolbar. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last item. |
+| <kbd>Tab</kbd> | Moves focus in and out of the toolbar. |

@@ -1,0 +1,19 @@
+{
+  "name": "@gnome-ui/angular-reference",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reference Angular (standalone, signals) components styled by gnome-ui.css (not Base UI behavior).",
+  "type": "module",
+  "peerDependencies": {
+    "@angular/core": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^22.0.0",
+    "@angular/compiler-cli": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "typescript": "~6.0.0"
+  },
+  "scripts": {
+    "typecheck": "ngc -p tsconfig.json --noEmit"
+  }
+}

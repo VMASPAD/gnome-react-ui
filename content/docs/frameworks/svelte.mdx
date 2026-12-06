@@ -1,0 +1,62 @@
+---
+title: "Svelte"
+description: "Use the gnome-ui look in Svelte 5 with gnome-ui.css and reference runes-based components for Button, Badge, Card, Input, Switch, Checkbox and Tabs."
+---
+
+<Callout type="warn" title="Reference implementation (CSS + components, not Base UI behavior)">
+  Base UI is React-only, so there is **no Svelte port** of the gnome-ui package. These components reproduce the look with [`gnome-ui.css`](/gnome-ui.css) and implement the accessibility patterns by hand. Copy them into your project; they are not published to npm.
+</Callout>
+
+They target **Svelte 5** (runes: `$props`, `$bindable`, `$derived`, snippets) and do not compile on Svelte 4.
+
+## What is included
+
+`GnomeButton`, `GnomeBadge`, `GnomeCard` (with `Header`, `Title`, `Description`, `Content` and `Footer`), `GnomeInput`, `GnomeSwitch`, `GnomeCheckbox` and `GnomeTabs`. Other `gnome-ui.css` elements (alert, avatar, progress, tooltip, breadcrumb, pagination, separator) are plain markup with `gnome-*` classes.
+
+Source: [`integrations/svelte`](https://github.com/VMASPAD/gnome-react-ui/tree/main/integrations/svelte).
+
+## Use it
+
+Copy `integrations/svelte/src` into your app (for example `src/lib/gnome`), load `gnome-ui.css` once (in `+layout.svelte`, `app.html` or your entry file) and put `class="gnome-root"` on your root element.
+
+```svelte
+<script lang="ts">
+  import { GnomeButton, GnomeSwitch, GnomeTabs } from "$lib/gnome";
+
+  let notifications = $state(true);
+  let tab = $state("overview");
+  const items = [
+    { value: "overview", label: "Overview" },
+    { value: "activity", label: "Activity" },
+  ];
+</script>
+
+<GnomeSwitch id="notify" bind:checked={notifications} />
+<label class="gnome-label" for="notify">Notifications</label>
+
+<GnomeTabs bind:value={tab} {items} label="Sections">
+  {#snippet panel(current)}
+    {current === "overview" ? "Overview content" : "Activity content"}
+  {/snippet}
+</GnomeTabs>
+
+<GnomeButton variant="outline" size="sm" onclick={save}>Save</GnomeButton>
+```
+
+## Accessibility notes
+
+- Switch is `<button role="switch" aria-checked>`; checkbox is a native `<input type="checkbox">`.
+- Tabs follow the WAI-ARIA tabs pattern with roving `tabindex`, Arrow keys (RTL aware), Home and End.
+- `id`, `name`, `aria-*`, `disabled` and other attributes are forwarded to the inner control.
+
+## How it was validated
+
+In an isolated scratch project with Svelte 5.60: all 13 `.svelte` files compile with `svelte/compiler` with 0 warnings, and `svelte-check` reports 0 errors and 0 warnings.
+
+## Limitations
+
+- No overlays (dialog, menu, popover, select) and no form-library integration.
+- Not exercised in a browser test suite or inside SvelteKit.
+- Requires `oklch()` and `color-mix()` support (browsers from 2023).
+
+See the [support matrix](/docs/frameworks) for the other frameworks.
